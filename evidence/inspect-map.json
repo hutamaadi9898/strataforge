@@ -1,0 +1,27 @@
+{
+  "kind": "bug-fix",
+  "claim": "Inspect shows a selected board cell corresponding to the announced coordinate. Pan and Read again leave the paused game and expanded reference intact.",
+  "paths": [
+    "src/client/inspector.ts",
+    "src/main.ts"
+  ],
+  "propertyTest": "tests/browser/inspector.spec.ts",
+  "reproducer": "a64438c, seed 17190, 568x320: Start, I, ArrowRight. Column 4 landing iron becomes Column 5 landing coal, but no visible selector or mapped board. Seed 42 at 390x844: I, open Settled board, Read forecast again. Projection clears for one frame and details collapse. Seed 239103 at 844x600: six Right, Space, Left, I, nine Tabs, resize to 568x320. Mute is offscreen and Escape crops the Paused heading.",
+  "invariants": [
+    {
+      "statement": "At a legal paused pose the 126 visible coordinates, highlighted row and column and live text describe the same current, settled and predicted occupancy.",
+      "method": "proof",
+      "artifact": "docs/proofs/inspect-map.md"
+    },
+    {
+      "statement": "Pan and forecast repetition do not consume time, commit inputs, replace the visible forecast or rebuild the expanded reference.",
+      "method": "counterexample",
+      "artifact": "docs/proofs/inspect-map.md"
+    },
+    {
+      "statement": "For supported orientation changes, the focused Mute checkbox stays inside the dialog and Escape restores the Pause heading and visible Inspect button without resuming.",
+      "method": "counterexample",
+      "artifact": "docs/proofs/inspect-map.md"
+    }
+  ]
+}

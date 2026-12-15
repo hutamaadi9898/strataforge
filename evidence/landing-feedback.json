@@ -1,0 +1,19 @@
+{
+  "kind": "bug-fix",
+  "claim": "A missed turn drill identifies the uncredited score, the optional first-lock cue tracks the actual landing, and a non-clearing setup only previews row occupancy that would survive the drop.",
+  "paths": ["src/main.ts", "src/client/landing.ts"],
+  "propertyTest": "tests/landing.property.test.ts",
+  "reproducer": "17190 Try a clear, Drop, Try a turn, Right x3, Drop: 225 on Row 1 is reset to zero. Direct start, seven stationary Drops, Vent and Drop alternately expose the spawn warning with and without Vent.",
+  "invariants": [
+    {
+      "statement": "Only L2 completes the alignment lesson; only a completed lesson prompts the first lock; the board and the projected row have separate, truthful labels.",
+      "method": "proof",
+      "artifact": "docs/proofs/landing-feedback.md"
+    },
+    {
+      "statement": "The missed drill no longer presents its 225 as credited, and the spawn warning no longer promotes scoring or offers a spent Vent.",
+      "method": "counterexample",
+      "artifact": "tests/browser/landing.spec.ts"
+    }
+  ]
+}

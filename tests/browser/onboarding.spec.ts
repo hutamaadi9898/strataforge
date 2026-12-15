@@ -14,11 +14,6 @@ async function open(page: Page, seed: number) {
   await page.locator('#seed').fill(String(seed))
 }
 
-async function step(page: Page, key: string) {
-  await page.keyboard.press(key)
-  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
-}
-
 test('practice exits guard both live and Foundry checkpoints byte-for-byte', async ({page}) => {
   const dialogs: string[] = []
   let consent = false
@@ -65,10 +60,11 @@ test('practice exits guard both live and Foundry checkpoints byte-for-byte', asy
 })
 
 test('an unscored landing never repeats a no-clear announcement in Inspect', async ({page}) => {
+  await useRouteClock(page)
   for (const seed of [42, 17190, 0, 4294967295]) {
     await open(page,seed)
     await page.locator('#start').click()
-    await step(page,'i')
+    await routeStep(page,'i')
     const projection = page.locator('#projection')
     await expect(projection).toContainText('+0 Heat')
     await expect(projection).not.toContainText('No clear. No clear.', {timeout: 300})

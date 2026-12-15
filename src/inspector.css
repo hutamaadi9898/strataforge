@@ -1,0 +1,142 @@
+#pause-panel :is(button,input,summary){scroll-margin-block:10px}
+#pause-panel:has(#inspect-panel:not([hidden])){
+  width:min(96vw,47rem);padding:clamp(10px,2.6vw,24px);scroll-padding-block:5px
+}
+#pause-panel:has(#inspect-panel:not([hidden])) #pause-heading{
+  float:left;margin:0;font-size:clamp(1.05rem,5.1vw,2rem);line-height:45px
+}
+#pause-panel:has(#inspect-panel:not([hidden]))>.actions:first-of-type{
+  justify-content:flex-end;margin:0 0 14px;gap:9px
+}
+#pause-panel:has(#inspect-panel:not([hidden]))>.actions:first-of-type button{
+  flex:0 1 auto;min-width:fit-content
+}
+#inspect-panel{
+  --pitch:min(32px,calc((91svh - 104px)/15),4vw);
+  display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(12px,3.5vw,34px);
+  grid-template-areas:"map key" "map cursor" "map pad" "map forecast" "map again" "info info";
+  grid-template-rows:auto auto auto auto 1fr auto;align-items:start;row-gap:14px;clear:both
+}
+#inspect-map{
+  grid-area:map;display:grid;grid-template-columns:22px repeat(9,var(--pitch));grid-auto-rows:var(--pitch);
+  font:700 clamp(10px,calc(var(--pitch)*.48),14px)/1 var(--mono);color:var(--faint);
+  text-align:center;user-select:none;pointer-events:none
+}
+#inspect-map span{display:grid;place-items:center}
+#inspect-map [data-cell]{
+  background:#110e19;box-shadow:inset 1px 1px #443243;
+  font:900 clamp(10px,calc(var(--pitch)*.63),20px)/1 system-ui,sans-serif
+}
+#inspect-map [data-cell]:nth-of-type(10n){border-right:1px solid #634653}
+#inspect-map [data-cell]:nth-of-type(10n+5),#inspect-map [data-cell]:nth-of-type(10n+8){border-left:1px solid #654653}
+#inspect-map [data-row][data-clear]{color:var(--amber);border-left:3px solid var(--amber)}
+#inspect-map [data-cell][data-clear]{border-block:2px solid var(--amber)}
+#inspect-map [data-active],#inspect-map [data-settled]{
+  background:var(--mineral);color:#101923;box-shadow:inset 0 0 0 1px #c9abb0
+}
+#inspect-map :is([data-material=iron],[data-material=slag]){color:white}
+#inspect-map [data-material=coal]{color:#ff9741}
+#inspect-map [data-active]{box-shadow:inset 0 0 0 2px var(--sea)}
+#inspect-map [data-landing]:not([data-active]){
+  color:#ffd266;background:#39291e;box-shadow:inset 0 0 0 1px var(--amber)
+}
+#inspect-map [data-active][data-landing]{border-bottom:3px solid var(--amber)}
+#inspect-map [data-selected]:not([data-cell]){
+  background:#ff9ebd;color:var(--ink);font-weight:900
+}
+#inspect-map [data-cell][data-selected]{
+  position:relative;z-index:1
+}
+#inspect-map [data-cell][data-selected]::after{
+  content:"";position:absolute;inset:-2px;border:2px solid #ff9ebd;box-shadow:0 0 0 1px #110e19,inset 0 0 0 1px #110e19
+}
+#inspect-key{
+  grid-area:key;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--faint);font-size:.875rem
+}
+#inspect-key span{display:flex;align-items:center;gap:6px}
+#inspect-key span::before{content:'';width:12px;height:12px;background:#6a7688;border:1px solid #c9abb0}
+#inspect-key span:first-child::before{outline:2px solid var(--sea);outline-offset:-1px}
+#inspect-key span:nth-child(2)::before{background:#39291e;border:1px solid var(--amber)}
+#inspect-panel #cursor{
+  grid-area:cursor;color:#ffbdd4;font-size:1.05rem;line-height:1.3;font-weight:750;
+  margin:0;min-height:2.6em;text-wrap:pretty
+}
+#inspect-panel #position{
+  grid-area:pad;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0
+}
+#position button{
+  display:flex;align-items:center;justify-content:center;gap:4px;padding:2px;
+  font-size:.875rem;line-height:1.25;border-color:#b28398
+}
+#position button::before{font:800 16px/1 var(--mono)}
+#position [data-pan=left]::before{content:'←'}
+#position [data-pan=right]::before{content:'→'}
+#position [data-pan=up]::before{content:'↑'}
+#position [data-pan=down]::before{content:'↓'}
+#inspect-panel #projection{
+  grid-area:forecast;line-height:1.35;margin:0;border-top:1px solid var(--line);padding-top:12px;overflow-wrap:anywhere
+}
+#inspect-panel #read-again{grid-area:again;justify-self:start}
+#inspect-info{grid-area:info;border-top:1px solid var(--line);padding-top:12px}
+#inspect-info p:empty{display:none}
+#inspect-info p{margin-bottom:10px}
+#inspect-info details{border-bottom:1px solid var(--line)}
+#inspect-info summary{color:var(--amber)}
+#inspect-info details[open]{padding-bottom:8px}
+#inspect-info details div{font:500 .86rem/1.65 var(--mono)}
+#pause-panel:has(#inspect-panel:not([hidden])) #run-info{margin-top:16px;color:var(--faint)}
+@media(max-width:720px){
+  #position button{flex-direction:column;gap:2px}
+}
+@media(max-width:529px){
+  #pause-panel:has(#inspect-panel:not([hidden]))>.actions:first-of-type button{font-size:.8rem;padding:2px 7px}
+  #inspect-panel{
+    --pitch:min(27px,calc((90vw - 144px)/9),calc((91svh - 190px)/15));
+    grid-template-areas:"map key" "map cursor" "map pad" "forecast forecast" "again again" "info info";
+    grid-template-rows:auto 1fr auto auto auto auto;column-gap:12px;row-gap:10px
+  }
+  #inspect-key{flex-direction:column;gap:6px;font-size:.8rem}
+  #inspect-panel #position{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #inspect-panel #cursor{font-size:.925rem}
+  #position button{font-size:.8rem}
+  #inspect-panel #read-again{justify-self:stretch}
+}
+@media(min-width:530px) and (max-height:475px){
+  #pause-panel:has(#inspect-panel:not([hidden])){padding:8px 12px}
+  #pause-panel:has(#inspect-panel:not([hidden]))>.actions:first-of-type{margin-bottom:10px}
+  #inspect-panel{--pitch:calc((94svh - 81px)/15);row-gap:7px}
+  #inspect-panel #cursor{font-size:.945rem;min-height:2.6em}
+  #inspect-panel #projection{font-size:.86rem;padding-top:5px}
+  #inspect-panel #read-again{font-size:.86rem}
+  #inspect-key{font-size:.8rem}
+}
+@media(min-width:730px) and (min-height:560px){
+  #inspect-panel{
+    grid-template-areas:"map key" "map cursor" "map pad" "map forecast" "map again" "map threat" "map sockets" "map minerals";
+    grid-template-rows:repeat(7,auto) 1fr;row-gap:12px
+  }
+  #inspect-info{display:contents}
+  #inspect-info p{font-size:.895rem;margin:0}
+  #inspect-info p:first-child{grid-area:threat;border-top:1px solid var(--line);padding-top:11px}
+  #inspect-info p:nth-child(2){grid-area:sockets}
+  #inspect-info p:nth-child(3){grid-area:minerals;color:var(--faint)}
+  #inspect-info details{grid-column:1/-1}
+}
+
+@media(max-width:529px) and (max-height:550px){
+  #pause-panel:has(#inspect-panel:not([hidden])){padding:8px 10px}
+  #pause-panel:has(#inspect-panel:not([hidden]))>.actions:first-of-type{margin-bottom:9px}
+  #inspect-panel{row-gap:7px}
+  #inspect-key{gap:4px}
+  #inspect-panel #cursor{font-size:.86rem}
+  #inspect-panel #projection{font-size:.83rem;line-height:1.25;padding-top:5px}
+}
+@media(min-width:530px) and (max-height:360px){
+  #inspect-panel{
+    grid-template-columns:auto minmax(0,1fr) 72px;column-gap:9px;
+    grid-template-areas:"map key key" "map cursor cursor" "map pad again" "map forecast forecast" "info info info";
+    grid-template-rows:auto auto auto 1fr auto
+  }
+  #inspect-panel #read-again{justify-self:stretch;padding:2px;font-size:.8rem;line-height:1.25}
+  #inspect-panel #read-again span{display:none}
+}

@@ -1,0 +1,461 @@
+{
+  "browser": "158.0.8127.0",
+  "scope": "Isolated Vite production builds on a64438c, Chromium Canvas 320×480, reduced motion, keyboard, 32 ms virtual clock steps; viewport fit, 225 reset, 570 success, 17190 payout, no pause/errors",
+  "route": "17190 Try a clear, !, Try a turn, ! RRR! XRR!, Start run, LLLXZ!!RRR!RR!XXLL!; seed 0 direct, skip, completed first drill, Hold and Drop; ! Space, L/R arrows, X/Z turn; T21–T23 also 17190 direct, !×7, V, ! (T20 replayed as control).",
+  "incumbent": "T23",
+  "trials": [
+    {
+      "id": "T01",
+      "parent": "T00",
+      "hypothesis": "Gate celebratory controls on the drill objective, not on any positive score.",
+      "before": 3,
+      "after": 4,
+      "max": 6,
+      "decision": "keep",
+      "reason": "Compare 225 vs 570 data-scoring and the print state; the wrong row should not light up a successful Drop.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "804064aa09d76ebb56b713f14d04e6407f0e6a63be516d6b7e5c8a8af05e021b",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T02",
+      "parent": "T01",
+      "hypothesis": "Warn explicitly about resetting when the first row would pay.",
+      "before": 4,
+      "after": 5,
+      "max": 6,
+      "decision": "keep",
+      "reason": "A row-specific warning is preferable to a bare row label but leaves the empty case out.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "03ff01adf6b27196fa79253a5dd76422370413a7eb3c8efc80ef2bb4ed188ed9",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T03",
+      "parent": "T02",
+      "hypothesis": "Base the reset warning on L2 rather than a score literal, covering zero too.",
+      "before": 5,
+      "after": 6,
+      "max": 6,
+      "decision": "keep",
+      "reason": "Check both vertical placements and ensure no reset warning survives correct alignment.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "86045bcccb2fc44e56cf7b2d5d68829d02b38712896c0062538b654d97b576a3",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T04",
+      "parent": "T03",
+      "hypothesis": "Name the paid row or miss, amount, reset and goal in a complete sentence.",
+      "before": 4,
+      "after": 7,
+      "max": 8,
+      "decision": "keep",
+      "reason": "Measure explicit cause, amount, reset, one-line fit for both zero and 225.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "8a79efcd7a4a95ebfb9ba7191dc6c8eec20829328332e8d4bce6410a17e42398",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T05",
+      "parent": "T04",
+      "hypothesis": "Condense the receipt and retain cause, amount and reset in one line.",
+      "before": 7,
+      "after": 8,
+      "max": 8,
+      "decision": "keep",
+      "reason": "Test narrow fit for both outcomes without wrapping the action bank.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "c79c0aff8e15bb2e4bfd5f495a780655734f6d676f10ded1b17caf000e5529ea",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T06",
+      "parent": "T05",
+      "hypothesis": "Replace the success row announcement with a reset warning, then check loss of row context.",
+      "before": 4,
+      "after": 5,
+      "max": 6,
+      "decision": "keep",
+      "reason": "Require row recall, practice boundary and a concise next-run distinction.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "216f22c6b2b7ce3952f29947bb9da75bd4c90b2e6275aed518b2371e23893f77",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T07",
+      "parent": "T06",
+      "hypothesis": "Keep the row and amount in the actual receipt while explaining zero carry-over above.",
+      "before": 5,
+      "after": 6,
+      "max": 6,
+      "decision": "keep",
+      "reason": "Check complete lesson receipt, unchanged 570 and 150, one-line notice.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "179a93d088b3de491ab48b508c258f78fb5ec93fd1f57c5f0133045284bda527",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T08",
+      "parent": "T07",
+      "hypothesis": "Name the previous attempt and explicitly deny carrying 225 while a new preview coexists.",
+      "before": 4,
+      "after": 7,
+      "max": 7,
+      "decision": "keep",
+      "reason": "The previous receipt is labeled and no longer implies credit against the zero meter.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "ed73bf165ac313418fac451a3b5934dca72afcb241e96f351087bd4af95a8420",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T09",
+      "parent": "T08",
+      "hypothesis": "Replace a vague match instruction with the required action and goal throughout alignment.",
+      "before": 2,
+      "after": 5,
+      "max": 5,
+      "decision": "keep",
+      "reason": "Make the intended row explicit when the wrong row would score.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "f9f053a2b90264b9c1a5fc3948198d6ade5899c984330400e4bb1657e3edbe1f",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T10",
+      "parent": "T09",
+      "hypothesis": "An optional wall comparison before the first live lock transfers the drill beyond its staged board.",
+      "before": 8,
+      "after": 7,
+      "max": 13,
+      "decision": "reject",
+      "reason": "A global hint also reaches direct and skipped starts; a guard violation outweighs gains.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "6613c92884af2c852799023ff7edfc91f09073e8f20d05ea8d5ab2133f257089",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T11",
+      "parent": "T09",
+      "hypothesis": "Limit the prompt to completion exits, never skip/direct or post-lock.",
+      "before": 5,
+      "after": 8,
+      "max": 10,
+      "decision": "keep",
+      "reason": "Check direct, skip, completed trial, Hold and lock boundary.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "94700b0741f1306fce982de4e3c3feb1d6cc1385629e4524cfe88b2faaa22b09",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T12",
+      "parent": "T11",
+      "hypothesis": "Acknowledge contact instead of asking the user to keep sliding into the wall.",
+      "before": 8,
+      "after": 9,
+      "max": 10,
+      "decision": "keep",
+      "reason": "Compare LLL vs center; no hidden slide recommendation on direct start.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "6eb41ad60abd476b1063bff9e6f5bbc4aff7f26c390b6e12410650db0e47fa23",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T13",
+      "parent": "T12",
+      "hypothesis": "Detect a hole beneath the first piece, even after Hold, before praising an edge landing.",
+      "before": 13,
+      "after": 15,
+      "max": 16,
+      "decision": "keep",
+      "reason": "The wedge at the left wall changes from flush to a hole with X; Z restores. The first held Offset Step also overhangs.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "5a623bec00298886084c1b26518e348c4ed6a477ef98de8aa6d6a57d43200b59",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T14",
+      "parent": "T13",
+      "hypothesis": "Append an explicit +0 receipt to the old row counter and test HUD length as well as truth.",
+      "before": 10,
+      "after": 13,
+      "max": 16,
+      "decision": "keep",
+      "reason": "On three first/second locks, positive gains from the receipt offset some text length overhead; tighter form next.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "7ff384130c90028078ddc0f81e30085c0c6a5ea986873c78d5e00368bf4fe800",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T15",
+      "parent": "T14",
+      "hypothesis": "Compress the actual row and contribution into a 34-character HUD line without discarding the socket row.",
+      "before": 13,
+      "after": 16,
+      "max": 16,
+      "decision": "keep",
+      "reason": "Compare the committed row 2 counts with Short Rod and held Offset Step before/after Drop.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "c893d8f4f9da2b5e3674622541d3b28cf676b5c8cd08bef87811396ed31dfb7a",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T16",
+      "parent": "T15",
+      "hypothesis": "Predict how full the Spark row becomes before committing a non-clear; keep actual and forecast distinct.",
+      "before": 2,
+      "after": 8,
+      "max": 12,
+      "decision": "keep",
+      "reason": "Compare center, edge, overhang and unchanged Row 2; verify a scoring forecast still shows the clear.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "547e4dc4f2dec882934944666a5721f8e30f81536bc5419f2d7b07bee906f825",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T17",
+      "parent": "T16",
+      "hypothesis": "Show a row the piece actually advances when it misses the socket. Restrict bonus to powered row.",
+      "before": 8,
+      "after": 12,
+      "max": 12,
+      "decision": "keep",
+      "reason": "The horizontal Short Rod should show 3/9 on empty floor, then 5/9 after a wedge, not stuck at 0/9 or 1/9.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "1b7b9dc7b3b854fa371fc6902cda2103d0b26c69d9a9688665be868add1565c2",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T18",
+      "parent": "T17",
+      "hypothesis": "Always showing the lowest landing row may be simpler than privileging the socket.",
+      "before": 12,
+      "after": 7,
+      "max": 12,
+      "decision": "reject",
+      "reason": "Reject if the lower-row simplification drops the previewed powered row on a placement occupying both, or loses conditional +150.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "cfc5759a23240b0ee3ba320b8d34e5dff254614c13136d06170fea25704b9097",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T19",
+      "parent": "T17",
+      "hypothesis": "Spell out the forecast as a sentence and check the compact HUD and control geometry.",
+      "before": 19,
+      "after": 16,
+      "max": 19,
+      "decision": "reject",
+      "reason": "Prefer a sentence only if it preserves one-line fit and text budget.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "59c1b0823d65d15de9591628a77cdf8ba89dc2268bf4a24e90ae3bb5dc47139b",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T20",
+      "parent": "T17",
+      "hypothesis": "Recommend a turn only if a legal one-step turn removes the opening overhang. Holding an Offset Step leaves no such turn.",
+      "before": 7,
+      "after": 8,
+      "max": 8,
+      "decision": "keep",
+      "reason": "Wedge on the wall has a safe Z; unlike this, the held Offset Step should get a plain gap warning only.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "3ed2639c9bb94474ba10979273fbd92b5653d5271c297c58ba1897dcd6f4a225",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T21",
+      "parent": "T20",
+      "hypothesis": "At a non-scoring spawn defeat, name a possible action using actual Vent availability, then remove it after Vent.",
+      "before": 12,
+      "after": 15,
+      "max": 15,
+      "decision": "keep",
+      "reason": "Check the first stationary top-out warning, clear two rows with V, then reach a second warning. No Vent suggestion after use.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "6f6a62d26bc6304c69b883b6cf684e4f2eb2d67ca7e2a9a561217e51508dd49f",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T22",
+      "parent": "T21",
+      "hypothesis": "Spell Row 2 out rather than risk confusing R2 with right-rail slot notation.",
+      "before": 9,
+      "after": 12,
+      "max": 12,
+      "decision": "keep",
+      "reason": "Require the spelled-out row, the last amount and a single line on the shortest viewport.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "f8c97bb9649368d15197496c278093c57602f1f432a97e83a64b085ab368d41e",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    },
+    {
+      "id": "T23",
+      "parent": "T22",
+      "hypothesis": "State the nine-cell rule once and avoid repeating the bonus on a powered opening. Keep it on horizontal rods.",
+      "before": 11,
+      "after": 12,
+      "max": 12,
+      "decision": "keep",
+      "reason": "Compare direct wedge (powered) vs fresh rod (unpowered) and Skip.",
+      "checks": {
+        "score": true,
+        "range": true,
+        "direct": true,
+        "errors": true
+      },
+      "sha256": "784994359da95ca7042434850da0b820da0b93c0799f9d41b8463dcc3a8653ab",
+      "duplicate": false,
+      "unverified": "human comprehension, physical devices"
+    }
+  ],
+  "method": "Builder micro-comparisons. Per-candidate checks met, not user ratings. Strict increase plus passing common route checks; equal or lower reverts. Different checks across groups. Each hash identifies the isolated pre-integration client JS, not the shipped build.",
+  "baseSha256": "ef2b6a2c7a4921786d4fa1a289128ce0cb1a7bbb63c090259b8aeb36a61960d2",
+  "gradeKeys": {
+    "T01–03": "Six fields: scoring style for wrong vs aligned, Row 1 shown, reset warning on wrong and zero, no reset on alignment.",
+    "T04–05": "For 225 and zero separately: amount, reset, correct cause, one status line.",
+    "T06–07": "570 retained, row context, practice named, zero carry-over, one-line instruction, 150 contribution.",
+    "T08–09": "Previous attempt label and non-credit, goal specificity, no timer and fit.",
+    "T10–13": "Boundaries and responsiveness across normal, edge, rotated, undone, held, first committed, direct and skipped starts. T10 weights direct and skip isolation twice. T13 includes the held overhang check, sacrificing the generic wall prompt for it.",
+    "T14–15": "After first, second or held drop: explicit zero, Board now, actual occupancy, one line, <=34 characters; no receipt before first lock.",
+    "T16–18": "Correct row/count on center, wall, turned, reversed, stationary, held and rod poses, conditional bonus, scoring forecast retained.",
+    "T19": "Paired text length and one-line fit, row/denominator, conditional bonus and actual count across four poses.",
+    "T20": "Correct turn wording for the wedge vs held Offset Step, no unavailable Hold, undo restores edge and forecast.",
+    "T21": "Two spawn forecasts: defeat, spawn, no bonus, action, one line. Vent advised only when available. Normal and after-Vent prompt suppression and safe Setup.",
+    "T22": "Three no-clear receipts: Board now, Last +0 Heat, unambiguous Row 2, one line. Driven by rail review; letter cap replaced by measured fit.",
+    "T23": "Direct Wedge, direct Rod and skipped Rod: single bonus mention, nine-cell rule, one line, no wall coach."
+  }
+}

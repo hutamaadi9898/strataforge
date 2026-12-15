@@ -1,0 +1,1460 @@
+{
+  "scope": "Tablet sightlines and keyboard reach. Isolated browser comparisons, not a human grade or independent-agent count.",
+  "unit": "One changed policy vs the current leader. Before/after costs are penalty points, lower is better. No viewport, screenshot, holdout, or replay contributes another round. Sampled CSS pixels only.",
+  "canvas": "Offline Strataforge.html?renderer=canvas, 158.0.8127.0 Chromium on Linux; no physical device or assistive-technology coverage.",
+  "route": "Seed 17190; Try, Drop, align drill miss and correct, fresh run, LLL!!RRR!RR!WWLL, I, expand settled board, Esc, Resume, Drop, Continue, Gravity Well, occupied L2, open R4, Confirm, swap, paint and Depth 2. L/R=arrows, W=X, !=Space. Training also used 17191 with hold then naive drops; holdout used 8675309. Figures from CSS reflow of captured live DOM unless otherwise indicated.",
+  "dedup": "Each score vector must differ from the incumbent and each geometry + focus-travel observation fingerprint must be unique inside its track. Each proposal carries before/after attribution, even when rejected.",
+  "method": "Each proposal overlays CSS on a frozen DOM from real bridged game states, with document/dialog scrolling reset before each scene. The focus sweep uses programmatic .focus() in DOM order forward then back, not native Tab. A separate native browser trace checks Tab and Shift+Tab. The tablet search estimates room for 4px focus and scores relative position on ordinary live drops, not deliberate screen switches. Holdouts were checked after selection.",
+  "search": {
+    "focus": {
+      "artifactSha256": "b23afd732b1fa94873066f333b8942dd5688eec6f931a33d0a277ac367d1d1ab",
+      "policy": "Lower cost is better. Two directions in Chromium .focus() order on captured DOM; actual Tab is checked separately on winners. Penalize obstructed corners 1e6, clipped focus, small targets or horizontal overflow 1e4, lost external ring 10, jumps/scroll travel/fold friction as in hill.cjs. Keep incumbent on ties. Training only, no human grades.",
+      "trainingViewports": [
+        [
+          320,
+          480
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          530,
+          320
+        ],
+        [
+          640,
+          360
+        ],
+        [
+          812,
+          375
+        ],
+        [
+          800,
+          540
+        ],
+        [
+          844,
+          600
+        ],
+        [
+          960,
+          560
+        ],
+        [
+          1024,
+          600
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          720,
+          612
+        ],
+        [
+          768,
+          708
+        ],
+        [
+          885,
+          720
+        ],
+        [
+          600,
+          600
+        ],
+        [
+          480,
+          480
+        ],
+        [
+          521,
+          691
+        ]
+      ],
+      "states": [
+        "menu",
+        "inspect",
+        "ledger",
+        "pause",
+        "stock",
+        "choose",
+        "blocked",
+        "compare",
+        "bought",
+        "swap",
+        "paint",
+        "loss",
+        "payout"
+      ],
+      "rounds": 19,
+      "accepted": 8,
+      "rejected": 11,
+      "baseline": {
+        "id": "base",
+        "key": "c9b1e2269efc4c48f482",
+        "cost": 26840632,
+        "chart": {
+          "lost": 25,
+          "fringe": 184,
+          "horizontal": 0,
+          "small": 0,
+          "inset": 0,
+          "widestJump": 568,
+          "jumps": 260,
+          "travel": 49750,
+          "fold": 7936
+        },
+        "css": ""
+      },
+      "winner": "tightPages",
+      "winnerMetrics": {
+        "lost": 0,
+        "fringe": 0,
+        "horizontal": 0,
+        "small": 0,
+        "inset": 0,
+        "widestJump": 558,
+        "jumps": 272,
+        "travel": 50053,
+        "fold": 7936
+      },
+      "ledger": [
+        {
+          "id": "inside",
+          "vs": "base",
+          "claim": "Move every focus ring inside its existing hitbox to avoid clipping.",
+          "before": 26840632,
+          "after": 25311062,
+          "result": "improved",
+          "delta": {
+            "fringe": -156,
+            "inset": 3043
+          },
+          "key": "285a345d6080d01fdfb5"
+        },
+        {
+          "id": "buttonOnly",
+          "vs": "inside",
+          "claim": "Preserve external indicators on switches and summaries while protecting buttons.",
+          "before": 25311062,
+          "after": 25446472,
+          "result": "regressed",
+          "delta": {
+            "fringe": 14,
+            "inset": -459
+          },
+          "key": "26489cbebde8fcfded76"
+        },
+        {
+          "id": "shortFit",
+          "vs": "inside",
+          "claim": "Use one reduced offset on short screens only to reclaim ledger space.",
+          "before": 25311062,
+          "after": 26310632,
+          "result": "regressed",
+          "delta": {
+            "fringe": 103,
+            "inset": -3043
+          },
+          "key": "55cb50145fca9c24b75c"
+        },
+        {
+          "id": "actionsWalk",
+          "vs": "inside",
+          "claim": "Protect shell actions, but leave disclosures and settings at native alignment.",
+          "before": 25311062,
+          "after": 35510655.2,
+          "result": "regressed",
+          "delta": {
+            "lost": 10,
+            "fringe": 23,
+            "inset": -3043,
+            "jumps": 30,
+            "travel": -777
+          },
+          "key": "74e84d5ca83885a25a27"
+        },
+        {
+          "id": "modalFirst",
+          "vs": "inside",
+          "claim": "Protect the modal scrollport plus reserve room before button presses in forms only.",
+          "before": 25311062,
+          "after": 35390651.8,
+          "result": "regressed",
+          "delta": {
+            "lost": 10,
+            "fringe": 11,
+            "inset": -3043,
+            "widestJump": -12,
+            "jumps": 27,
+            "travel": -603
+          },
+          "key": "ef48c47774c79558cee0"
+        },
+        {
+          "id": "shellFirst",
+          "vs": "inside",
+          "claim": "Protect page scrollport, with per-element allowance for all dialog stops.",
+          "before": 25311062,
+          "after": 28280650.6,
+          "result": "regressed",
+          "delta": {
+            "lost": 3,
+            "inset": -3043,
+            "widestJump": -9,
+            "jumps": 24,
+            "travel": 281
+          },
+          "key": "758b921e4eb298fb885c"
+        },
+        {
+          "id": "fitTarget",
+          "vs": "inside",
+          "claim": "Size focus scroll margins to the 6px outline plus subpixel tolerance everywhere.",
+          "before": 25311062,
+          "after": 25250645.1,
+          "result": "improved",
+          "delta": {
+            "fringe": -3,
+            "inset": -3043,
+            "widestJump": -7,
+            "jumps": 17,
+            "travel": 191
+          },
+          "key": "cd11b8c205672255d105"
+        },
+        {
+          "id": "afterOnly",
+          "vs": "fitTarget",
+          "claim": "Use a trailing safety gap only, avoiding extra upward movement on forward Tab.",
+          "before": 25250645.1,
+          "after": 25530645.5,
+          "result": "regressed",
+          "delta": {
+            "fringe": 28,
+            "widestJump": -5,
+            "jumps": 1,
+            "travel": 126
+          },
+          "key": "280debfa533ef1e7b6ef"
+        },
+        {
+          "id": "bothPorts",
+          "vs": "fitTarget",
+          "claim": "Apply one 9px allowance to both scrollports in both directions; no focus styling changes.",
+          "before": 25250645.1,
+          "after": 28280645.6,
+          "result": "regressed",
+          "delta": {
+            "lost": 3,
+            "fringe": 3,
+            "widestJump": -5,
+            "jumps": 1,
+            "travel": 264
+          },
+          "key": "234f3927eeefc6a0038a"
+        },
+        {
+          "id": "stickyShop",
+          "vs": "fitTarget",
+          "claim": "Clear pinned shop header for reverse Tab without imposing its height on other screens.",
+          "before": 25250645.1,
+          "after": 5050665.2,
+          "result": "improved",
+          "delta": {
+            "lost": -20,
+            "fringe": -20,
+            "widestJump": -5,
+            "jumps": 26,
+            "travel": -223
+          },
+          "key": "7e08406413cae2c66bef"
+        },
+        {
+          "id": "shopPort",
+          "vs": "stickyShop",
+          "claim": "Apply stock reserve to the page scrollport only while Foundry stock is present.",
+          "before": 5050665.2,
+          "after": 5050682.2,
+          "result": "regressed",
+          "delta": {
+            "jumps": 15,
+            "travel": 5018
+          },
+          "key": "829ac59a5f42034e25fc"
+        },
+        {
+          "id": "shopHeader",
+          "vs": "stickyShop",
+          "claim": "Apply sticky reserve when edit dialog also leaves wallet pinned in compact layouts.",
+          "before": 5050665.2,
+          "after": 691.4,
+          "result": "improved",
+          "delta": {
+            "lost": -5,
+            "fringe": -5,
+            "jumps": 27,
+            "travel": 4607
+          },
+          "key": "1af20619a90367f459ec"
+        },
+        {
+          "id": "shopTarget",
+          "vs": "shopHeader",
+          "claim": "Prefer target-local allowance on all Foundry controls to limit scrolling outside.",
+          "before": 691.4,
+          "after": 695.2,
+          "result": "regressed",
+          "delta": {
+            "jumps": 9,
+            "travel": -3331
+          },
+          "key": "d8657827713421c9529d"
+        },
+        {
+          "id": "shopSections",
+          "vs": "shopHeader",
+          "claim": "Separate stock purchase safety zone from editor targets, with taller header on 320 widths.",
+          "before": 691.4,
+          "after": 679.4,
+          "result": "improved",
+          "delta": {
+            "jumps": -9,
+            "travel": -4809
+          },
+          "key": "4e9cf3e856e7aa770a00"
+        },
+        {
+          "id": "noOverlap",
+          "vs": "shopSections",
+          "claim": "Unstick wallet on scroll and roll back the extra jump; measure whether it masks keyboard navigation.",
+          "before": 679.4,
+          "after": 664.5,
+          "result": "improved",
+          "delta": {
+            "jumps": -25,
+            "travel": 5100
+          },
+          "key": "3d290b91ee4188baf744"
+        },
+        {
+          "id": "focusWallet",
+          "vs": "noOverlap",
+          "claim": "Unstick wallet only when keyboard focus enters an editing or offer row.",
+          "before": 664.5,
+          "after": 645.6,
+          "result": "improved",
+          "delta": {
+            "jumps": -18,
+            "travel": -4411
+          },
+          "key": "da750c563d7f639ff987"
+        },
+        {
+          "id": "allMargins",
+          "vs": "focusWallet",
+          "claim": "Compare matched per-stop margins instead of scrollport insets, with keyboard-only wallet release.",
+          "before": 645.6,
+          "after": 658.3,
+          "result": "regressed",
+          "delta": {
+            "widestJump": 3,
+            "jumps": 17,
+            "travel": -1201
+          },
+          "key": "dc0227c11f57c966f365"
+        },
+        {
+          "id": "tightPages",
+          "vs": "focusWallet",
+          "claim": "Use smallest CSS-pixel integer above outer edge for scrollbar-only alignment.",
+          "before": 645.6,
+          "after": 640.9,
+          "result": "improved",
+          "delta": {
+            "widestJump": 2,
+            "jumps": -6,
+            "travel": -152
+          },
+          "key": "657e15e8c44126e3a005"
+        },
+        {
+          "id": "tallSections",
+          "vs": "tightPages",
+          "claim": "Reserve a small trailing context line for the destination after keyboard jumps.",
+          "before": 640.9,
+          "after": 653.5,
+          "result": "regressed",
+          "delta": {
+            "widestJump": -15,
+            "jumps": 17,
+            "travel": 483
+          },
+          "key": "67bb281996f3f5c84791"
+        }
+      ]
+    },
+    "tablet": {
+      "artifactSha256": "23ee669f10341b6db8128abae3f0118a643b1fb3de333e10e1cca2c951b7abae",
+      "policy": "CSS overlay on captured browser DOM; no Playwright game mutation. Smaller is better. 100000 per clipped element, insufficient 44px contact area or overflow. 5000 per screen where a normal dock shifts >1px, 15 per px of worst shift, 3 for board drift, 10 for low-information text below 12px. Softer terms: area fill, breathing room, 51px comfort targets, 6px gaps, 22px heat + 14px quota, 17px locks + 16px forecast, right thumb reach. Distinct vectors only; retain incumbent on ties. See tablet-base.cjs. No manual quality scores inferred.",
+      "trainingViewports": [
+        [
+          710,
+          560
+        ],
+        [
+          720,
+          612
+        ],
+        [
+          768,
+          708
+        ],
+        [
+          780,
+          586
+        ],
+        [
+          800,
+          600
+        ],
+        [
+          844,
+          600
+        ],
+        [
+          885,
+          720
+        ],
+        [
+          899,
+          560
+        ],
+        [
+          899,
+          768
+        ],
+        [
+          710,
+          1000
+        ],
+        [
+          800,
+          850
+        ],
+        [
+          820,
+          1180
+        ]
+      ],
+      "states": [
+        "lesson",
+        "taught",
+        "turn",
+        "turnHit",
+        "wrong",
+        "fresh",
+        "stack",
+        "score",
+        "held",
+        "depth2-5",
+        "alt-open",
+        "alt-held",
+        "alt-naive6"
+      ],
+      "rounds": 36,
+      "accepted": 15,
+      "rejected": 21,
+      "baseline": {
+        "id": "base",
+        "key": "1db49d76b858536fad22",
+        "cost": 159.7,
+        "chart": {
+          "off": 0,
+          "small": 0,
+          "spill": 0,
+          "drifting": 0,
+          "jump": 0,
+          "boardJump": 0,
+          "tiny": 0,
+          "minHit": 45,
+          "minRail": 7.2,
+          "minBoard": 267,
+          "fill": 19.6,
+          "access": 9.7,
+          "read": 10,
+          "thumb": 0.7,
+          "breath": 5
+        },
+        "css": ""
+      },
+      "winner": "portraitReach",
+      "winnerMetrics": {
+        "off": 0,
+        "small": 0,
+        "spill": 0,
+        "drifting": 0,
+        "jump": 0,
+        "boardJump": 0,
+        "tiny": 0,
+        "minHit": 51,
+        "minRail": 7.2,
+        "minBoard": 407.5,
+        "fill": 36.8,
+        "access": 0,
+        "read": 0,
+        "thumb": 0,
+        "breath": 0.8
+      },
+      "ledger": [
+        {
+          "id": "plain",
+          "vs": "base",
+          "claim": "Use all height for a side-by-side stage and keep the existing right-hand typography.",
+          "before": 159.7,
+          "after": 60154.3,
+          "result": "regressed",
+          "delta": {
+            "drifting": 12,
+            "jump": 1.6,
+            "minBoard": 177.9,
+            "fill": 15.8,
+            "thumb": 11.6,
+            "breath": -4.7
+          },
+          "key": "c1f9587807eeb8ee572b"
+        },
+        {
+          "id": "railBalance",
+          "vs": "base",
+          "claim": "Give the new rack and full-size labels 350px, sacrificing some stage area.",
+          "before": 159.7,
+          "after": 137.5,
+          "result": "improved",
+          "delta": {
+            "minBoard": 131.2,
+            "fill": 12.1,
+            "thumb": 11.2,
+            "breath": -4.6
+          },
+          "key": "302bb8f57b7d9bef2f94"
+        },
+        {
+          "id": "fixedLabels",
+          "vs": "railBalance",
+          "claim": "Pair values on two rows, use 13px action labels and preserve 320px dock.",
+          "before": 137.5,
+          "after": 60152.9,
+          "result": "regressed",
+          "delta": {
+            "drifting": 12,
+            "jump": 1.6,
+            "minBoard": 46.7,
+            "fill": 3.7,
+            "thumb": -1,
+            "breath": -0.1
+          },
+          "key": "06095fa25c7e4fb021c2"
+        },
+        {
+          "id": "landscapeOnly",
+          "vs": "railBalance",
+          "claim": "Only swap columns where width covers height; retain the tall portrait stage.",
+          "before": 137.5,
+          "after": 45145.8,
+          "result": "regressed",
+          "delta": {
+            "drifting": 9,
+            "jump": 1.6,
+            "minBoard": 46.7,
+            "fill": 6,
+            "thumb": -5.7,
+            "breath": 1
+          },
+          "key": "1056f6f3e5696c39a065"
+        },
+        {
+          "id": "orientationGate",
+          "vs": "railBalance",
+          "claim": "Use the two-column bridge on near-square tablets up to 11:10 height.",
+          "before": 137.5,
+          "after": 50145.3,
+          "result": "regressed",
+          "delta": {
+            "drifting": 10,
+            "jump": 1.6,
+            "minBoard": 46.7,
+            "fill": 6.3,
+            "thumb": -4.8,
+            "breath": 0.6
+          },
+          "key": "bdac7e704bd7bd5c3ca8"
+        },
+        {
+          "id": "landscapeWide",
+          "vs": "railBalance",
+          "claim": "Keep landscape-only; scale dock between 320 and 380px to balance wide screens.",
+          "before": 137.5,
+          "after": 15149.2,
+          "result": "regressed",
+          "delta": {
+            "drifting": 3,
+            "jump": 1.6,
+            "minBoard": 46.7,
+            "fill": 4.1,
+            "thumb": -6.3,
+            "breath": 1.1
+          },
+          "key": "43460f08ac7862016f33"
+        },
+        {
+          "id": "narrowDock",
+          "vs": "railBalance",
+          "claim": "Minimize the sidebar to 302px and reserve the right thumb at 18%.",
+          "before": 137.5,
+          "after": 45143.9,
+          "result": "regressed",
+          "delta": {
+            "drifting": 9,
+            "jump": 1.6,
+            "minBoard": 74.7,
+            "fill": 7,
+            "thumb": -5.6,
+            "breath": 1
+          },
+          "key": "baf6a9d381a9db65cf77"
+        },
+        {
+          "id": "spread",
+          "vs": "railBalance",
+          "claim": "Constrain 328px to 360px based on remaining board width, not full viewport.",
+          "before": 137.5,
+          "after": 30146.6,
+          "result": "regressed",
+          "delta": {
+            "drifting": 6,
+            "jump": 1.6,
+            "minBoard": 34.2,
+            "fill": 5.6,
+            "thumb": -5.9,
+            "breath": 1.1
+          },
+          "key": "3dcb85a88e4c3812868f"
+        },
+        {
+          "id": "squareSafe",
+          "vs": "railBalance",
+          "claim": "Treat 768×708 near-square as portrait; test width-first fallback.",
+          "before": 137.5,
+          "after": 40148.2,
+          "result": "regressed",
+          "delta": {
+            "drifting": 8,
+            "jump": 1.6,
+            "minBoard": 16.8,
+            "fill": 4.9,
+            "thumb": -6.3,
+            "breath": 1.4
+          },
+          "key": "895b2d1bfc1b31e30c56"
+        },
+        {
+          "id": "tallStatus",
+          "vs": "railBalance",
+          "claim": "Expand Play header into four evenly tall single-column status strips on the landscape bridge.",
+          "before": 137.5,
+          "after": 45122.5,
+          "result": "regressed",
+          "delta": {
+            "drifting": 9,
+            "jump": 1.6,
+            "minBoard": 46.7,
+            "fill": 6,
+            "read": -5.1,
+            "thumb": -8.6,
+            "breath": 1
+          },
+          "key": "678946ec1dc129ce6872"
+        },
+        {
+          "id": "stageFocus",
+          "vs": "railBalance",
+          "claim": "Limit sidebar to 318px, reduce stage gutter and increase board height where feasible.",
+          "before": 137.5,
+          "after": 45143.6,
+          "result": "regressed",
+          "delta": {
+            "drifting": 9,
+            "jump": 1.6,
+            "minBoard": 62.2,
+            "fill": 7.4,
+            "thumb": -5.3,
+            "breath": 1.1
+          },
+          "key": "6fb2ea0b7da4a2f861ff"
+        },
+        {
+          "id": "reachMap",
+          "vs": "railBalance",
+          "claim": "Increase action separation and row target size while retaining the existing layout.",
+          "before": 137.5,
+          "after": 85.3,
+          "result": "improved",
+          "delta": {
+            "minBoard": 3.1,
+            "fill": 3.6,
+            "access": -6.7,
+            "thumb": -7,
+            "breath": 1.1
+          },
+          "key": "1b6d438db66c3f9fd301"
+        },
+        {
+          "id": "heatFirst",
+          "vs": "reachMap",
+          "claim": "Boost score and lock figures, leaving target ratio at standard size.",
+          "before": 85.3,
+          "after": 64.3,
+          "result": "improved",
+          "delta": {
+            "read": -5.1,
+            "thumb": -0.6
+          },
+          "key": "7330c991090a3b0fe296"
+        },
+        {
+          "id": "receipt",
+          "vs": "heatFirst",
+          "claim": "Give the forecast its own type hierarchy instead of a uniformly small status stack.",
+          "before": 64.3,
+          "after": 57.9,
+          "result": "improved",
+          "delta": {
+            "read": -1.5,
+            "thumb": -0.4
+          },
+          "key": "0a7ba0f0db6c2f5cc0dd"
+        },
+        {
+          "id": "visualRack",
+          "vs": "receipt",
+          "claim": "Give both material previews 18px tiles and keep labels readable when holding the longest piece.",
+          "before": 57.9,
+          "after": 55,
+          "result": "improved",
+          "delta": {
+            "jump": 0.1,
+            "read": -0.9,
+            "thumb": -0.8
+          },
+          "key": "74b2bafb5883316c2ef0"
+        },
+        {
+          "id": "sideRack",
+          "vs": "visualRack",
+          "claim": "Stack held and next in two full-width rows with larger material previews.",
+          "before": 55,
+          "after": 52.3,
+          "result": "improved",
+          "delta": {
+            "jump": -0.1,
+            "thumb": -1.2
+          },
+          "key": "a7f05dc57d14b3923696"
+        },
+        {
+          "id": "roomyDock",
+          "vs": "sideRack",
+          "claim": "Enlarge adjacent action targets at the expense of well width on short tablets.",
+          "before": 52.3,
+          "after": 55.5,
+          "result": "regressed",
+          "delta": {
+            "minBoard": -49.8,
+            "fill": -3.6,
+            "access": -0.6,
+            "thumb": -0.6,
+            "breath": 0.1
+          },
+          "key": "56b0b153ad60ecc3798b"
+        },
+        {
+          "id": "wideDrop",
+          "vs": "sideRack",
+          "claim": "Make Drop a quarter of dock width on compact landscape, not one fifth.",
+          "before": 52.3,
+          "after": 61.9,
+          "result": "regressed",
+          "delta": {
+            "access": 1.6
+          },
+          "key": "402cf59d7e50e73c5a19"
+        },
+        {
+          "id": "splitButtons",
+          "vs": "sideRack",
+          "claim": "Expand movement tap targets by giving the utility row three columns plus a dedicated inspect/pause pair.",
+          "before": 52.3,
+          "after": 48.5,
+          "result": "improved",
+          "delta": {
+            "access": -0.6,
+            "thumb": -0.2
+          },
+          "key": "4f820759ae39d4f1e960"
+        },
+        {
+          "id": "wristGap",
+          "vs": "splitButtons",
+          "claim": "Keep a 6px gap between targets while expanding Drop vertically and reserving under-thumb space.",
+          "before": 48.5,
+          "after": 7200115.1,
+          "result": "regressed",
+          "delta": {
+            "spill": 72,
+            "access": 11.1
+          },
+          "key": "e164e515c65201a7c30c"
+        },
+        {
+          "id": "compactDock",
+          "vs": "splitButtons",
+          "claim": "Return 28px to the playfield using compact action and icon widths with the same minimum hit area.",
+          "before": 48.5,
+          "after": 110.5,
+          "result": "regressed",
+          "delta": {
+            "minBoard": 43.6,
+            "fill": 2.4,
+            "access": 11.1,
+            "thumb": 0.4,
+            "breath": -0.1
+          },
+          "key": "6efaeee65c57f3a8ebc9"
+        },
+        {
+          "id": "rightWeight",
+          "vs": "splitButtons",
+          "claim": "Try asymmetric stage gutters, using a large touch reserve at the outer edge.",
+          "before": 48.5,
+          "after": 56.7,
+          "result": "regressed",
+          "delta": {
+            "minBoard": -18.6,
+            "fill": -1.4,
+            "thumb": -0.2,
+            "breath": 2.8
+          },
+          "key": "59f370e2911e7c178c0f"
+        },
+        {
+          "id": "alignRows",
+          "vs": "splitButtons",
+          "claim": "Anchor forecast to the touch bank; avoid dead air immediately over actions.",
+          "before": 48.5,
+          "after": 51.2,
+          "result": "regressed",
+          "delta": {
+            "thumb": 2.1,
+            "breath": 0.3
+          },
+          "key": "76843b97ce343c7613b5"
+        },
+        {
+          "id": "contact",
+          "vs": "splitButtons",
+          "claim": "Keep lower controls at 14% from bottom while centering the dashboard.",
+          "before": 48.5,
+          "after": 47,
+          "result": "improved",
+          "delta": {
+            "thumb": -1.5
+          },
+          "key": "80f40f1c30b5ff39eead"
+        },
+        {
+          "id": "forecastCenter",
+          "vs": "contact",
+          "claim": "Put the receipt immediately above the dock, leaving more breathing room below rack.",
+          "before": 47,
+          "after": 26400057.7,
+          "result": "regressed",
+          "delta": {
+            "off": 216,
+            "spill": 48,
+            "thumb": 9.3,
+            "breath": 0.7
+          },
+          "key": "6b1c31d62c37a3d918c1"
+        },
+        {
+          "id": "portraitBoost",
+          "vs": "contact",
+          "claim": "Reclaim tall portrait unused space up to a 55px tile while keeping 317px for controls.",
+          "before": 47,
+          "after": 31.8,
+          "result": "improved",
+          "delta": {
+            "minHit": 7,
+            "fill": 0.4,
+            "access": -2.4
+          },
+          "key": "cf20ca8ac9e9efffe3d2"
+        },
+        {
+          "id": "portraitMetrics",
+          "vs": "portraitBoost",
+          "claim": "Apply heat-first type hierarchy even on portrait tablets, balancing status row.",
+          "before": 31.8,
+          "after": 23.3,
+          "result": "improved",
+          "delta": {
+            "jump": 0.1,
+            "minHit": -1,
+            "read": -2.5
+          },
+          "key": "5e1d18776b428efa75d1"
+        },
+        {
+          "id": "portraitBand",
+          "vs": "portraitMetrics",
+          "claim": "Push portrait dock into thumbs’ lower reach without reducing target sizes.",
+          "before": 23.3,
+          "after": 21.5,
+          "result": "improved",
+          "delta": {
+            "minHit": 2,
+            "fill": -0.4,
+            "thumb": -0.2,
+            "breath": -1.2
+          },
+          "key": "3d3ff0cc77e7ca2dcfa3"
+        },
+        {
+          "id": "broadStage",
+          "vs": "portraitBand",
+          "claim": "Let the board extend to a 16px top and bottom margin on short screens.",
+          "before": 21.5,
+          "after": 20.9,
+          "result": "improved",
+          "delta": {
+            "fill": 0.3
+          },
+          "key": "939ccf07b997703b528c"
+        },
+        {
+          "id": "railRelief",
+          "vs": "broadStage",
+          "claim": "Reduce the rail a little, leaving only 3px total surplus to fit the full plug mark.",
+          "before": 20.9,
+          "after": 44.3,
+          "result": "regressed",
+          "delta": {
+            "minRail": -4,
+            "minBoard": 12.5,
+            "fill": 0.9,
+            "access": 4.2
+          },
+          "key": "8feb7e76d88846625297"
+        },
+        {
+          "id": "railCushion",
+          "vs": "broadStage",
+          "claim": "Reserve extra room for multi-glyph rail labels at the cost of tile scale.",
+          "before": 20.9,
+          "after": 23.7,
+          "result": "regressed",
+          "delta": {
+            "minBoard": -18.6,
+            "fill": -1.4
+          },
+          "key": "01130bcdad13049d10a7"
+        },
+        {
+          "id": "reachBoard",
+          "vs": "broadStage",
+          "claim": "Let screen width reclaim spare dock space only on the tallest near-square views.",
+          "before": 20.9,
+          "after": 20.1,
+          "result": "improved",
+          "delta": {
+            "fill": 0.4
+          },
+          "key": "5fed78e3d29da549b7d6"
+        },
+        {
+          "id": "backplate",
+          "vs": "reachBoard",
+          "claim": "Preserve minimum tap and focus separation inside compact modes by reducing Drop to 16%.",
+          "before": 20.1,
+          "after": 7200086.7,
+          "result": "regressed",
+          "delta": {
+            "spill": 72,
+            "minHit": -8,
+            "access": 11.1
+          },
+          "key": "1f0dec3addbf9926c8c5"
+        },
+        {
+          "id": "touchReserve",
+          "vs": "reachBoard",
+          "claim": "Commit all available spare width to stage while preserving a 12px dock margin at the edge.",
+          "before": 20.1,
+          "after": 19.5,
+          "result": "improved",
+          "delta": {
+            "minBoard": 6.2,
+            "breath": -0.3
+          },
+          "key": "d98e4a37277cde7f9029"
+        },
+        {
+          "id": "shortBench",
+          "vs": "touchReserve",
+          "claim": "Align the dashboard at a fixed 320px minimum width with controls lower and guides above on narrow landscape.",
+          "before": 19.5,
+          "after": 800019,
+          "result": "regressed",
+          "delta": {
+            "spill": 8,
+            "minBoard": 31.2,
+            "fill": 0.7,
+            "thumb": 0.7,
+            "breath": 0.1
+          },
+          "key": "aa61f3ae010788f8ea88"
+        },
+        {
+          "id": "portraitReach",
+          "vs": "touchReserve",
+          "claim": "Boost portrait status HUD while reserving 328px for contact dock and minimizing idle top padding.",
+          "before": 19.5,
+          "after": 18,
+          "result": "improved",
+          "delta": {
+            "jump": -0.1,
+            "minHit": -2,
+            "fill": 0.8,
+            "breath": 0.8
+          },
+          "key": "d3e78b0966eb9197fa87"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "rounds": 55,
+    "accepted": 23,
+    "rejected": 32,
+    "duplicatesCounted": 0
+  },
+  "transfer": {
+    "baseSha256": "d027384d9dfdf89802232d842577b7fe42719014a71727810e72f6ba02cf1a15",
+    "candidateSha256": "d056c125adaf231363469b8e09d9fccc12b5f7139af964f408266b288e3609af",
+    "note": "The tablet winner used an equal 5+5 bank (51px floor). The integrated CSS deliberately preserves the common double-height Drop row and shrinks the minimum action edge to 49px. On the revised Foundry the global 7px scroll padding and a 0px offset for the 3px Next Depth ring protect the edge without disabling sticky wallet behavior. Inspector retained its own margins. Handoff checks do not count as additional rounds.",
+    "training": {
+      "tabletBefore": {
+        "off": 0,
+        "small": 0,
+        "spill": 0,
+        "drifting": 0,
+        "jump": 0,
+        "boardJump": 0,
+        "tiny": 0,
+        "minHit": 45,
+        "minRail": 7.2,
+        "minBoard": 267,
+        "fill": 19.6,
+        "access": 9.7,
+        "read": 10,
+        "thumb": 0.7,
+        "breath": 5
+      },
+      "tabletAfter": {
+        "off": 0,
+        "small": 0,
+        "spill": 0,
+        "drifting": 0,
+        "jump": 0,
+        "boardJump": 0,
+        "tiny": 0,
+        "minHit": 49,
+        "minRail": 7.2,
+        "minBoard": 407.5,
+        "fill": 36.8,
+        "access": 0.4,
+        "read": 0,
+        "thumb": 0,
+        "breath": 0.8
+      },
+      "focusBefore": {
+        "lost": 0,
+        "fringe": 11,
+        "horizontal": 0,
+        "small": 0,
+        "inset": 0,
+        "widestJump": 831,
+        "jumps": 264,
+        "travel": 46225,
+        "fold": 1230
+      },
+      "focusAfterGlobalPaddingOnly": {
+        "lost": 0,
+        "fringe": 3,
+        "horizontal": 0,
+        "small": 0,
+        "inset": 0,
+        "widestJump": 831,
+        "jumps": 272,
+        "travel": 46581,
+        "fold": 1230
+      }
+    },
+    "holdout": {
+      "tabletViewports": [
+        [
+          736,
+          588
+        ],
+        [
+          750,
+          570
+        ],
+        [
+          811,
+          625
+        ],
+        [
+          876,
+          719
+        ],
+        [
+          895,
+          832
+        ],
+        [
+          834,
+          1194
+        ],
+        [
+          853,
+          883
+        ]
+      ],
+      "focusViewports": [
+        [
+          335,
+          513
+        ],
+        [
+          375,
+          667
+        ],
+        [
+          428,
+          926
+        ],
+        [
+          568,
+          320
+        ],
+        [
+          737,
+          393
+        ],
+        [
+          834,
+          512
+        ],
+        [
+          892,
+          695
+        ],
+        [
+          900,
+          568
+        ],
+        [
+          1440,
+          900
+        ]
+      ],
+      "tabletBefore": {
+        "off": 0,
+        "small": 0,
+        "spill": 0,
+        "drifting": 0,
+        "jump": 0,
+        "boardJump": 0,
+        "tiny": 0,
+        "minHit": 45,
+        "minRail": 7.2,
+        "minBoard": 277,
+        "fill": 20.3,
+        "access": 9.7,
+        "read": 10,
+        "thumb": 0.7,
+        "breath": 5
+      },
+      "tabletAfter": {
+        "off": 0,
+        "small": 0,
+        "spill": 0,
+        "drifting": 0,
+        "jump": 0,
+        "boardJump": 0,
+        "tiny": 0,
+        "minHit": 49,
+        "minRail": 7.2,
+        "minBoard": 448,
+        "fill": 37.5,
+        "access": 0.5,
+        "read": 0,
+        "thumb": 0,
+        "breath": 0.9
+      },
+      "focusBefore": {
+        "lost": 0,
+        "fringe": 6,
+        "horizontal": 0,
+        "small": 0,
+        "inset": 0,
+        "widestJump": 815,
+        "jumps": 142,
+        "travel": 24773,
+        "fold": 911
+      },
+      "focusAfterWithNextDepthOffset": {
+        "lost": 0,
+        "fringe": 0,
+        "horizontal": 0,
+        "small": 0,
+        "inset": 0,
+        "widestJump": 815,
+        "jumps": 146,
+        "travel": 24969,
+        "fold": 911
+      }
+    }
+  },
+  "counterexample": {
+    "path": "tests/browser/tablet-sightline.spec.ts",
+    "before": "844×600 had a 197.3×307 board and 16.1px Heat type; required height >520 fails, received 307.",
+    "after": "365.1×568 board, 26px Heat. Isolated bridge with 7px page allowance and 0px offset on Next Depth: Chromium, Firefox and WebKit property run passed (3/3).",
+    "test": "Seed 17190, press Drop with pointer then resize and release away from button. Confirm 18 locks. Sweep eight sizes incl. square; require ten reachable controls, all six row markers aligned, no horizontal scroll, dock shift ≤1px across the deliberate key route at 844×600. Tap the original Drop center. Expect 1447 payout.",
+    "nativeTabChecks": 166,
+    "nativeTabWitnesses": [
+      {
+        "width": 530,
+        "height": 320,
+        "id": "menu",
+        "kind": "native-tabs",
+        "n": 11,
+        "bad": []
+      },
+      {
+        "width": 530,
+        "height": 320,
+        "id": "ledger",
+        "kind": "native-tabs",
+        "n": 26,
+        "bad": []
+      },
+      {
+        "width": 530,
+        "height": 320,
+        "id": "payout",
+        "kind": "native-tabs",
+        "n": 2,
+        "bad": []
+      },
+      {
+        "width": 530,
+        "height": 320,
+        "id": "stock",
+        "kind": "native-tabs",
+        "n": 15,
+        "bad": []
+      },
+      {
+        "width": 530,
+        "height": 320,
+        "id": "compare",
+        "kind": "native-tabs",
+        "n": 14,
+        "bad": []
+      },
+      {
+        "width": 530,
+        "height": 320,
+        "id": "bought",
+        "kind": "native-tabs",
+        "n": 15,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 480,
+        "id": "menu",
+        "kind": "native-tabs",
+        "n": 11,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 480,
+        "id": "ledger",
+        "kind": "native-tabs",
+        "n": 26,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 480,
+        "id": "payout",
+        "kind": "native-tabs",
+        "n": 2,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 480,
+        "id": "stock",
+        "kind": "native-tabs",
+        "n": 15,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 480,
+        "id": "compare",
+        "kind": "native-tabs",
+        "n": 14,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 480,
+        "id": "bought",
+        "kind": "native-tabs",
+        "n": 15,
+        "bad": []
+      }
+    ],
+    "scoreMatches": [
+      {
+        "width": 844,
+        "height": 600,
+        "id": "payoff",
+        "kind": "matched",
+        "noDrift": true,
+        "correct": true
+      },
+      {
+        "width": 530,
+        "height": 320,
+        "id": "payoff",
+        "kind": "matched",
+        "noDrift": true,
+        "correct": true
+      },
+      {
+        "width": 320,
+        "height": 480,
+        "id": "payoff",
+        "kind": "matched",
+        "noDrift": true,
+        "correct": true
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "id": "payoff",
+        "kind": "matched",
+        "noDrift": true,
+        "correct": true
+      },
+      {
+        "width": 710,
+        "height": 560,
+        "id": "payoff",
+        "kind": "matched",
+        "noDrift": true,
+        "correct": true
+      }
+    ],
+    "tabletWitness": [
+      {
+        "width": 844,
+        "height": 600,
+        "id": "start",
+        "kind": "live",
+        "board": [
+          50.9,
+          16,
+          365.1,
+          568
+        ],
+        "drop": [
+          763.4,
+          400,
+          65.7,
+          118
+        ],
+        "dock": [
+          464.1,
+          400,
+          365,
+          118
+        ],
+        "forecast": "Next drop · Setup · +0 Heat · +0 Scrap",
+        "locks": "18",
+        "heat": "0",
+        "heatFont": "26px",
+        "spill": 0,
+        "outside": 0,
+        "focus": "play"
+      },
+      {
+        "width": 844,
+        "height": 600,
+        "id": "projected",
+        "kind": "live",
+        "board": [
+          50.9,
+          16,
+          365.1,
+          568
+        ],
+        "drop": [
+          763.4,
+          400,
+          65.7,
+          118
+        ],
+        "dock": [
+          464.1,
+          400,
+          365,
+          118
+        ],
+        "forecast": "Next drop +1447 Heat +0 Scrap",
+        "locks": "14",
+        "heat": "0",
+        "heatFont": "26px",
+        "spill": 0,
+        "outside": 0,
+        "focus": "play"
+      }
+    ]
+  }
+}

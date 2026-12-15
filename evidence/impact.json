@@ -1,0 +1,10 @@
+{
+  "kind":"change",
+  "paths":["src/client/impact.ts","src/main.ts"],
+  "claim":"On a committed ordinary lock only newly occupied cells receive a short contact print. OS or in-game reduced motion prevents a moving print. A winning first clear leaves a nine-chip miniature per row at payout.",
+  "propertyTest":"tests/browser/impact.spec.ts",
+  "invariants":[
+    {"statement":"Impact rendering reads the committed transition and does not advance the clock or gate input. Its cell coordinates correspond to newly occupied cells or initial cleared rows only.","method":"proof","artifact":"docs/proofs/impact.md"},
+    {"statement":"Reduced-motion profiles skip the animated contact but still display the payout rows.","method":"counterexample","artifact":"tests/browser/impact.spec.ts"}
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "browser": "158.0.8127.0",
+  "baseline": "b23afd732b1fa94873066f333b8942dd5688eec6f931a33d0a277ac367d1d1ab",
+  "integrationControl": "d027384d9dfdf89802232d842577b7fe42719014a71727810e72f6ba02cf1a15",
+  "scope": "Seed 17190, Canvas, reduced motion, real entry. See print-dock.md. H09i incorporates parallel onboarding and rewards; this rerun and tablet bridge/focus work are not extra trials. Provisional variants are named for traceability, never whole-build approvals.",
+  "scale": "Builder comparison per hypothesis: 0 absent or hard guard failed, 1 partial, 2 meets local check. A rejected sub-layout is not eligible to ship until repaired. No averaging or conversion to game ratings.",
+  "trials": [
+    {
+      "id": "H01",
+      "parent": "BASE",
+      "hypothesis": "Guide free fall",
+      "before": 0,
+      "after": 1,
+      "max": 2,
+      "decision": "keep",
+      "reason": "1280 opening: an identifiable shaft, but a repeated mark in every traversed square adds clutter.",
+      "sha256": "bf78231c718fb11a8cb415f4915f6358dc8ac0b39e8916cb8aaf0033763d7c8d",
+      "viewports": [
+        "1280x720",
+        "390x844"
+      ]
+    },
+    {
+      "id": "H02",
+      "parent": "H01",
+      "hypothesis": "Unify the projected piece",
+      "before": 1,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "1280 clear: replace repeated shaft ticks by one chevron per occupied column and draw only the outer landing silhouette.",
+      "sha256": "cf61b9b75dfeee3fab8033cd01e0523854cb4aaf96670fe79c4e22d2d969c291",
+      "viewports": [
+        "1280x720",
+        "320x568"
+      ]
+    },
+    {
+      "id": "H03",
+      "parent": "H02",
+      "hypothesis": "Mark vacant powered slots",
+      "before": 0,
+      "after": 0,
+      "max": 2,
+      "decision": "reject",
+      "reason": "1024 after LLL!!: a projected cell also carried a vacancy dash. Reject this combination.",
+      "sha256": "cead26512a519cf9b64fa0fa280e46323e789ddc386708147948d71cef03d709",
+      "viewports": [
+        "1024x600",
+        "390x844"
+      ]
+    },
+    {
+      "id": "H04",
+      "parent": "H03",
+      "hypothesis": "Exclude projected slots from vacancy marks",
+      "before": 0,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "1024 after LLL!!: covered slots lose their dashes; the remaining gaps stay visible.",
+      "sha256": "c1277a30239de1551e7669431fc98739f6bca44a6bdcd0be9a973de8701111b0",
+      "viewports": [
+        "1024x600"
+      ]
+    },
+    {
+      "id": "H05",
+      "parent": "H04",
+      "hypothesis": "Associate the meters with their labels",
+      "before": 0,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "1024: continuous Heat directly under quota, separate segmented 18-lock meter, 14 segments before lock five.",
+      "sha256": "24eb998b789e8042ee889ed715766c69e8ebb68531e446de8a2e8edb7ed1d740",
+      "viewports": [
+        "1280x720",
+        "1024x600",
+        "390x844",
+        "320x568",
+        "568x320"
+      ]
+    },
+    {
+      "id": "H06",
+      "parent": "H05",
+      "hypothesis": "Make Drop span the touch bank",
+      "before": 1,
+      "after": 0,
+      "max": 2,
+      "decision": "reject",
+      "reason": "530 opening: 46.6px Drop text clipped and movement targets overlapped. Reject geometry.",
+      "sha256": "68461b3f13f3fd8138bb97292a0835f9558519bf77cadfd62a85e4772781c138",
+      "viewports": [
+        "530x320",
+        "568x320",
+        "320x568",
+        "390x844",
+        "1280x720"
+      ]
+    },
+    {
+      "id": "H07",
+      "parent": "H06",
+      "hypothesis": "Reserve 300px for the dock",
+      "before": 0,
+      "after": 0,
+      "max": 2,
+      "decision": "reject",
+      "reason": "530: text fits but board now only 238px high against 252 required. Reject this narrow breakpoint.",
+      "sha256": "23ee669f10341b6db8128abae3f0118a643b1fb3de333e10e1cca2c951b7abae",
+      "viewports": [
+        "530x320",
+        "568x320",
+        "530x540",
+        "320x480",
+        "390x844"
+      ]
+    },
+    {
+      "id": "H08",
+      "parent": "H05",
+      "hypothesis": "Separate actions from utilities on desktop",
+      "before": 1,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "1280: actions occupy one movement row and one Drop bar; Inspect and Pause stop resembling movement keys.",
+      "sha256": "f71f34eda1ccfb0e1c3216595d83ec0644044865f0eb53a61ea3e51c53a0ad2b",
+      "viewports": [
+        "1280x720",
+        "900x560",
+        "1024x600",
+        "530x540"
+      ]
+    },
+    {
+      "id": "H09",
+      "parent": "H08",
+      "hypothesis": "Explain L2 on the board",
+      "before": 0,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "900: installed rail says Row 2, with Spark Plug · L2 linked to the forecast. Gravity Well is not row gated.",
+      "sha256": "98d7e7afa7a54fb41c64e89779d7dc0a027878771fe499ab5f58853e3a0a4949",
+      "viewports": [
+        "1280x720",
+        "900x560",
+        "1024x600"
+      ]
+    },
+    {
+      "id": "H10",
+      "parent": "H09I",
+      "hypothesis": "Bring meter hierarchy to phones",
+      "before": 0,
+      "after": 1,
+      "max": 2,
+      "decision": "keep",
+      "reason": "390: separate meters, numbered socket and 22px counters; 366 still had 1.2px drift with a long mold name.",
+      "sha256": "8bc57ceed7f26cccf2063de5107be5cce223997c2700d5641227eab1395eda93",
+      "viewports": [
+        "390x844",
+        "366x710",
+        "430x932",
+        "375x812"
+      ]
+    },
+    {
+      "id": "H11",
+      "parent": "H09I",
+      "hypothesis": "Restore empty-cell contrast",
+      "before": 0,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "Restore original .046 socket tint, not .10. Red 39/40 violated the <30 guard; original Canvas and WebGL checks pass without relaxing it.",
+      "sha256": "35e527982d0b2e6c5eab3d070dafadd18984c851b54ecdd2630d0a3755779d31",
+      "viewports": [
+        "530x320",
+        "1280x720"
+      ]
+    },
+    {
+      "id": "H12",
+      "parent": "H11",
+      "hypothesis": "Make blocked directions explicit",
+      "before": 0,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "530 after LLL: wall line appears without disabling the target. The taller preview reservation also removes the 366px drift.",
+      "sha256": "4eada5d1f78813a75086524600f16c694c23c802a70b461ee4a82b5b3be1095a",
+      "viewports": [
+        "530x320",
+        "366x710",
+        "1280x720",
+        "320x568",
+        "390x844"
+      ]
+    },
+    {
+      "id": "H13",
+      "parent": "H12",
+      "hypothesis": "Recover the narrow board floor",
+      "before": 0,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "530: 162×252 board, 52×100 Drop, 45px minimum control, no collisions. Thicker grid remains visible on the minimum board.",
+      "sha256": "caedc0aa119f512ac58d2ab84521d11f821f9b4b138c8931752449bd3ef0eeec",
+      "viewports": [
+        "530x320",
+        "568x320",
+        "900x560",
+        "390x844"
+      ]
+    },
+    {
+      "id": "H14",
+      "parent": "BASE",
+      "hypothesis": "Protect the bank and status from physical insets",
+      "before": 0,
+      "after": 2,
+      "max": 2,
+      "decision": "keep",
+      "reason": "390 portrait: −22 top, −9 bottom becomes ≥4px clearance on both sides with Chromium inset override. Same check covers another portrait and landscape.",
+      "sha256": "65de979fdfeda9ebdf1c39250feba366866c24bc2951bce3d3deca55a0aaa719",
+      "viewports": [
+        "530x320",
+        "1280x720",
+        "390x844",
+        "1024x600",
+        "320x568",
+        "568x320",
+        "366x710",
+        "900x560",
+        "320x480"
+      ]
+    }
+  ],
+  "candidateMeasurements": [
+    {
+      "size": [
+        530,
+        320
+      ],
+      "stage": [
+        33,
+        34,
+        162,
+        252
+      ],
+      "drop": [
+        472,
+        193.8,
+        52,
+        100
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "stage": [
+        422.1,
+        21,
+        435.8,
+        678
+      ],
+      "drop": [
+        931.5,
+        418.6,
+        268.8,
+        57
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "stage": [
+        38,
+        154.1,
+        314,
+        488.4
+      ],
+      "drop": [
+        308.4,
+        714.5,
+        75.6,
+        114
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    },
+    {
+      "size": [
+        1024,
+        600
+      ],
+      "stage": [
+        332.6,
+        21,
+        358.7,
+        558
+      ],
+      "drop": [
+        759.8,
+        358.6,
+        247,
+        57
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    },
+    {
+      "size": [
+        320,
+        568
+      ],
+      "stage": [
+        62.3,
+        103.7,
+        195.4,
+        304
+      ],
+      "drop": [
+        252.4,
+        463.8,
+        61.6,
+        94
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    },
+    {
+      "size": [
+        568,
+        320
+      ],
+      "stage": [
+        33,
+        14,
+        187.7,
+        292
+      ],
+      "drop": [
+        510,
+        201.9,
+        52,
+        100
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    },
+    {
+      "size": [
+        366,
+        710
+      ],
+      "stage": [
+        67.3,
+        151.3,
+        231.4,
+        360
+      ],
+      "drop": [
+        289.2,
+        583.2,
+        70.8,
+        114
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    },
+    {
+      "size": [
+        900,
+        560
+      ],
+      "stage": [
+        319,
+        76.2,
+        262,
+        407.5
+      ],
+      "drop": [
+        647,
+        338.6,
+        247,
+        57
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    },
+    {
+      "size": [
+        320,
+        480
+      ],
+      "stage": [
+        90.6,
+        103.7,
+        138.8,
+        216
+      ],
+      "drop": [
+        252.4,
+        375.8,
+        61.6,
+        94
+      ],
+      "dropYRange": 0.0,
+      "outside": 0,
+      "errors": 0
+    }
+  ]
+}

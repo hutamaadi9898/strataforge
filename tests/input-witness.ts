@@ -116,13 +116,14 @@ export const cases:Record<string,Case>={
     expect(await audio()).toBe('off')
   },
   I08: async(p,open,q)=>{
+    await useRouteClock(p)
     await open()
     await press(p,'c')
     await press(p,'x')
     expect(await q('#last').innerText()).toContain('Lower to turn')
     expect(await q('#board').getAttribute('data-pose')).toBe('4,14,0')
     await p.keyboard.down('ArrowDown')
-    await p.waitForTimeout(100)
+    await p.clock.runFor(100)
     await p.keyboard.up('ArrowDown')
     expect(await q('#board').getAttribute('data-pose')).toMatch(/,0$/)
     await press(p,'x')
@@ -148,6 +149,7 @@ export const cases:Record<string,Case>={
     expect(await q('#locks').innerText()).toBe('18')
   },
   I11: async(p,open,q)=>{
+    await useRouteClock(p)
     await open()
     await press(p,'i')
     const text=await q('#inspect-info').innerText()
@@ -321,6 +323,7 @@ export const cases:Record<string,Case>={
     expect(await q('#inspect-panel').isVisible()).toBe(true)
   },
   I26: async(p,open,q)=>{
+    await useRouteClock(p)
     await open()
     const label=()=>q('#board').getAttribute('aria-label')
     expect(await label()).toContain('Landing: iron C4 R1, coal C5 R1, iron C4 R2')

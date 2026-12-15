@@ -1,0 +1,31 @@
+{
+  "kind": "bug-fix",
+  "claim": "An affordable bolt opens on a legal destination, not an occupied mount. Selecting an occupied socket invalidates confirmation, and cancel restores focus without spending. Valid edits show a resolver example or an explicit Slag limitation alongside the resulting wallet.",
+  "paths": [
+    "src/client/shop.ts"
+  ],
+  "propertyTest": "tests/browser/foundry-bench.spec.ts",
+  "reproducer": "Seed 17190; LLL!!RRR!RR!WWLL! (W=x, !=Space); Continue → Gravity Well. a64438c focused occupied L2, then reported only Occupied. Choose an empty socket. R4 gave a balance without a material example. On the fourth layout, Slag Crusher → R4 still called for moving before a lift, though the Foundry is the only place to move it.",
+  "invariants": [
+    {
+      "statement": "An accepted preview uses the same pure purchase result as commit and a separate example grid. The wallet and save do not change before confirmation.",
+      "method": "proof",
+      "artifact": "docs/proofs/foundry-bench.md"
+    },
+    {
+      "statement": "Only the lowest socket can trigger Slag Crusher in the current slice, and only during Depth 2.",
+      "method": "proof",
+      "artifact": "docs/proofs/foundry-bench.md"
+    },
+    {
+      "statement": "When a vacant socket exists, opening a buy editor initially focuses one. An occupied destination is inspectable but cannot be confirmed.",
+      "method": "counterexample",
+      "artifact": "tests/browser/foundry-bench.spec.ts"
+    },
+    {
+      "statement": "During the first visit, a high Crusher placement remains legal but inert. Its focused L2 shortcut always opens a cancelable draft, never a purchase or implicit swap.",
+      "method": "counterexample",
+      "artifact": "tests/browser/foundry-bench.spec.ts"
+    }
+  ]
+}

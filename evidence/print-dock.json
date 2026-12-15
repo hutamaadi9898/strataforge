@@ -1,0 +1,11 @@
+{
+  "kind": "bug-fix",
+  "claim": "The active HUD clears the measured safe areas, reserves the powered landing and separates hard drop from the movement band without changing the game rules.",
+  "paths": ["src/render.ts","src/main.ts"],
+  "propertyTest": "tests/browser/print-dock.spec.ts",
+  "reproducer": "a64438c, Chromium Canvas seed 17190, 390x844, Emulation.setSafeAreaInsetsOverride top 47 bottom 34, Start, Left. Status and bank intruded 22 and 9 CSS px into the respective insets. Also compare the 530x320 height constraint and first wedge across columns 1 to 8.",
+  "invariants": [
+    {"statement":"Each descent shaft spans only the gap between the active and projected silhouettes in its own column; row notches do not claim projected slots.","method":"proof","artifact":"docs/proofs/print-dock.md"},
+    {"statement":"At the tested viewport and inset combinations the entire active area fits. Displayed wall stops track the live pose without consuming a lock.","method":"counterexample","artifact":"tests/browser/print-dock.spec.ts"}
+  ]
+}

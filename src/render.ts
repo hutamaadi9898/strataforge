@@ -28,15 +28,16 @@ function glyph(g:GameObjects.Graphics,x:number,y:number,id:MaterialId,ghost:bool
 function tile(g:GameObjects.Graphics,col:number,row:number,id:MaterialId,active=false){
   const x=(col-1)*box,y=(14-row)*box
   g.fillStyle(color(id)).fillRect(x+2,y+2,box-4,box-4)
-  g.fillStyle(0xffefcb,.28).fillRect(x+3,y+3,box-6,5).fillRect(x+3,y+8,4,36)
-  g.fillStyle(0x140b1a,.42).fillRect(x+3,y+46,box-6,7).fillRect(x+48,y+9,5,37)
-  g.fillStyle(0xffefcb,.46).fillTriangle(x+3,y+3,x+16,y+3,x+3,y+16)
+  g.fillStyle(0xffefcb,.3).fillRect(x+3,y+3,box-6,6).fillRect(x+3,y+9,5,36)
+  g.fillStyle(0x140b1a,.54).fillRect(x+3,y+46,box-6,7).fillRect(x+47,y+9,6,37)
+  g.fillStyle(0xffefcb,.47).fillTriangle(x+3,y+3,x+20,y+3,x+3,y+20)
+  g.fillStyle(0x140b1a,.38).fillTriangle(x+53,y+53,x+38,y+53,x+53,y+38)
   if(!active)g.lineStyle(2,id==='coal'||id==='slag'?0xc9abb0:0x8f808c).strokeRect(x+2,y+2,box-4,box-4)
   glyph(g,x,y,id,false)
 }
 
-function outline(g:GameObjects.Graphics,cells:ReturnType<typeof poseCells>){
-  g.lineStyle(4,0xffe3a2)
+function outline(g:GameObjects.Graphics,cells:ReturnType<typeof poseCells>,ghost=false){
+  g.lineStyle(4,ghost?0xffbe4c:0xfff1cf)
   for(const {col,row} of cells){
     const x=(col-1)*box,y=(14-row)*box
     const open=(dx:number,dy:number)=>!cells.some(c=>c.col===col+dx&&c.row===row+dy)
@@ -47,19 +48,37 @@ function outline(g:GameObjects.Graphics,cells:ReturnType<typeof poseCells>){
   }
 }
 
+function descent(g:GameObjects.Graphics,cells:ReturnType<typeof poseCells>,fall:number){
+  for(const {col,row} of cells){
+    if(cells.some(c=>c.col===col&&c.row<row))continue
+    const crown=Math.max(...cells.filter(c=>c.col===col).map(c=>c.row))-fall
+    if(row<=crown+1)continue
+    const x=(col-1)*box,y=(15-row)*box
+    g.fillStyle(0xffbe4c,.06).fillRect(x,y,box,(row-crown-1)*box)
+    const end=(14-crown)*box
+    g.lineStyle(4,0xffbd61,.5).beginPath().moveTo(x+16,end-25).lineTo(x+28,end-15).lineTo(x+40,end-25).strokePath()
+  }
+}
+
 function draw(g:GameObjects.Graphics,{state,forecast,cursor}:View){
+  const landing=state.phase.kind==='crucible'&&forecast?poseCells({...state.phase.active,anchor:forecast.landing},state.rack):[]
   g.clear().fillStyle(0x100d19).fillRect(0,0,width,height)
   for(const id of catalog.socketIds){
     if(!state.sockets[id]||state.sockets[id]==='gravity_well')continue
     const y=(14-catalog.sockets[id].row)*box
     g.fillStyle(0xffc461,.046).fillRect(0,y,width,box)
-    const x=catalog.sockets[id].wall==='left'?0:width-6
-    g.fillStyle(0xffda76).fillRect(x,y+6,6,box-12)
+    const left=catalog.sockets[id].wall==='left'
+    g.fillStyle(0xffda76).fillRect(left?0:width-6,y+6,6,box-12)
+    for(let col=0;col<9;col++){
+      if(landing.some(cell=>cell.col===col+1&&cell.row===catalog.sockets[id].row))continue
+      const x=col*box
+      g.fillStyle(0xffbf52,.45).fillRect(x+14,y+46,28,4)
+    }
   }
-  g.lineStyle(1,0x443243)
+  g.lineStyle(3,0x362937)
   for(let i=0;i<=9;i++)g.lineBetween(i*box,0,i*box,height)
   for(let i=0;i<=14;i++)g.lineBetween(0,i*box,width,i*box)
-  g.lineStyle(2,0x654653)
+  g.lineStyle(3,0x57424f)
   for(const boundary of [3,6])g.lineBetween(boundary*box,0,boundary*box,height)
   g.fillStyle(0xa46973,.56)
   for(let i=1;i<9;i++)for(let j=1;j<14;j++)g.fillRect(i*box-1.5,j*box-1.5,3,3)
@@ -75,15 +94,16 @@ function draw(g:GameObjects.Graphics,{state,forecast,cursor}:View){
   }
   if(state.phase.kind==='crucible'){
     const p=state.phase.active
+    const cells=poseCells(p,state.rack)
     if(forecast){
-      for(const {col,row,material} of poseCells({...p,anchor:forecast.landing},state.rack)){
+      descent(g,cells,p.anchor[1]-forecast.landing[1])
+      for(const {col,row,material} of landing){
         const x=(col-1)*box,y=(14-row)*box
-        g.fillStyle(0xffd266,.1).fillRect(x+4,y+4,box-8,box-8)
-        g.lineStyle(3,0xffd266).strokeRect(x+5,y+5,box-10,box-10)
+        g.fillStyle(0xffc461,.15).fillRect(x+2,y+2,box-4,box-4)
         glyph(g,x,y,material,true)
       }
+      outline(g,landing,true)
     }
-    const cells=poseCells(p,state.rack)
     for(const {col,row,material} of cells)tile(g,col,row,material,true)
     outline(g,cells)
     if(forecast && p.anchor[1]===forecast.landing[1]){

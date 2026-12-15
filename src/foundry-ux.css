@@ -1,0 +1,62 @@
+#foundry.sheet{padding:clamp(12px,2vw,22px);margin-block:12px}
+#foundry .shop-top{padding-block:4px;margin:0}
+#foundry .press-line{margin:8px 0 12px;font-size:.93em}
+#foundry .press-line span{display:inline-block;white-space:nowrap}
+#foundry #stock h2{margin:10px 0 6px}
+#foundry #terms{margin:0 0 9px;color:var(--faint);font-size:.9em}
+#foundry #stock .offer{padding:5px 10px;line-height:1.3;min-height:58px}
+#foundry .offer strong{font:700 1em var(--mono)}
+#foundry .offer strong small{text-align:right;font:500 .88em system-ui}
+#foundry #stock .actions{margin:0;gap:7px}
+#foundry #stock .actions button{text-align:left;padding:5px 10px}
+#foundry #stock .actions small{display:block}
+#foundry #stock .actions button[data-vial]{flex:1 1 7rem}
+#foundry .actions button[data-from]{width:100%}
+@media(max-width:620px){
+  #foundry h1{font-size:clamp(1.2rem,6vw,1.6rem);margin:0}
+  #foundry #wallet{font-size:1rem}
+  #foundry #stock .offer{gap:7px;padding:6px}
+  #foundry #stock .offer::before{width:30px}
+}
+#foundry #options p{margin:0}
+#foundry #options .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#foundry [data-to]{padding:5px;line-height:1.15}
+#foundry [data-to] small{display:block}
+#foundry [data-to][data-blocked=true]:not([aria-pressed=true]){border-style:dashed;background:var(--ink)}
+#foundry [data-to][aria-pressed=true] b{color:inherit}
+#foundry #comparison{font-weight:600;display:grid;gap:3px;color:var(--paper);font-size:.95em;min-height:5.9em;align-content:start}
+#foundry #comparison strong{font:800 1.1em var(--mono)}
+#foundry #comparison span{color:var(--sea)}
+#foundry #comparison small{font-size:.94em}
+#foundry #edit>.actions{margin:8px 0 0}
+#foundry #edit>.actions button{flex:1}
+#foundry #edit-title[data-conduit]::before{content:"";display:inline-block;vertical-align:middle;width:42px;height:42px;margin-right:7px;background:var(--crest) center/contain no-repeat}
+#foundry #edit-title[data-conduit=spark_plug]::before{display:none}
+#foundry #options label{display:flex;align-items:center;gap:10px;margin-top:8px}
+#foundry #mold{max-width:calc(100% - 55px)}
+#foundry button{scroll-margin-block:72px 10px}
+#foundry:has(#edit:not([hidden])) .shop-top{position:static}
+@media(max-width:370px),(max-height:440px){
+  #foundry:has(#edit:not([hidden])) :is(h1,.shop-top){display:none}
+  #foundry #edit-title{margin:0 0 5px;font-size:1em}
+  #foundry #edit-title[data-conduit]::before{width:32px;height:32px}
+  #foundry #edit>.actions button{padding:5px}
+  #foundry #options .actions{margin:8px 0}
+  #foundry #comparison{margin-top:6px}
+  #foundry .press-line{margin-top:0}
+}
+@media(max-height:440px) and (min-width:510px){
+  #foundry:has(#edit:not([hidden])) .press-line{display:none}
+  #foundry #edit{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+  #foundry #edit-title{grid-column:1/-1}
+  #foundry #options{grid-column:1;grid-row:2/4}
+  #foundry #comparison{grid-column:2;grid-row:2}
+  #foundry #edit>.actions{grid-column:2;grid-row:3;align-self:end}
+}
+#foundry #edit :is(button,select){scroll-margin-block:10px}
+#foundry #edit{scroll-margin-block:10px}
+@media(max-height:530px) and (max-width:509px){
+  #foundry:has(#edit:not([hidden])) :is(.press-line,.shop-top,h1){display:none}
+  #foundry #edit-title{font-size:1em;margin:0}
+  #foundry #edit>.actions button{padding:5px}
+}

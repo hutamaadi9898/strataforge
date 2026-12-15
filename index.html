@@ -56,10 +56,14 @@
   <section id="play" tabindex="-1" aria-label="Playfield" hidden>
     <header id="status">
       <div class="values">
-        <span><span class="depth-label">Depth</span> <b id="depth"></b></span><span class="heat-value">Heat <b id="heat"></b> <span class="heat-goal">/ <span id="target"></span></span></span>
-        <span>Locks left <b id="locks"></b></span><span>Scrap <b id="scrap"></b></span>
+        <span class="depth-value"><span class="depth-label">Depth</span> <b id="depth"></b><span class="depth-total"> / 3</span></span>
+        <span class="heat-value">
+          <span>Heat</span> <b id="heat"></b> <span class="heat-goal">/ <span id="target"></span></span>
+          <progress id="quota" aria-label="Heat toward target" value="0" max="1200"></progress>
+        </span>
+        <span class="locks-value">Locks left <b id="locks"></b><span class="charges" aria-hidden="true"></span></span>
+        <span class="scrap-value">Scrap <b id="scrap"></b></span>
       </div>
-      <progress id="quota" aria-label="Heat toward target" value="0" max="1200"></progress>
       <div class="rack"><span>Hold <b id="held"></b><span class="mini" id="held-shape" role="img"></span></span><span>Next <b id="next"></b><span class="mini" id="next-shape" role="img"></span></span></div>
       <div id="threat"></div>
     </header>
@@ -69,34 +73,68 @@
       <div id="right-rail" class="rail"></div>
     </div>
     <div id="info">
+      <div id="power-note" aria-hidden="true">
+        <svg viewBox="0 0 46 46">
+          <path fill="#83233a" d="M27 4L30 16L42 10L36 21L46 25L34 28L39 41L28 34L20 46L17 33L4 40L10 28L0 25L13 20L8 8L19 15Z"/>
+          <path fill="#ffb33e" d="M27 0L30 12L42 6L36 17L46 21L34 24L39 37L28 30L20 42L17 29L4 36L10 24L0 21L13 16L8 4L19 11Z"/>
+          <path fill="#fff0cb" d="M25 9L27 17L36 21L26 23L21 33L19 24L10 21L20 18Z"/>
+        </svg>
+        <span id="spark-location"></span>
+      </div>
       <div class="forecast"><strong id="forecast"></strong> <span id="forecast-detail"></span></div>
       <div id="last" role="status"></div>
     </div>
     <nav id="controls" aria-label="Game controls">
-      <button data-act="left" title="Move left (A)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L1 8L6 13 M1 8H15"/></svg>Left</button>
-      <button data-act="right" title="Move right (D)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L15 8L10 13 M15 8H1"/></svg>Right</button>
-      <button data-act="ccw" aria-label="Rotate counterclockwise" title="Rotate counterclockwise (Z)"><span aria-hidden="true">↶</span> CCW</button>
-      <button data-act="cw" aria-label="Rotate clockwise" title="Rotate clockwise (X)"><span aria-hidden="true">↷</span> CW</button>
-      <button data-act="down" title="Soft drop (S)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10L8 15L13 10 M8 15V1"/></svg>Down</button>
-      <button data-act="hold" title="Swap once per lock (C)">Hold</button>
-      <button data-act="vent" title="Remove the top two occupied rows (V)">Vent</button>
-      <button data-act="inspect" title="Inspect the board (I)">Inspect</button>
-      <button data-act="pause" title="Pause (Escape)">Pause</button>
-      <button data-act="drop" class="primary" title="Lock at the outline (Space)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5L8 11L14 5M2 15H14M8 1V10"/></svg>Drop</button>
+      <button data-act="left" aria-label="Left" aria-keyshortcuts="A ArrowLeft" title="Move left (A)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L3 12L12 21M3 12H23"/><path class="barrier" d="M2 1V23"/></svg>Left</button>
+      <button data-act="right" aria-label="Right" aria-keyshortcuts="D ArrowRight" title="Move right (D)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L21 12L12 21M21 12H1"/><path class="barrier" d="M22 1V23"/></svg>Right</button>
+      <button data-act="down" aria-label="Down" aria-keyshortcuts="S ArrowDown" title="Soft drop (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12L12 21L21 12M12 21V1"/><path class="barrier" d="M1 22H23"/></svg>Down</button>
+      <button data-act="ccw" aria-label="Rotate counterclockwise" aria-keyshortcuts="Z" title="Rotate counterclockwise (Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V11H11M4 11A8.5 8.5 0 1 1 12 21"/><path class="barrier" d="M2 22L22 2"/></svg>CCW</button>
+      <button data-act="cw" aria-label="Rotate clockwise" aria-keyshortcuts="X ArrowUp" title="Rotate clockwise (X)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3V11H13M20 11A8.5 8.5 0 1 0 12 21"/><path class="barrier" d="M2 22L22 2"/></svg>CW</button>
+      <button data-act="drop" class="primary" aria-label="Drop" aria-keyshortcuts="Space" title="Lock at the outline (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7L12 15L20 7M2 21H22M12 1V14"/></svg>Drop</button>
+      <button data-act="hold" aria-keyshortcuts="C" title="Swap once per lock (C)">Hold</button>
+      <button data-act="vent" aria-keyshortcuts="V" title="Remove the top two occupied rows (V)">Vent</button>
+      <button data-act="inspect" aria-label="Inspect" aria-keyshortcuts="I" title="Inspect the board (I)">Inspect</button>
+      <button data-act="pause" aria-label="Pause" aria-keyshortcuts="Escape" title="Pause (Escape)">Pause</button>
       <button id="skip">Skip</button>
       <button id="practice-back">Menu</button>
       <button id="lesson-start" class="primary">Start run</button>
     </nav>
     <div id="help">Move ← → · Rotate Z / X · Drop Space · Hold C · Vent V · Inspect I · Pause Esc</div>
   </section>
-  <section id="payout" class="sheet" hidden>
-    <h1 id="payout-title">Depth cleared</h1><p id="payout-heat"></p>
-    <dl id="breakdown"></dl><button id="continue" class="primary">Continue</button>
+  <section id="payout" class="sheet" hidden aria-labelledby="payout-title">
+    <h1 id="payout-title"></h1>
+    <div id="payout-heat">
+      <p id="payout-score"></p>
+      <details>
+        <summary id="payout-step"></summary>
+        <p id="payout-formula"></p>
+      </details>
+    </div>
+    <p id="reward"></p>
+    <button id="continue" class="primary" aria-describedby="payout-title payout-score reward balance-label payout-wallet">Continue to Foundry</button>
+    <dl id="breakdown" aria-label="Scrap balance"></dl>
   </section>
   <section id="foundry" class="sheet" hidden aria-label="Foundry"></section>
-  <section id="result" class="sheet" hidden>
-    <h1 id="ending"></h1><p id="final-score"></p><p id="final-drop"></p>
-    <div class="actions"><button id="new-run" class="primary">New run</button><button data-save-replay>Export replay</button><button id="menu">Menu</button></div>
+  <section id="result" class="sheet" hidden aria-labelledby="ending">
+    <h1 id="ending"></h1>
+    <div id="snapshot" role="img"></div>
+    <div id="final-score">
+      <p id="final-depth"></p>
+      <p id="final-total"></p>
+    </div>
+    <div id="debrief">
+      <strong id="finish-gap"></strong>
+      <p id="finish-tip"></p>
+      <p id="finish-best"></p>
+    </div>
+    <details id="final-drop">
+      <summary id="final-step"></summary>
+      <p id="final-formula"></p>
+    </details>
+    <div class="actions">
+      <button id="new-run" class="primary" aria-describedby="ending final-depth finish-gap finish-tip">Retry this seed</button>
+      <button data-save-replay>Export replay</button><button id="menu">Menu</button>
+    </div>
   </section>
   <aside id="warning" role="status" hidden></aside>
   <dialog id="pause-panel" aria-labelledby="pause-heading">

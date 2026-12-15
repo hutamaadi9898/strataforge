@@ -1,0 +1,512 @@
+{
+  "referenceOfflineSha256": "b53012569a06d576ca04c36efcf36606d0a048bb1ca2a57c82f78e8ec194bd76",
+  "environment": "Chromium 158.0.8127.0, canvas, emulated touch, reduced motion; isolated P2.3 Inspect lane",
+  "route": "17190, Start, LLL!!RRR!RR!WWLL, I, Right, measure, Left, measure pan y, Right; 32 ms controlled frames after gameplay commands",
+  "method": "One CSS override at a time appended to A and removed before the next. Measurements are CSS pixels. Each viewport is a witness, not a separate comparison. See inspect-map.md.",
+  "trials": {
+    "A": {
+      "hypothesis": "current",
+      "css": "",
+      "outcomes": {
+        "320x480": {
+          "pitch": 16,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 45,
+          "buttonMinW": 50.1,
+          "buttonMinH": 45,
+          "arrowY": 233,
+          "overflow": 0,
+          "shift": -1
+        },
+        "320x568": {
+          "pitch": 16,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 50.1,
+          "buttonMinH": 45,
+          "arrowY": 235,
+          "overflow": 0,
+          "shift": 0
+        },
+        "390x844": {
+          "pitch": 23,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 52.1,
+          "buttonMinH": 45,
+          "arrowY": 348,
+          "overflow": 0,
+          "shift": 0
+        },
+        "530x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 25,
+          "buttonMinW": 72.4,
+          "buttonMinH": 45,
+          "arrowY": 150,
+          "overflow": 0,
+          "shift": 0
+        },
+        "568x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 25,
+          "buttonMinW": 81.2,
+          "buttonMinH": 45,
+          "arrowY": 150,
+          "overflow": 0,
+          "shift": 0
+        },
+        "530x360": {
+          "pitch": 17.2,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 66.7,
+          "buttonMinH": 45,
+          "arrowY": 151,
+          "overflow": 0,
+          "shift": 0
+        },
+        "1024x600": {
+          "pitch": 29.5,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 90,
+          "buttonMinH": 45,
+          "arrowY": 194,
+          "overflow": 0,
+          "shift": 0
+        },
+        "1280x720": {
+          "pitch": 32,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 84.3,
+          "buttonMinH": 45,
+          "arrowY": 198,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "a64438c + Inspect projection",
+      "decision": "reference",
+      "reason": "A single in-dialog board and responsive controls expose all coordinates. A scoring Read button remains below the short-screen fold."
+    },
+    "B": {
+      "hypothesis": "more room for four large horizontal portrait controls",
+      "css": "@media(max-width:529px){#inspect-panel{grid-template-areas:\"map key\" \"map cursor\" \"pad pad\" \"forecast forecast\" \"again again\" \"info info\"}#inspect-panel #position{grid-template-columns:repeat(4,minmax(0,1fr))}}",
+      "outcomes": {
+        "320x480": {
+          "pitch": 16,
+          "hiddenMap": 0,
+          "hiddenScore": 44,
+          "hiddenRead": 99,
+          "buttonMinW": 66,
+          "buttonMinH": 45,
+          "arrowY": 339,
+          "overflow": 0,
+          "shift": 0
+        },
+        "320x568": {
+          "pitch": 16,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 17,
+          "buttonMinW": 66,
+          "buttonMinH": 45,
+          "arrowY": 342,
+          "overflow": 0,
+          "shift": 0
+        },
+        "390x844": {
+          "pitch": 23,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 82.8,
+          "buttonMinH": 45,
+          "arrowY": 455,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "reject",
+      "reason": "Larger portrait buttons cost the last 44 px of the 320×480 calculation and 17 px of the 320×568 Read button."
+    },
+    "C": {
+      "hypothesis": "enlarge portrait map for at-a-glance material recognition",
+      "css": "@media(max-width:529px){#inspect-panel{--pitch:min(29px,calc((90vw - 118px)/9))}}",
+      "outcomes": {
+        "320x480": {
+          "pitch": 18.9,
+          "hiddenMap": 0,
+          "hiddenScore": 33,
+          "hiddenRead": 88,
+          "buttonMinW": 44,
+          "buttonMinH": 45,
+          "arrowY": 276,
+          "overflow": 0,
+          "shift": 0
+        },
+        "320x568": {
+          "pitch": 18.9,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 5,
+          "buttonMinW": 44,
+          "buttonMinH": 45,
+          "arrowY": 278,
+          "overflow": 0,
+          "shift": 0
+        },
+        "390x844": {
+          "pitch": 25.9,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 44,
+          "buttonMinH": 45,
+          "arrowY": 392,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "reject",
+      "reason": "At 320×480 the enlarged map takes the last 33 px of the score offscreen, and the 44 px pan button minimum leaves no slack."
+    },
+    "D": {
+      "hypothesis": "recover scoring Read on short portrait by closing leading, not shrinking targets",
+      "css": "@media(max-width:529px) and (max-height:550px){#pause-panel:has(#inspect-panel:not([hidden])){padding:8px 10px}#pause-panel:has(#inspect-panel:not([hidden]))>.actions:first-of-type{margin-bottom:9px}#inspect-panel{row-gap:7px}#inspect-key{gap:4px}#inspect-panel #cursor{font-size:.86rem}#inspect-panel #projection{font-size:.83rem;line-height:1.25;padding-top:5px}}",
+      "outcomes": {
+        "320x480": {
+          "pitch": 16,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 50.1,
+          "buttonMinH": 45,
+          "arrowY": 225,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "keep",
+      "reason": "The 320×480 Read overrun goes from 45 to 0 with all controls still at least 50×45."
+    },
+    "E": {
+      "hypothesis": "put Read before scoring to keep a visible button at all sizes",
+      "css": "@media(max-width:529px){#inspect-panel{grid-template-areas:\"map key\" \"map cursor\" \"map pad\" \"again again\" \"forecast forecast\" \"info info\"}}",
+      "outcomes": {
+        "320x480": {
+          "pitch": 16,
+          "hiddenMap": 0,
+          "hiddenScore": 45,
+          "hiddenRead": 0,
+          "buttonMinW": 50.1,
+          "buttonMinH": 45,
+          "arrowY": 233,
+          "overflow": 0,
+          "shift": -1
+        },
+        "320x568": {
+          "pitch": 16,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 50.1,
+          "buttonMinH": 45,
+          "arrowY": 235,
+          "overflow": 0,
+          "shift": 0
+        },
+        "390x844": {
+          "pitch": 23,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 52.1,
+          "buttonMinH": 45,
+          "arrowY": 348,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "reject",
+      "reason": "Moving Read up hides the last 45 px of the 320×480 breakdown."
+    },
+    "F": {
+      "hypothesis": "replace wide pan row with 2×2 large landscape pad",
+      "css": "@media(min-width:530px) and (max-height:475px){#inspect-panel #position{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+      "outcomes": {
+        "530x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 25,
+          "hiddenRead": 77,
+          "buttonMinW": 151.7,
+          "buttonMinH": 45,
+          "arrowY": 150,
+          "overflow": 0,
+          "shift": 0
+        },
+        "568x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 25,
+          "hiddenRead": 77,
+          "buttonMinW": 165.2,
+          "buttonMinH": 45,
+          "arrowY": 150,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "reject",
+      "reason": "The larger landscape pad takes 25 px of the forecast offscreen and pushes Read down 52 px."
+    },
+    "G": {
+      "hypothesis": "place Read opposite legend on short landscape",
+      "css": "@media(min-width:530px) and (max-height:360px){#inspect-panel{grid-template-columns:auto minmax(0,1fr) 78px;column-gap:9px;grid-template-areas:\"map key again\" \"map cursor cursor\" \"map pad pad\" \"map forecast forecast\" \"info info info\";grid-template-rows:auto auto auto 1fr auto}#inspect-key{gap:7px;align-self:center}#inspect-panel #read-again{padding:2px;font-size:.79rem}}",
+      "outcomes": {
+        "530x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 14,
+          "hiddenRead": 0,
+          "buttonMinW": 74.8,
+          "buttonMinH": 45,
+          "arrowY": 191,
+          "overflow": 0,
+          "shift": 0
+        },
+        "568x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 78,
+          "buttonMinH": 45,
+          "arrowY": 191,
+          "overflow": 0,
+          "shift": 0
+        },
+        "530x360": {
+          "pitch": 17.2,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 69.1,
+          "buttonMinH": 45,
+          "arrowY": 192,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "reject",
+      "reason": "Read beside the key pushes 14 px of the score offscreen at 530×320, though it fits at 568×320."
+    },
+    "H": {
+      "hypothesis": "keep Read beside pan arrows on short landscape",
+      "css": "@media(min-width:530px) and (max-height:360px){#inspect-panel{grid-template-columns:auto minmax(0,1fr) 78px;column-gap:9px;grid-template-areas:\"map key key\" \"map cursor cursor\" \"map pad again\" \"map forecast forecast\" \"info info info\";grid-template-rows:auto auto auto 1fr auto}#inspect-panel #read-again{padding:2px;font-size:.79rem}}",
+      "outcomes": {
+        "530x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 53,
+          "buttonMinH": 45,
+          "arrowY": 150,
+          "overflow": 0,
+          "shift": 0
+        },
+        "568x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 62.1,
+          "buttonMinH": 45,
+          "arrowY": 150,
+          "overflow": 0,
+          "shift": 0
+        },
+        "530x360": {
+          "pitch": 17.2,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 47.3,
+          "buttonMinH": 45,
+          "arrowY": 151,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "keep-refined",
+      "reason": "Read beside the pan controls reveals the forecast and button on both short landscapes. Final version uses 72 instead of 78 px and two visible words to align button heights."
+    },
+    "I": {
+      "hypothesis": "shrink cursor slot to actual text to reveal more score in landscape",
+      "css": "@media(min-width:530px) and (max-height:475px){#inspect-panel #cursor{min-height:0}}",
+      "outcomes": {
+        "530x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 5,
+          "buttonMinW": 72.4,
+          "buttonMinH": 45,
+          "arrowY": 130,
+          "overflow": 0,
+          "shift": 0
+        },
+        "568x320": {
+          "pitch": 14.6,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 5,
+          "buttonMinW": 81.2,
+          "buttonMinH": 45,
+          "arrowY": 130,
+          "overflow": 0,
+          "shift": 0
+        },
+        "530x360": {
+          "pitch": 17.2,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 66.7,
+          "buttonMinH": 45,
+          "arrowY": 151,
+          "overflow": 0,
+          "shift": -20
+        }
+      },
+      "parent": "A",
+      "decision": "reject",
+      "reason": "Read still misses by 5 px and the pan row jumps 20 px between inspected cells on 530×360."
+    },
+    "J": {
+      "hypothesis": "widen short-landscape material tiles",
+      "css": "@media(min-width:530px) and (max-height:360px){#inspect-panel{--pitch:18px}}",
+      "outcomes": {
+        "530x320": {
+          "pitch": 18,
+          "hiddenMap": 39,
+          "hiddenScore": 0,
+          "hiddenRead": 25,
+          "buttonMinW": 64.8,
+          "buttonMinH": 45,
+          "arrowY": 150,
+          "overflow": 0,
+          "shift": 0
+        },
+        "568x320": {
+          "pitch": 18,
+          "hiddenMap": 39,
+          "hiddenScore": 0,
+          "hiddenRead": 25,
+          "buttonMinW": 73.6,
+          "buttonMinH": 45,
+          "arrowY": 150,
+          "overflow": 0,
+          "shift": 0
+        },
+        "530x360": {
+          "pitch": 18,
+          "hiddenMap": 2,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 64.8,
+          "buttonMinH": 45,
+          "arrowY": 151,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "reject",
+      "reason": "A fixed 18 px cell makes the map itself overrun the short landscape dialog by 39 px."
+    },
+    "K": {
+      "hypothesis": "trade right column for a larger desktop map",
+      "css": "@media(min-width:730px) and (min-height:560px){#inspect-panel{--pitch:min(40px,calc((95svh - 72px)/15))}}",
+      "outcomes": {
+        "1024x600": {
+          "pitch": 33.2,
+          "hiddenMap": 24,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 81.6,
+          "buttonMinH": 45,
+          "arrowY": 194,
+          "overflow": 0,
+          "shift": 0
+        },
+        "1280x720": {
+          "pitch": 40,
+          "hiddenMap": 13,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 66.3,
+          "buttonMinH": 45,
+          "arrowY": 198,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "reject",
+      "reason": "Large desktop squares lose the bottom 24 px on laptop and 13 px at 1280×720."
+    },
+    "L": {
+      "hypothesis": "make cursor legible next to neighboring saturated materials with dark edge",
+      "css": "#inspect-map [data-cell][data-selected]{outline:1px solid #110e19;box-shadow:0 0 0 3px #ff9ebd,0 0 0 4px #110e19}",
+      "outcomes": {
+        "1024x600": {
+          "pitch": 29.5,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 90,
+          "buttonMinH": 45,
+          "arrowY": 194,
+          "overflow": 0,
+          "shift": 0
+        },
+        "1280x720": {
+          "pitch": 32,
+          "hiddenMap": 0,
+          "hiddenScore": 0,
+          "hiddenRead": 0,
+          "buttonMinW": 84.3,
+          "buttonMinH": 45,
+          "arrowY": 198,
+          "overflow": 0,
+          "shift": 0
+        }
+      },
+      "parent": "A",
+      "decision": "visual-probe-only",
+      "reason": "Geometry ties A. Dark separation helps the pink selection against amber; the trial replaced active/ghost shadows, so rejected as-is. Implemented a non-replacing overlay, not an extra scored geometry comparison."
+    }
+  }
+}
