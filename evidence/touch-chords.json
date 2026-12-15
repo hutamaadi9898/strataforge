@@ -1,0 +1,19 @@
+{
+  "kind": "bug-fix",
+  "claim": "At seed 42, a released pointer capture cannot commit a pending Drop or continue left repeat; an interleaved identified click cannot dismiss Pause. The revised two-contact contract additionally lets a held direction and second-thumb Drop coexist.",
+  "paths": ["src/client/controls.ts"],
+  "propertyTest": "tests/browser/touch-chords.spec.ts",
+  "reproducer": "ad3503f, Chromium Canvas 390x844 seed 42: press Drop, releasePointerCapture before moving, then release at the same place. Before: 17 locks. Expected and fixed: 18. Repeat with Left, detach after 32 ms, wait 160 ms: x=1 before, x=3 fixed. Additional chord matrix and interleaving traces in linked tests.",
+  "invariants": [
+    {
+      "statement": "A single activation needs a still-owned contact, a matching up over the control and no intervening draw, Hold or pause; a movement hold survives until the final owner releases.",
+      "method": "counterexample",
+      "artifact": "tests/browser/touch-chords.spec.ts"
+    },
+    {
+      "statement": "Under the delivery assumptions in the touch record, cooperating captured contacts do not double-commit through keyup, native click, delayed identified click or stale releases.",
+      "method": "proof",
+      "artifact": "docs/proofs/touch-chords.md"
+    }
+  ]
+}

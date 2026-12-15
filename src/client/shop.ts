@@ -1,4 +1,5 @@
 import type { ConduitId, MoldId, Purchasable, RunState, Shop, SocketId, VialId } from '../../specs/core-types'
+import { conduitPrice, finalRhythm, fittingCharge, fittingStep } from '../core/economy'
 import { catalog } from '../core/catalog'
 
 const effects:Record<ConduitId,string>={
@@ -19,12 +20,17 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
   const name=(s:SocketId)=>s+' · '+describe(sockets[s])
   const paintName=(v:VialId)=>catalog.materials[catalog.vials[v].material].name+' vial'
   const next=visit===1?'Slag Press lifts the board one row. '+catalog.press.inserts.map(p=>'After lock '+p.afterDrop+': gaps '+p.gapColumns.join(' and ')+'.').join(' '):'One last target. No Slag Press.'
-  host.innerHTML=`<h1>Foundry</h1><p>Next: Depth ${visit+1} · ${catalog.depths[visit===1?2:3].heatTarget.toLocaleString('en-US')} Heat. ${next}</p>
+  const rate=fittingStep(state)
+  const charge=fittingCharge(state)
+  const cost=(id:Purchasable)=>conduitPrice(state,id)
+  const terms=rate&&bolt.length?'<p id="terms">'+(charge?'Prices include +'+charge+' Scrap. ':'')+'Each conduit you own adds '+rate+' Scrap to the next. Spark and paint are exempt.</p>':''
+  const rhythm=state.rulesVersion==='slice-2'&&visit===2&&finalRhythm?' Rhythm: each scoring drop after the first earns an extra '+finalRhythm.toLocaleString('en-US')+' Heat.':''
+  host.innerHTML=`<h1>Foundry</h1><p>Next: Depth ${visit+1} · ${catalog.depths[visit===1?2:3].heatTarget.toLocaleString('en-US')} Heat. ${next}${rhythm}</p>
   <div class="shop-top"><strong id="wallet">${scrap} Scrap</strong><button id="next-depth" class="primary">Next Depth</button></div>
   <p id="shop-message" role="status"></p>
   <div id="stock">
-  <h2>Buy and bolt</h2>
-  ${bolt.length?bolt.map(id=>`<button class="offer" data-buy="${id}" ${catalog.conduits[id].cost>scrap?'disabled':''}><span>${describe(id)}<small>${effects[id]}</small></span><strong>${catalog.conduits[id].cost} Scrap</strong></button>`).join(''):'<p>All Conduits installed.</p>'}
+  <h2>Buy and bolt</h2>${terms}
+  ${bolt.length?bolt.map(id=>`<button class="offer" data-buy="${id}" ${cost(id)>scrap?'disabled':''}><span>${describe(id)}<small>${effects[id]}</small></span><strong>${cost(id)} Scrap</strong></button>`).join(''):'<p>All Conduits installed.</p>'}
   <h2>Move or swap for free</h2><div class="actions">
   ${mounts.filter(s=>sockets[s]).map(s=>`<button data-from="${s}">${name(s)}</button>`).join('')}</div>
   <h2>Paint a Mold</h2><div class="actions">
@@ -50,7 +56,7 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
     preview('Choose a destination.')
   }
   function choose(selection:{from:SocketId}|{item:Purchasable}){
-    const price='item' in selection?catalog.conduits[selection.item].cost:0
+    const price='item' in selection?cost(selection.item):0
     edit('item' in selection?'Bolt '+describe(selection.item)+' in a vacant socket':'Move '+name(selection.from))
     const conduit='item' in selection?selection.item:sockets[selection.from]
     const hint=conduit?effects[conduit]:''
@@ -61,7 +67,7 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
         for(const el of options.querySelectorAll('button'))el.setAttribute('aria-pressed',String(el===button))
         if('item' in selection){
           if(sockets[to]){preview('Occupied. Choose an empty socket.');return}
-          preview(`${to}: Empty → ${describe(selection.item)}. Balance: ${scrap} → ${scrap-price} Scrap.`,{type:'buy',visit,item:selection.item,to})
+          preview(`${to}: Empty → ${describe(selection.item)}. Balance: ${scrap} → ${scrap-price} Scrap.${rate&&bolt.length>1?' Other conduits: +'+rate+' Scrap.':''}`,{type:'buy',visit,item:selection.item,to})
         }else{
           if(selection.from===to){preview('Choose a different socket.');return}
           const from=selection.from

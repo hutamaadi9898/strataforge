@@ -89,8 +89,8 @@ function checkLog(entries: readonly unknown[], endTick: number): asserts entries
   }
 }
 
-function reconstruct(seed: number, endTick: number, actions: readonly Timed[]): RunState {
-  let state = rules.start(seed)
+function reconstruct(seed: number, endTick: number, actions: readonly Timed[], version: Replay['rulesVersion']): RunState {
+  let state = rules.start(seed, version)
   let cursor = 0
   while (cursor < actions.length || state.tick < endTick) {
     const next = actions[cursor]
@@ -126,7 +126,7 @@ export function encodeRun(seed: number, state: RunState, actions: readonly Timed
   checkBounds(seed, state.tick, actions)
   checkLog(actions, state.tick)
   const replay: Replay = {
-    schemaVersion: 2, rulesVersion: 'slice-1', contentHash, seed, endTick: state.tick,
+    schemaVersion: 2, rulesVersion: state.rulesVersion ?? 'slice-1', contentHash, seed, endTick: state.tick,
     actions, stateHash: hash(canonicalState(state)),
   }
   return bounded(JSON.stringify(snapshot ? { ...replay, state } : replay))
@@ -137,15 +137,15 @@ export function decodeRun(text: string, hash: Digest, snapshot: boolean): Save {
   const fields = ['schemaVersion', 'rulesVersion', 'contentHash', 'seed', 'endTick', 'actions', 'stateHash']
   if (snapshot) fields.push('state')
   requireValid(record(raw) && exact(raw, ...fields), 'envelope')
-  requireValid(raw.schemaVersion === 2 && raw.rulesVersion === 'slice-1' && raw.contentHash === contentHash,
+  requireValid(raw.schemaVersion === 2 && (raw.rulesVersion === 'slice-1' || raw.rulesVersion === 'slice-2') && raw.contentHash === contentHash,
     'incompatible version or content')
   const { seed, endTick, actions, stateHash } = raw
   requireValid(typeof seed === 'number' && typeof endTick === 'number' && Array.isArray(actions), 'header')
   checkBounds(seed, endTick, actions)
   requireValid(typeof stateHash === 'string' && /^[0-9a-f]{64}$/.test(stateHash), 'state digest')
   checkLog(actions, endTick)
-  const state = reconstruct(seed, endTick, actions)
+  const state = reconstruct(seed, endTick, actions, raw.rulesVersion)
   requireValid(hash(canonicalState(state)) === stateHash, 'replay divergence')
   if (snapshot) requireValid(identical(state, raw.state), 'snapshot divergence')
-  return { schemaVersion: 2, rulesVersion: 'slice-1', contentHash, seed, endTick, stateHash, actions, state }
+  return { schemaVersion: 2, rulesVersion: raw.rulesVersion, contentHash, seed, endTick, stateHash, actions, state }
 }

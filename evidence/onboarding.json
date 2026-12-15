@@ -1,0 +1,26 @@
+{
+  "kind": "bug-fix",
+  "claim": "Practice asks before replacing a resumable checkpoint, isolates its optional turn drill from the new run and reports no-clear projections once. Live setup distinguishes the current board from the next drop; fractional payout math is explicitly rounded down.",
+  "paths": [
+    "src/main.ts"
+  ],
+  "propertyTest": "tests/browser/onboarding.spec.ts",
+  "reproducer": "ad3503f: seed 17190 LLL!!RRR!RR!WWLL! (W=X, !=Space), Continue, reload, seed 42, Practice, Skip: Foundry checkpoint replaced without a dialog. Seed 42, Start run, I: 'No clear. No clear.' Before the quiet HUD pass the same 17190 opening showed Drop +0 Heat and an equation equating 965 \u00d7 1.5 with 1447. Input witness I11 also found the decorative rail glyph repeated between L2 and Spark Plug in Inspect.",
+  "invariants": [
+    {
+      "statement": "For a ready crucible or Foundry save, cancelling either practice exit performs no checkpoint write. Completing or skipping practice starts a new seed from rules.start, never the drill state.",
+      "method": "proof",
+      "artifact": "docs/proofs/turn-drill.md"
+    },
+    {
+      "statement": "A no-row forecast in Inspect states no clear only once; replaying it does not append the old result.",
+      "method": "counterexample",
+      "artifact": "tests/browser/onboarding.spec.ts"
+    },
+    {
+      "statement": "The client shows the floor on fractional steps; a nonterminal non-clearing landing is a setup, separate from the live board and the previous lock.",
+      "method": "proof",
+      "artifact": "docs/proofs/turn-drill.md"
+    }
+  ]
+}

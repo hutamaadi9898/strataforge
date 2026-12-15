@@ -26,7 +26,8 @@ Use integer products, with `G` the Glassblower condition and `W` the Well condit
 ```text
 numerator = raw * (n+1) * (4+3*s) * (G ? 8 : 5) * (W ? 2 : 1)
 stepHeat  = floor(numerator / 40)
-dropHeat  = sum(stepHeat)
+stepTotal = sum(stepHeat)
+dropHeat  = stepTotal + (slice-2 && depth == 3 && priorDepthHeat > 0 && stepTotal > 0 ? 1100 : 0)
 dropScrap = min(6, number of Gold cells in full rows across both steps)
 ```
 
@@ -68,7 +69,7 @@ Synthetic settlement check, not a seed trace: Depth 2 ends at 4,025 Heat against
 
 ## E5 · Foundry decisions
 
-After settlement, list **every unowned** Conduit in this order: Bellows Vent (7), Slag Crusher (7), Glassblower (8), Gravity Well (10). Then list one Coal vial (4) and one Glass vial (4). Purchased offers are spent until the next visit. No hidden stock, randomness, selling, rerolls, casting or melting. One informative opening can already saturate the build. The [five-lock witness](../specs/verification-fixtures.md) earns 35 Scrap; all four nonstarter Conduits cost 32 combined. Buying them leaves 3, short of a vial. Check whether players prefer paint, a particular socket effect or simply buying everything. Spark is granted free and not offered.
+After settlement, list **every unowned** Conduit in this order: Bellows Vent (7), Slag Crusher (7), Glassblower (8), Gravity Well (10). Then list one Coal vial (4) and one Glass vial (4). Purchased offers are spent until the next visit. No hidden stock, randomness, selling, rerolls, casting or melting. The listed amounts are base prices. In slice-2, add 6 Scrap per fitted paid conduit on the first visit or 4 per fitted paid conduit on the second. Only classic slice-1 can saturate the build on the following opening. The [five-lock witness](../specs/verification-fixtures.md) earns 35 Scrap; all four nonstarter Conduits cost 32 combined in classic, or 68 on the first visit in slice-2. The following spending example uses classic prices. Buying them leaves 3, short of a vial. Check whether players prefer paint, a particular socket effect or simply buying everything. Spark is granted free and not offered.
 
 - **Buy and bolt:** choose a vacant physical socket. Each of the five Conduits is unique and fits any of the six mounts. Charge and install together. There is no unmounted inventory.
 - **Rebolt:** select an occupied source and a different destination. Move to empty or swap with occupied, free of charge. No rebolting during a Depth.

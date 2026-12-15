@@ -7,6 +7,7 @@ import {
   elapse, emptyGrid, fits, landing, place, poseCells, rotate, sidestep, spawn, vent,
 } from './piece'
 import { resolveGrid, settlement, slagPress } from './resolve'
+import { rhythmFor } from './economy'
 import { purchase } from './shop'
 
 export { peekNext } from './bag'
@@ -45,8 +46,9 @@ function nextDraw(state: RunState, holdUsed = false): RunState {
   return enter({ ...state, bagState, queue }, mold, holdUsed)
 }
 
-function start(seed: number): RunState {
-  return nextDraw({ ...initialState(), bagState: initialWord(seed) })
+function start(seed: number, version: 'slice-1' | 'slice-2' = 'slice-2'): RunState {
+  const profile = version === 'slice-2' ? { rulesVersion: version } : {}
+  return nextDraw({ ...initialState(), ...profile, bagState: initialWord(seed) })
 }
 
 function advance(state: RunState, depth: Depth): RunState {
@@ -69,7 +71,9 @@ function transact(state: RunState, cmd: Shop): Transition {
 
 function lock(state: RunState, p: Piece, accepted: readonly Play[]): Transition {
   const board = place(state.grid, poseCells(p, state.rack))
-  const { grid, steps, heat, goldScrap } = resolveGrid(board, state.sockets)
+  const { grid, steps, heat: base, goldScrap } = resolveGrid(board, state.sockets)
+  const rhythm = base > 0 ? rhythmFor(state) : 0
+  const heat = base + rhythm
   const { depth, ventAvailable } = state
   const dropsUsed = state.dropsUsed + 1
   const depthHeat = state.depthHeat + heat
@@ -112,7 +116,7 @@ function lock(state: RunState, p: Piece, accepted: readonly Play[]): Transition 
     ? { after: 'defeat', loss: phase.reason } : { after: phase.kind, loss: null }
   return {
     state: next, accepted,
-    report: { landing: p.anchor, steps, heat, goldScrap, payout: next.scrap - scrap, pressGaps, outcome },
+    report: { landing: p.anchor, steps, heat, ...(rhythm ? { rhythm } : {}), goldScrap, payout: next.scrap - scrap, pressGaps, outcome },
   }
 }
 

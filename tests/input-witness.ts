@@ -1,12 +1,9 @@
+import { routeStep as press, useRouteClock } from './route-clock'
 import { expect, type Page } from '@playwright/test'
 
 const saveKey='strataforge_save_v2'
 const opening='LLL!!RRR!RR!WWLL!'
 const selectors=(page: Page) => (s: string) => page.locator(s)
-async function press(p: Page, key:string){
-  await p.keyboard.press(key)
-  await p.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
-}
 async function win(p: Page){
   for(const c of opening)await press(p,c==='L'?'ArrowLeft':c==='R'?'ArrowRight':c==='W'?'x':'Space')
   await expect(p.locator('#payout')).toBeVisible()
@@ -18,10 +15,11 @@ async function lose(p: Page){
 type Case = (p:Page, open:(seed?:number,action?:string)=>Promise<void>, q:ReturnType<typeof selectors>)=>Promise<void>
 export const cases:Record<string,Case>={
   I01: async(p,open,q)=>{
+    await useRouteClock(p)
     await open(17190)
     await win(p)
     await p.keyboard.down('Enter')
-    await p.waitForTimeout(250)
+    await p.clock.runFor(250)
     await p.keyboard.down('Enter')
     await p.keyboard.up('Enter')
     expect(await q('#foundry').isVisible()).toBe(true)
@@ -83,6 +81,7 @@ export const cases:Record<string,Case>={
     }
   },
   I06: async(p,open,q)=>{
+    await useRouteClock(p)
     const errors:string[]=[]
     p.on('pageerror',e=>errors.push(e.message))
     await p.addInitScript(()=>{window.AudioContext.prototype.createOscillator=()=>{throw new Error('oscillator denied')}})
@@ -165,6 +164,7 @@ export const cases:Record<string,Case>={
     expect(await q('#locks').innerText()).toBe('17')
   },
   I13: async(p,open,q)=>{
+    await useRouteClock(p)
     await open(17190)
     await win(p)
     await q('#continue').click()
@@ -175,6 +175,7 @@ export const cases:Record<string,Case>={
     expect(await q('#wallet').innerText()).toContain('35')
   },
   I14: async(p,open,q)=>{
+    await useRouteClock(p)
     await open(17190)
     await win(p)
     await q('#continue').click()
@@ -186,6 +187,7 @@ export const cases:Record<string,Case>={
     expect(await q('[data-vial=coal_vial]').evaluate(el=>el===document.activeElement)).toBe(true)
   },
   I15: async(p,open,q)=>{
+    await useRouteClock(p)
     await open(17190)
     await win(p)
     await q('#continue').click()
@@ -198,6 +200,7 @@ export const cases:Record<string,Case>={
     expect(await q('#confirm').isDisabled()).toBe(true)
   },
   I16: async(p,open,q)=>{
+    await useRouteClock(p)
     await open(17190)
     await win(p)
     await q('#continue').click()
@@ -210,6 +213,7 @@ export const cases:Record<string,Case>={
     expect(await q('#shop-message').innerText()).toBe('')
   },
   I17: async(p,open,q)=>{
+    await useRouteClock(p)
     await open(17190)
     await win(p)
     await q('#continue').click()
@@ -223,6 +227,7 @@ export const cases:Record<string,Case>={
     expect(await q('#wallet').innerText()).toContain('35')
   },
   I18: async(p,open,q)=>{
+    await useRouteClock(p)
     await open(17190)
     await win(p)
     await q('#continue').click()
@@ -231,6 +236,7 @@ export const cases:Record<string,Case>={
     expect(await q('#threat').innerText()).toContain('2, 8')
   },
   I19: async(p,open,q)=>{
+    await useRouteClock(p)
     await open()
     await lose(p)
     expect(await q('#random-run').isVisible()).toBe(true)
@@ -245,6 +251,7 @@ export const cases:Record<string,Case>={
     expect(await q('#scrap').innerText()).toBe('0')
   },
   I20: async(p,open,q)=>{
+    await useRouteClock(p)
     await open()
     await lose(p)
     expect(await q('#result').innerText()).toContain('1200 Heat short')

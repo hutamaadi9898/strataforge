@@ -1,4 +1,5 @@
 import type { RunState, Shop } from '../../specs/core-types'
+import { conduitPrice } from './economy'
 import { catalog } from './catalog'
 
 export function purchase(state: RunState, cmd: Shop): RunState | null {
@@ -8,7 +9,7 @@ export function purchase(state: RunState, cmd: Shop): RunState | null {
     case 'buy': {
       if (sockets[cmd.to] !== null || !catalog.economy.conduitOrder.some(id => id === cmd.item)
         || Object.values(sockets).includes(cmd.item)) return null
-      const { cost } = catalog.conduits[cmd.item]
+      const cost = conduitPrice(state, cmd.item)
       if (cost > scrap) return null
       return { ...state, scrap: scrap - cost, sockets: { ...sockets, [cmd.to]: cmd.item } }
     }

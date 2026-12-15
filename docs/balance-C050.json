@@ -1,0 +1,976 @@
+{
+  "selection": "C050",
+  "trialBlock": "training 0-99, 2 policies, 2 arms of 200 attempts each. One candidate and one accept/reject decision per row. Exclude both duplicates.",
+  "candidates": 52,
+  "distinct": 50,
+  "heldout": [
+    1000100,
+    1000199
+  ],
+  "fields": "[entrants, clears, quota-sized drops among clears]",
+  "normal": {
+    "fingerprint": "ab0cc64837fddd398f44792608df7cb32de38729a40b055441b1555cb71e1332",
+    "depths": [
+      [
+        200,
+        152,
+        102
+      ],
+      [
+        152,
+        112,
+        78
+      ],
+      [
+        112,
+        72,
+        32
+      ]
+    ]
+  },
+  "diagnostic": {
+    "fingerprint": "ee6ce880677b474d0a670197bdd54911a710c1c7f7601ed3832b791ae9577162",
+    "depths": [
+      [
+        200,
+        152,
+        102
+      ],
+      [
+        152,
+        93,
+        33
+      ],
+      [
+        93,
+        48,
+        3
+      ]
+    ]
+  },
+  "paired": {
+    "lost": 27,
+    "gained": 3,
+    "d3Normal": 112,
+    "d3Diagnostic": 93
+  },
+  "ledger": [
+    {
+      "id": "C001",
+      "parent": "base",
+      "before": 36.856,
+      "after": 39.3525,
+      "key": "surcharge",
+      "value": 1,
+      "decision": "reject",
+      "flags": [
+        "below baseline"
+      ],
+      "duplicate": false,
+      "normal": 45,
+      "disabled": 5,
+      "burst": 28,
+      "builds": 4,
+      "digest": "4071162ebde1212d5684db056d1d6f1e727924fba2b9b364d3c2c30fbe7b527f"
+    },
+    {
+      "id": "C002",
+      "parent": "base",
+      "before": 36.856,
+      "after": 44.9201,
+      "key": "surcharge",
+      "value": 2,
+      "decision": "reject",
+      "flags": [
+        "below baseline"
+      ],
+      "duplicate": false,
+      "normal": 45,
+      "disabled": 13,
+      "burst": 29,
+      "builds": 5,
+      "digest": "6b99818e0d817d83fc91fd5e95dc7b2c9787ee0828e03910b0a5004f0a6d7d22"
+    },
+    {
+      "id": "C003",
+      "parent": "base",
+      "before": 36.856,
+      "after": 46.6116,
+      "key": "surcharge",
+      "value": 3,
+      "decision": "reject",
+      "flags": [
+        "burst prevalence"
+      ],
+      "duplicate": false,
+      "normal": 46,
+      "disabled": 11,
+      "burst": 32,
+      "builds": 6,
+      "digest": "4a5080919a890848c86a1b9018507984896d62c229ea910eae55faa6caa8e41b"
+    },
+    {
+      "id": "C004",
+      "parent": "base",
+      "before": 36.856,
+      "after": 49.3505,
+      "key": "surcharge",
+      "value": 4,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 46,
+      "disabled": 11,
+      "burst": 30,
+      "builds": 6,
+      "digest": "73bc1fea095192c24313291e58a34e82419fed69b5f05565136357381534e213"
+    },
+    {
+      "id": "C005",
+      "parent": "C004",
+      "before": 49.3505,
+      "after": 50.9954,
+      "key": "surcharge",
+      "value": 5,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 52,
+      "disabled": 9,
+      "burst": 31,
+      "builds": 6,
+      "digest": "973ec375d8fd65c228136cfdea5252628c6652f94f374770545b69320fc2368a"
+    },
+    {
+      "id": "C006",
+      "parent": "C005",
+      "before": 50.9954,
+      "after": 52.0442,
+      "key": "surcharge",
+      "value": 6,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 49,
+      "disabled": 12,
+      "burst": 29,
+      "builds": 6,
+      "digest": "58fd31ba3136e2513828606d62236dba149144fe5f0148f995f9acf53de9e5ad"
+    },
+    {
+      "id": "C007",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 50.14,
+      "key": "surcharge",
+      "value": 7,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "below baseline"
+      ],
+      "duplicate": false,
+      "normal": 50,
+      "disabled": 8,
+      "burst": 29,
+      "builds": 5,
+      "digest": "126b1eb19abd140331c0f5096b9bf56ec1eb412dcf5f314c2e66075dd899ebe0"
+    },
+    {
+      "id": "C008",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 47.8539,
+      "key": "surcharge",
+      "value": 8,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "below baseline"
+      ],
+      "duplicate": false,
+      "normal": 47,
+      "disabled": 5,
+      "burst": 28,
+      "builds": 5,
+      "digest": "732700ff3655c01e463f7d44b98e74000c8ae2fa15307c9e065e8d746e61d1f4"
+    },
+    {
+      "id": "C009",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 47.0406,
+      "key": "surcharge",
+      "value": 9,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "below baseline"
+      ],
+      "duplicate": false,
+      "normal": 48,
+      "disabled": 5,
+      "burst": 30,
+      "builds": 5,
+      "digest": "e84af0a91134d6ef14752a4c2f22759810df1fed8af442f1fb24ad856004a293"
+    },
+    {
+      "id": "C010",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 45.9006,
+      "key": "surcharge",
+      "value": 10,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "below baseline"
+      ],
+      "duplicate": false,
+      "normal": 45,
+      "disabled": 5,
+      "burst": 29,
+      "builds": 5,
+      "digest": "56bbf634a602c054db01db24138d5df4c9555332353def797cec9d9d428d1642"
+    },
+    {
+      "id": "C011",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 47.7261,
+      "key": "surcharge",
+      "value": 12,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "too few affordable paths"
+      ],
+      "duplicate": false,
+      "normal": 51,
+      "disabled": 12,
+      "burst": 33,
+      "builds": 5,
+      "digest": "501645f76f4d0b0874bd1defa902d9cbc8f5097e48e2f9972751378cab58be13"
+    },
+    {
+      "id": "C012",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 43.0094,
+      "key": "surcharge",
+      "value": 15,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "burst prevalence",
+        "too few affordable paths"
+      ],
+      "duplicate": false,
+      "normal": 48,
+      "disabled": 12,
+      "burst": 33,
+      "builds": 2,
+      "digest": "81c1056a19fc1e26829dfb49e1caddefab7765bc04309cf4fde13f15394314ed"
+    },
+    {
+      "id": "C013",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 49.8293,
+      "key": "cap",
+      "value": 1,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 51,
+      "disabled": 11,
+      "burst": 30,
+      "builds": 7,
+      "digest": "aa15e78027975e00d76c91768709c72c777671db93c6f7fdb0903d6a9999ec4f"
+    },
+    {
+      "id": "C014",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 51.8055,
+      "key": "cap",
+      "value": 2,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 50,
+      "disabled": 12,
+      "burst": 31,
+      "builds": 8,
+      "digest": "70d8b9dce60fb9e2b2c0988500e21a961c3ee1763cde6cf08f0538f973d18610"
+    },
+    {
+      "id": "C015",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 52.0442,
+      "key": "cap",
+      "value": 3,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "equivalent actions and outcomes; excluded from count"
+      ],
+      "duplicate": true,
+      "normal": 49,
+      "disabled": 12,
+      "burst": 29,
+      "builds": 6,
+      "digest": "653c428ccd0a4724900186090e0702d26cdc0a4834f1391f125913ad37332034"
+    },
+    {
+      "id": "C016",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 51.1738,
+      "key": "discount",
+      "value": 1,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 52,
+      "disabled": 10,
+      "burst": 32,
+      "builds": 8,
+      "digest": "f9e786aa7efa18e320237a0b6920bc9002c2b2568a120d6a59922cd4b656c9b2"
+    },
+    {
+      "id": "C017",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 49.9917,
+      "key": "discount",
+      "value": 2,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 48,
+      "disabled": 10,
+      "burst": 30,
+      "builds": 7,
+      "digest": "632b46407215088f2b333909d5aa4151a7d1dd3937881a9279890314db834c55"
+    },
+    {
+      "id": "C018",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 51.1841,
+      "key": "discount",
+      "value": 3,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 53,
+      "disabled": 11,
+      "burst": 30,
+      "builds": 7,
+      "digest": "c1b5ad70b0c6497781545df508a8a62e02f39bbd9ec7abc8ea9f17c20eab5dfb"
+    },
+    {
+      "id": "C019",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 47.6772,
+      "key": "discount",
+      "value": 4,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 47,
+      "disabled": 10,
+      "burst": 28,
+      "builds": 5,
+      "digest": "0b1ba301ab9d2e0a818e6ef1ebd0ba6b6ae7f363d100dbedc1b59bd62f4a2a8d"
+    },
+    {
+      "id": "C020",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 47.7131,
+      "key": "discount",
+      "value": 5,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 52,
+      "disabled": 12,
+      "burst": 31,
+      "builds": 5,
+      "digest": "3c58451d03f3d1bb8ae1c1e36656e79211b664ed475f302de452a35140db780e"
+    },
+    {
+      "id": "C021",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 45.6935,
+      "key": "discount",
+      "value": 6,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "2nd shop cap lost"
+      ],
+      "duplicate": false,
+      "normal": 51,
+      "disabled": 10,
+      "burst": 30,
+      "builds": 3,
+      "digest": "1a4a90063bfabc96e2d06f327b5663d656536e590c2bdf2328b846fbd8048714"
+    },
+    {
+      "id": "C022",
+      "parent": "C006",
+      "before": 52.0442,
+      "after": 52.9387,
+      "key": "rhythm3",
+      "value": 100,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 51,
+      "disabled": 13,
+      "burst": 29,
+      "builds": 6,
+      "digest": "54e325da083009c236887b17ec290e0042fda2a984b692f467f71eac2c3dceb8"
+    },
+    {
+      "id": "C023",
+      "parent": "C022",
+      "before": 52.9387,
+      "after": 54.6158,
+      "key": "rhythm3",
+      "value": 200,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 53,
+      "disabled": 15,
+      "burst": 30,
+      "builds": 6,
+      "digest": "eccb0f5fb018458769f6565eb1de46f04da00cc4408c9fd54f6c19cf144e52d3"
+    },
+    {
+      "id": "C024",
+      "parent": "C023",
+      "before": 54.6158,
+      "after": 55.4707,
+      "key": "rhythm3",
+      "value": 300,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 57,
+      "disabled": 16,
+      "burst": 31,
+      "builds": 6,
+      "digest": "25f738477a728179e5d08ed7fb76d0c7813b301421a14368f67e6bc4c5571f83"
+    },
+    {
+      "id": "C025",
+      "parent": "C024",
+      "before": 55.4707,
+      "after": 60.623,
+      "key": "rhythm3",
+      "value": 400,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 59,
+      "disabled": 30,
+      "burst": 31,
+      "builds": 6,
+      "digest": "8c6b0e2f1c70705fddd749969b27e73dc0c4dac0b40310e74c54eb56dd32d319"
+    },
+    {
+      "id": "C026",
+      "parent": "C025",
+      "before": 60.623,
+      "after": 61.7426,
+      "key": "rhythm3",
+      "value": 500,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 60,
+      "disabled": 33,
+      "burst": 31,
+      "builds": 6,
+      "digest": "1c73934673e46b5e2dec2679dfd823117616afe196fb75c83ce2fdc0ce0970af"
+    },
+    {
+      "id": "C027",
+      "parent": "C026",
+      "before": 61.7426,
+      "after": 65.5839,
+      "key": "rhythm3",
+      "value": 600,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 63,
+      "disabled": 42,
+      "burst": 31,
+      "builds": 6,
+      "digest": "65d41eee9d830a9fdbe7232eaff60b4daa065c23d35d28d4278d6c12c52fd223"
+    },
+    {
+      "id": "C028",
+      "parent": "C027",
+      "before": 65.5839,
+      "after": 66.3238,
+      "key": "rhythm3",
+      "value": 700,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 65,
+      "disabled": 44,
+      "burst": 31,
+      "builds": 6,
+      "digest": "e4e46d0739154266d4fc9b36f591df3884020f2d1161575722a6eb32a9d6988d"
+    },
+    {
+      "id": "C029",
+      "parent": "C028",
+      "before": 66.3238,
+      "after": 67.8941,
+      "key": "rhythm3",
+      "value": 800,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 66,
+      "disabled": 49,
+      "burst": 31,
+      "builds": 6,
+      "digest": "aa00bcd5db4891c09eb1509da347b744d5962bd5c31c29e8e59f38c88e1cbe86"
+    },
+    {
+      "id": "C030",
+      "parent": "C029",
+      "before": 67.8941,
+      "after": 68.1972,
+      "key": "rhythm3",
+      "value": 900,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 66,
+      "disabled": 50,
+      "burst": 31,
+      "builds": 6,
+      "digest": "08f6f1af010f93a787e03bde8b53b0277706a70b931b167780a2414c9e415523"
+    },
+    {
+      "id": "C031",
+      "parent": "C030",
+      "before": 68.1972,
+      "after": 67.8472,
+      "key": "rhythm3",
+      "value": 1000,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 68,
+      "disabled": 52,
+      "burst": 31,
+      "builds": 6,
+      "digest": "30e6b779ebc53eaec75337ff605e51e150bcf881f539ba630dd1759991fb9bc5"
+    },
+    {
+      "id": "C032",
+      "parent": "C030",
+      "before": 68.1972,
+      "after": 69.1412,
+      "key": "rhythm3",
+      "value": 1100,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 69,
+      "disabled": 53,
+      "burst": 31,
+      "builds": 6,
+      "digest": "7b453a18af300b4abfecaadbfe8567b6daf4c517d2dbf1ba0b8559f9c18aad2c"
+    },
+    {
+      "id": "C033",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 70.2982,
+      "key": "rhythm3",
+      "value": 1250,
+      "decision": "reject",
+      "flags": [
+        "extra Heat >20% of target"
+      ],
+      "duplicate": false,
+      "normal": 72,
+      "disabled": 58,
+      "burst": 31,
+      "builds": 6,
+      "digest": "60f3f2cfc6802f8c82a340475c49aabceef267942e768f256245d317fd170f5d"
+    },
+    {
+      "id": "C034",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 71.5716,
+      "key": "rhythm3",
+      "value": 1500,
+      "decision": "reject",
+      "flags": [
+        "extra Heat >20% of target"
+      ],
+      "duplicate": false,
+      "normal": 77,
+      "disabled": 61,
+      "burst": 31,
+      "builds": 6,
+      "digest": "c79088618cd2b6e35245467faba464ab6ad0368b3ac9e3a47982d1115d117c7b"
+    },
+    {
+      "id": "C035",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 72.2426,
+      "key": "rhythm3",
+      "value": 1750,
+      "decision": "reject",
+      "flags": [
+        "extra Heat >20% of target"
+      ],
+      "duplicate": false,
+      "normal": 78,
+      "disabled": 63,
+      "burst": 30,
+      "builds": 6,
+      "digest": "585337abe864b531ae9becfd84e70dc831854c5366df6600ece5c99e88adeb1d"
+    },
+    {
+      "id": "C036",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 61.5184,
+      "key": "surcharge",
+      "value": 2,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 65,
+      "disabled": 50,
+      "burst": 29,
+      "builds": 5,
+      "digest": "85806c5c74080800b8d98d91174f509810bd83fa20fff7f3be3c14570ae1047f"
+    },
+    {
+      "id": "C037",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 65.871,
+      "key": "surcharge",
+      "value": 3,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 71,
+      "disabled": 52,
+      "burst": 32,
+      "builds": 6,
+      "digest": "49acd7bf049c567b992186d14758219b70de6db1dba7d806c41bb11ed354c9bd"
+    },
+    {
+      "id": "C038",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 69.0582,
+      "key": "surcharge",
+      "value": 4,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 69,
+      "disabled": 54,
+      "burst": 30,
+      "builds": 6,
+      "digest": "afa7bf2bdd656374e7c09914581555c8d181abd94eb27c1de7f2f70ee42bf0ce"
+    },
+    {
+      "id": "C039",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 69.1758,
+      "key": "surcharge",
+      "value": 5,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 71,
+      "disabled": 53,
+      "burst": 32,
+      "builds": 6,
+      "digest": "8270cf44602cbb54158eb6d8928be18c48571aa410307b3cfc8d4859da766b7d"
+    },
+    {
+      "id": "C040",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 68.5279,
+      "key": "surcharge",
+      "value": 7,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 69,
+      "disabled": 54,
+      "burst": 31,
+      "builds": 5,
+      "digest": "acd3a75ef51e4112be9e60d102dd358c729723e92c721b9705bfb559121323df"
+    },
+    {
+      "id": "C041",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 67.8396,
+      "key": "surcharge",
+      "value": 8,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 70,
+      "disabled": 53,
+      "burst": 31,
+      "builds": 5,
+      "digest": "a2238eb24d7ec1f76e8373698c051e83a52129adcf587cf0baf64eb8e36b10a2"
+    },
+    {
+      "id": "C042",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 67.4017,
+      "key": "surcharge",
+      "value": 9,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 70,
+      "disabled": 54,
+      "burst": 32,
+      "builds": 5,
+      "digest": "d7cb05bb9df851572b796bf5422e4143f80365f9c8bfb35f752f6fc1a99c14a0"
+    },
+    {
+      "id": "C043",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 68.7816,
+      "key": "surcharge",
+      "value": 10,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 70,
+      "disabled": 53,
+      "burst": 29,
+      "builds": 5,
+      "digest": "ae27119f23def794a3cbd823f2857aa0160c6c757b0193b637d294642d908560"
+    },
+    {
+      "id": "C044",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 66.7268,
+      "key": "surcharge",
+      "value": 11,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 68,
+      "disabled": 54,
+      "burst": 31,
+      "builds": 5,
+      "digest": "b86d0068a408859cfcf987311d6a22dc958dbc365dae2358845b477feba8726f"
+    },
+    {
+      "id": "C045",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 65.221,
+      "key": "surcharge",
+      "value": 12,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "too few affordable paths"
+      ],
+      "duplicate": false,
+      "normal": 70,
+      "disabled": 53,
+      "burst": 31,
+      "builds": 5,
+      "digest": "b5aff45b78a3f5cba82493515c297187ff76790e43bbdbc801b3c6ee01e583ea"
+    },
+    {
+      "id": "C046",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 67.4814,
+      "key": "cap",
+      "value": 1,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 71,
+      "disabled": 54,
+      "burst": 31,
+      "builds": 7,
+      "digest": "c1f075847c839078f9f0612c900407bf260d299fbb54a2f2bad13f927d5c78db"
+    },
+    {
+      "id": "C047",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 68.8991,
+      "key": "cap",
+      "value": 2,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 70,
+      "disabled": 53,
+      "burst": 33,
+      "builds": 8,
+      "digest": "1c9db90b732edca8bea6c0269e37a304a3a38af22577d1edbe4fd72808aac7be"
+    },
+    {
+      "id": "C048",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 69.1412,
+      "key": "cap",
+      "value": 3,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1",
+        "equivalent actions and outcomes; excluded from count"
+      ],
+      "duplicate": true,
+      "normal": 69,
+      "disabled": 53,
+      "burst": 31,
+      "builds": 6,
+      "digest": "aaab39f1dad4261499c42ede2726a105538f09889774ea34b481425f0e8b8cdf"
+    },
+    {
+      "id": "C049",
+      "parent": "C032",
+      "before": 69.1412,
+      "after": 69.3543,
+      "key": "discount",
+      "value": 1,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 71,
+      "disabled": 54,
+      "burst": 33,
+      "builds": 8,
+      "digest": "c5aa39a5a1623d65109347e865343e3db08b9487aea4c531c2524a8a14b97fb3"
+    },
+    {
+      "id": "C050",
+      "parent": "C049",
+      "before": 69.3543,
+      "after": 69.8169,
+      "key": "discount",
+      "value": 2,
+      "decision": "accept",
+      "flags": [],
+      "duplicate": false,
+      "normal": 68,
+      "disabled": 55,
+      "burst": 30,
+      "builds": 7,
+      "digest": "b9e5d83e729c0573feae68de30460d59e75405c58aeb5c09d6e47fd86196eb6e"
+    },
+    {
+      "id": "C051",
+      "parent": "C050",
+      "before": 69.8169,
+      "after": 68.455,
+      "key": "discount",
+      "value": 3,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 73,
+      "disabled": 56,
+      "burst": 33,
+      "builds": 7,
+      "digest": "0e933cc691592fb825cd0e955445f3b6227b0ce847b6abdb966a8398d9da8054"
+    },
+    {
+      "id": "C052",
+      "parent": "C050",
+      "before": 69.8169,
+      "after": 64.9545,
+      "key": "discount",
+      "value": 4,
+      "decision": "reject",
+      "flags": [
+        "no utility gain >0.1"
+      ],
+      "duplicate": false,
+      "normal": 68,
+      "disabled": 53,
+      "burst": 30,
+      "builds": 5,
+      "digest": "18b7dc9064fd052bbdc2018b5923d19f69d194d91530e1e97f9f69b5d2782865"
+    }
+  ]
+}

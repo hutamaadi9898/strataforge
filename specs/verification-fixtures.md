@@ -49,7 +49,7 @@ Expected Depth totals **1,447 / 4,850 / 6,163**. At active tick **81**, expect v
 
 **C1 · Slag Press.** At Depth 2 after a non-winning sixth lock with room overhead, row 1 becomes `S.SSSSS.S`. Every surviving cell shifts up exactly one row and keeps its column. The push does not award Heat.
 
-**C2 · Last chance.** Inject a 225-Heat clear on the 18th lock of Depth 3. From 5,275 Heat it wins; from 5,274 it loses. Neither branch spawns a piece or offers another shop.
+**C2 · Last chance.** Inject a 225-Heat clear on the 18th lock of Depth 3. In classic slice-1, from 5,275 Heat it wins; from 5,274 it loses. Under slice-2 the flat 1,100 Rhythm bonus shifts those thresholds to 4,175 and 4,174 respectively. Neither branch spawns a piece or offers another shop.
 
 **C2b · Emergency Vent.** Inject a legal airborne active piece above a stack occupying just rows 1, 3 and 5, with a charge. Vent removes rows 5 and 3, not 5 and 4. Row 1 remains. Repeat: no further removal. Compare with an idle tick: only the first Vent changes the stack and charge; neither awards Heat, Scrap or spends a lock.
 

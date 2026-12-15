@@ -9,32 +9,49 @@ const presses: Record<string,Play> = {
   hold:{type:'hold'}, vent:{type:'vent'},
 }
 const repeatable = (act: string) => act === 'left' || act === 'right' || act === 'down'
-type Contact = { id:number; target:HTMLButtonElement; act:string }
+type Contact = { touch:boolean; target:HTMLButtonElement; act:string }
 
 export function bindInput(
   zone: HTMLElement, live:()=>boolean, advance:()=>void,
-  showPause:(inspect:boolean)=>void, practiceDrop:()=>boolean
+  showPause:(inspect:boolean)=>void, practice:(act:string)=>boolean
 ){
   document.addEventListener('keydown',e=>{
     if(e.repeat && (e.key==='Enter'||e.key===' ') && e.target instanceof HTMLButtonElement) e.preventDefault()
   },true)
-  let pointer: Contact | null = null
+  const contacts = new Map<number,Contact>()
   // Touch can retarget the compatibility click to a freshly revealed button.
-  let suppressClick=false
-  document.addEventListener('pointerdown',()=>{suppressClick=false},true)
-  document.addEventListener('click',e=>{
-    if(suppressClick && e.detail>0){e.preventDefault();e.stopImmediatePropagation();suppressClick=false}
+  const guardedClicks = new Set<number>()
+  let legacyClick=false
+  document.addEventListener('pointerdown',e=>{
+    guardedClicks.delete(e.pointerId)
+    legacyClick=false
   },true)
-  let keys = new Map<string,string>()
+  document.addEventListener('click',e=>{
+    if(e.detail===0)return
+    const guarded=e instanceof PointerEvent && guardedClicks.delete(e.pointerId)
+    if(!guarded && !legacyClick)return
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    legacyClick=false
+  },true)
+  const keys = new Map<string,string>()
+  let pausedKey: string | null = null
+  const held = (act:string) => pausedKey?.endsWith(':'+act) ||
+    [...keys.values()].includes(act) || [...contacts.values()].some(c=>c.act===act)
+  function holdKey(key:string,act:string){
+    const duplicate=held(act)
+    if(duplicate && !repeatable(act))return
+    keys.set(key,act)
+    if(!duplicate)press(act)
+  }
   let order: Direction[] = []
   let delay = 0
   let pending: Play[] = []
-  let pausedKey: string | null = null
   const clear = () => {
-    pointer=null; keys.clear(); order=[]; delay=0; pending=[]; pausedKey=null
+    contacts.clear(); keys.clear(); order=[]; delay=0; pending=[]; pausedKey=null
   }
   function press(act:string){
-    if(act==='drop' && practiceDrop()) return
+    if(practice(act)) return
     if(!live()) return
     if(act==='pause'||act==='inspect'){showPause(act==='inspect');return}
     if(act==='left'||act==='right'){
@@ -50,7 +67,7 @@ export function bindInput(
     }
   }
   function release(act:string){
-    if(!live() || pointer?.act===act || [...keys.values()].includes(act)) return
+    if(!live() || held(act)) return
     if(act==='down') pending.push({type:'soft',on:false})
     if(act==='left'||act==='right'){
       const dx=act==='left'?-1:1
@@ -59,6 +76,13 @@ export function bindInput(
     }
   }
   function take(){
+    if(contacts.size){
+      for(const [id,contact] of contacts){
+        if(contact.target.hasPointerCapture(id))continue
+        contacts.delete(id)
+        if(repeatable(contact.act))release(contact.act)
+      }
+    }
     const dx=order.at(-1)
     const commands=pending
     pending=[]
@@ -79,22 +103,22 @@ export function bindInput(
       e.preventDefault()
       advance()
       if(button.disabled) return
-      if(repeatable(button.dataset.act)){ keys.set(key,button.dataset.act); press(button.dataset.act) }
-      else pausedKey=key+':'+button.dataset.act
+      if(repeatable(button.dataset.act)) holdKey(key,button.dataset.act)
+      else if(!held(button.dataset.act)) pausedKey=key+':'+button.dataset.act
       return
     }
     if(!act) return
     e.preventDefault()
     if(e.repeat) return
     advance()
-    keys.set(key,act)
-    press(act)
+    holdKey(key,act)
   })
   document.addEventListener('keyup',e=>{
     const key=e.key.toLowerCase()
     if(!keys.has(key) && !pausedKey) return
     advance()
     if(key===' '||key==='enter'){
+      if(e.target instanceof HTMLButtonElement && e.target.dataset.act)e.preventDefault()
       const act=pausedKey?.startsWith(key+':')?pausedKey.slice(key.length+1):null
       if(act)pausedKey=null
       if(act && e.target instanceof HTMLButtonElement && e.target.dataset.act===act) press(act)
@@ -110,22 +134,30 @@ export function bindInput(
       return
     }
     e.preventDefault()
-    if(pointer || !e.isPrimary || e.button!==0 || target.disabled || !target.dataset.act) return
-    suppressClick=true
+    if(e.button!==0 || target.disabled || !target.dataset.act) return
+    legacyClick=true
+    guardedClicks.add(e.pointerId)
+    if(guardedClicks.size>8)guardedClicks.delete(guardedClicks.values().next().value!)
     advance()
     const act=target.dataset.act
+    const touch=e.pointerType==='touch'
+    if(contacts.size>=2 || contacts.has(e.pointerId))return
+    if(contacts.size && (!touch || [...contacts.values()].some(c=>!c.touch)))return
+    if(!touch && !e.isPrimary)return
+    const duplicate=held(act)
+    if(duplicate && !repeatable(act))return
     target.setPointerCapture(e.pointerId)
-    pointer={id:e.pointerId,target,act}
-    if(repeatable(act)) press(act)
+    contacts.set(e.pointerId,{touch,target,act})
+    if(repeatable(act) && !duplicate) press(act)
   })
   function finish(e:PointerEvent){
-    if(!pointer || e.pointerId!==pointer.id) return
+    const contact=contacts.get(e.pointerId)
+    if(!contact)return
     advance()
-    if(!pointer) return
-    const {target,act}=pointer
-    pointer=null
+    if(!contacts.delete(e.pointerId))return
+    const {target,act}=contact
     if(repeatable(act)) release(act)
-    else if(e.type==='pointerup' && target.contains(document.elementFromPoint(e.clientX,e.clientY)) && !target.disabled) press(act)
+    else if(e.type==='pointerup' && target.hasPointerCapture(e.pointerId) && target.contains(document.elementFromPoint(e.clientX,e.clientY)) && !target.disabled) press(act)
   }
   zone.addEventListener('pointerup',finish)
   zone.addEventListener('pointercancel',finish)

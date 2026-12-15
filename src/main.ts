@@ -2,6 +2,8 @@ import './style.css'
 import type {ClearStep,RunState,DropReport,Timed,Transition,Shop,Pos,MoldId} from '../specs/core-types'
 import {rules,poseCells,lessonState,peekNext} from './core/rules'
 import {catalog} from './core/catalog'
+import {rotate,sidestep} from './core/piece'
+import {finalRhythm,rhythmFor} from './core/economy'
 import {mount} from './render'
 import {bindInput} from './client/controls'
 import {openFoundry,describe} from './client/shop'
@@ -9,21 +11,32 @@ import {loadRun,saveRun,clearRun,exportRun} from './client/persistence'
 
 const el=(id:string)=>document.getElementById(id)!
 const field=(id:string)=>el(id) as HTMLInputElement
-const tell=(id:string,value:unknown)=>{el(id).textContent=String(value)}
+const tell=(id:string,value:unknown)=>{
+  const node=el(id),text=String(value)
+  if(node.textContent!==text)node.textContent=text
+}
 const play=el('play')
 const board=el('board')
 const dialog=el('pause-panel') as HTMLDialogElement
 const econ=catalog.economy
 const legend='□ Iron: 25 · ● Coal: 35, ignites neighbors · / Glass: 40, breaks above · ◇ Gold: 20 and Scrap · ∴ Acid: 30, eats below except Iron · ϟ Slag: 0, blocks ignition.'
 tell('legend',legend)
-let mode:'home'|'practice'|'taught'|'run'|'paused'|'inspect'|'payout'|'foundry'|'result'='home'
+let mode:'home'|'practice'|'align'|'taught'|'run'|'paused'|'inspect'|'payout'|'foundry'|'result'='home'
 let state:RunState, seed=0, actions:Timed[]=[], last:DropReport|null=null
 let prev=0, carry=0, softRelease=false, dirty=false
 let cursor:Pos=[5,1]
 let activeSave=loadRun()
 const live=()=>mode==='run'
 const draw=mount(board,()=>pause(false))
-const input=bindInput(play,live,advance,pause,practiceDrop)
+const input=bindInput(play,live,advance,pause,practiceAction)
+const align=document.createElement('button')
+align.id='align'
+align.textContent='Try a turn'
+align.onclick=beginAlignment
+el('lesson-start').before(align)
+const socketMarks={spark_plug:'✦',bellows_vent:'≋',slag_crusher:'◆',glassblower:'◈',gravity_well:'◎'}
+const sparkBonus=catalog.conduits.spark_plug.effect.value
+const losses={spawn:'No room to spawn',overflow:'Slag Press overflow',budget:'Out of locks'}
 const left=()=>econ.dropsPerCrucible-state.dropsUsed
 const target=()=>catalog.depths[state.depth].heatTarget
 const stamp=(tr:Transition)=>{
@@ -43,19 +56,32 @@ function warn(text:string){
 function save(){
   if(!saveRun(seed,state,actions))warn('This run won’t be saved.')
 }
-function summary(r:DropReport){
-  const rows=r.steps.map(s=>(s.index?'follow-up ':'')+'R'+s.rows.join(',')+(s.sockets.length?' ⚡'+s.sockets.join(','):''))
-  if(r.pressGaps)rows.push('Press '+r.pressGaps.join(','))
-  if(r.outcome.loss)rows.push('Loss: '+r.outcome.loss)
+function summary(r:DropReport,compact=true){
+  const rows=r.steps.map(s=>{
+    const [first]=s.rows
+    const end=s.rows.at(-1)
+    const consecutive=first!==undefined&&end!==undefined&&end-first+1===s.rows.length
+    const line=s.rows.length===1?'Row '+first:'Rows '+(consecutive?first+'–'+end:s.rows.join(', '))
+    const socket=s.sockets[0]
+    const fired=compact&&socket&&s.sockets.length===1?describe(state.sockets[socket]):s.sockets.join(' ')
+    return (s.index?'Follow-up ':'')+line+(fired?' · '+fired:'')
+  })
+  if(compact&&r.rhythm)rows.push('Rhythm +'+r.rhythm)
+  if(r.pressGaps)rows.push('Lift · gaps '+r.pressGaps.join(', '))
+  if(r.outcome.loss)rows.push(losses[r.outcome.loss])
   if(r.outcome.after==='foundry'||r.outcome.after==='victory')rows.push('Depth cleared')
-  return rows.join(' · ')||'No clear'
+  return rows.join(' · ')
 }
 function factor(s:ClearStep){
   const raw=s.base+s.reactions+s.flat
   return raw?s.numerator/(raw*s.denominator):1
 }
+function stepTotal(s:ClearStep){
+  return s.numerator%s.denominator===0?' = '+s.heat+' Heat':' → '+s.heat+' Heat (rounded down)'
+}
 function breakdown(r:DropReport){
-  return r.steps.map(s=>(s.index?'Follow-up':'Clear')+' R'+s.rows.join(',')+': ('+s.base+' base + '+s.reactions+' reactions + '+s.flat+' flat) × '+factor(s)+' = '+s.heat+' Heat'+(s.sockets.length?' · '+s.sockets.join(', '):'')+(s.shattered.length?' · shattered '+s.shattered.join('; '):'')+(s.dissolved.length?' · dissolved '+s.dissolved.join('; '):'')).join('. ')||'No clear.'
+  const steps=r.steps.map(s=>(s.index?'Follow-up':'Clear')+' R'+s.rows.join(',')+': ('+s.base+' base + '+s.reactions+' reactions + '+s.flat+' flat) × '+factor(s)+stepTotal(s)+(s.sockets.length?' · '+s.sockets.join(', '):'')+(s.shattered.length?' · shattered '+s.shattered.join('; '):'')+(s.dissolved.length?' · dissolved '+s.dissolved.join('; '):'')).join('. ')||'No clear.'
+  return steps+(r.rhythm?'. Rhythm: +'+r.rhythm+' Heat.':'')
 }
 function mini(id:string,mold:MoldId|null){
   const host=el(id+'-shape')
@@ -70,9 +96,30 @@ function mini(id:string,mold:MoldId|null){
     return '<span data-material="'+material+'" style="grid-column:'+(x+1)+';grid-row:'+(height-y)+'">'+glyph[material]+'</span>'
   }).join('')
 }
+function alignmentCue(){
+  if(state.phase.kind!=='crucible')return ''
+  const p=state.phase.active
+  if(p.rotation%2)return 'Rotate ↷ to fit Row 2.'
+  const dx=4-p.anchor[0]
+  return dx?'Move '+(dx>0?'right':'left')+' '+Math.abs(dx)+' to fill the gap.':'Aligned. Drop to fire the plug.'
+}
+function rowProgress(){
+  const socket=catalog.socketIds.find(id=>state.sockets[id]==='spark_plug')
+  if(!socket)return 'Fill a row of nine cells.'
+  const row=catalog.sockets[socket].row
+  const count=state.grid[row-1]!.filter(Boolean).length
+  return 'Board now · Row '+row+': '+count+'/9 · +'+sparkBonus+' on clear'
+}
+function previousDrop(){
+  if(!last)return state.dropsUsed||state.depth>1?rowProgress():'Fill nine cells · Row 2 adds '+sparkBonus+' Heat'
+  if(!last.steps.length)return rowProgress()
+  const pieces=last.steps.map(s=>'('+(s.base+s.reactions)+' minerals + '+s.flat+' flat)'+(factor(s)!==1?' ×'+factor(s):''))
+  return 'Last drop +'+last.heat+' · '+pieces.join(' → ')+(last.rhythm?' · Rhythm +'+last.rhythm:'')
+}
 function render(){
   dirty=false
-  const lesson=mode==='practice'||mode==='taught'
+  const aligning=mode==='align'
+  const lesson=mode==='practice'||mode==='taught'||aligning
   const done=mode==='taught'
   const active=state.phase.kind==='crucible'?state.phase.active:null
   const projection=done?null:rules.forecast(state)
@@ -86,7 +133,7 @@ function render(){
       .map(c=>c.material+' C'+c.col+' R'+c.row).join(', ')
     board.setAttribute('aria-label',board.getAttribute('aria-label')+' Active: '+positions(active.anchor)+'. Landing: '+positions(projection.landing)+'.')
   }
-  tell('depth',lesson?'Try':state.depth)
+  tell('depth',lesson?'Learn':state.depth)
   tell('locks',lesson?'∞':left())
   tell('heat',state.depthHeat)
   tell('target',lesson?570:target())
@@ -105,19 +152,36 @@ function render(){
   tell('next',lesson?'—':catalog.molds[peekNext(state)].name)
   tell('held',state.held?catalog.molds[state.held].name:'—')
   const press=catalog.press.inserts.find(p=>p.afterDrop>state.dropsUsed)
-  tell('threat',lesson?done?'Practice complete':'Drop to fire the Row 2 plug.':state.depth===2?press?'After lock '+press.afterDrop+': lift one row · gaps '+press.gapColumns.join(', '):'Press spent':active?catalog.molds[active.mold].name+' · Outline shows landing':'')
+  const instruction=aligning?alignmentCue():done?'Row 2 cleared · plug fired':'Drop to fire the Row 2 plug.'
+  const danger=press?'After lock '+press.afterDrop+': lift one row · gaps '+press.gapColumns.join(', '):'Press spent'
+  const rhythm=rhythmFor(state)
+  const showRhythm=state.rulesVersion==='slice-2'&&state.depth===3&&finalRhythm>0
+  const rhythmNote=rhythm?'Rhythm active · +'+rhythm+' per scoring drop':'First scoring drop unlocks Rhythm.'
+  const note=showRhythm?rhythmNote:active?catalog.molds[active.mold].name+' · Outline shows landing':''
+  el('threat').setAttribute('aria-live',aligning?'polite':'off')
+  tell('threat',lesson?instruction:state.depth===2?danger:note)
   for(const side of ['left','right']){
     el(side+'-rail').innerHTML=catalog.socketIds.filter(id=>catalog.sockets[id].wall===side).map(id=>{
       const fired=projection?.steps.some(s=>s.sockets.includes(id))
-      return '<span class="'+(fired?'firing':state.sockets[id]?'installed':'')+'" style="top:'+((14.5-catalog.sockets[id].row)*100/14)+'%" aria-label="'+id+': '+describe(state.sockets[id])+'">'+id+(state.sockets[id]?' ⚡':'')+'</span>'
+      const socket=state.sockets[id]
+      const label=id+': '+describe(socket)+(fired?' · fires on Drop':'')
+      return '<span class="'+(fired?'firing':socket?'installed':'')+'" data-conduit="'+(socket??'')+'" style="top:'+((14.5-catalog.sockets[id].row)*100/14)+'%" role="img" title="'+label+'" aria-label="'+label+'">'+id+(socket?' <b>'+socketMarks[socket]+'</b>':'')+'</span>'
     }).join('')
   }
-  tell('forecast',projection?'Drop: +'+projection.heat+' Heat · +'+projection.goldScrap+' Scrap':'570 Heat · 0 Scrap')
+  const scrap=document.createElement('span')
+  scrap.id='forecast-scrap'
+  scrap.textContent=projection?' +'+projection.goldScrap+' Scrap':' 0 Scrap'
+  const setup=projection&&!lesson&&!projection.steps.length
+  const next=setup?(projection.outcome.loss?'Next drop · Defeat':'Next drop · Setup'):'Next drop +'+projection?.heat+' Heat'
+  if(!lesson&&!projection?.goldScrap)scrap.className='visually-hidden'
+  if(setup)scrap.textContent=' · +0 Heat · +0 Scrap'
+  el('forecast').replaceChildren(projection?next:'570 Heat',scrap)
   tell('forecast-detail',projection?summary(projection):'')
-  tell('last',done?'260 base + 160 ignition + 150 Spark Plug':lesson?'Practice only · no clock or lock cost':last?'Last +'+last.heat+' · '+(last.steps.map(s=>'('+(s.base+s.reactions)+' minerals + '+s.flat+' flat)'+(factor(s)!==1?' ×'+factor(s):'')).join(' → ')||'No clear'):'Fill a row of nine cells to clear it.')
+  const practiceInfo=aligning?'Match the outline · no clock':done?'260 base + 160 ignition + 150 Spark Plug':'Practice only · no clock or lock cost'
+  tell('last',lesson?practiceInfo:previousDrop())
   for(const button of play.querySelectorAll<HTMLButtonElement>('button[data-act]')){
     const act=button.dataset.act
-    button.hidden=lesson&&(done||act!=='drop')
+    button.hidden=lesson&&(done||act!=='drop'&&!(aligning&&(act==='left'||act==='right'||act==='cw')))
     if(act==='hold'||act==='vent'){
       const reason=act==='hold'?active?.holdUsed?'Used this lock':'':!state.ventAvailable?'Used this Depth':!state.grid.some(row=>row.some(Boolean))?'Board empty':''
       button.disabled=!!reason
@@ -127,8 +191,10 @@ function render(){
     }
   }
   el('practice-back').hidden=!lesson
-  el('skip').hidden=mode!=='practice'
+  el('skip').hidden=mode!=='practice'&&!aligning
+  align.hidden=!done
   el('lesson-start').hidden=!done
+  el('controls').classList.toggle('align',aligning)
   el('controls').classList.toggle('lesson',lesson)
   el('help').hidden=lesson
 }
@@ -199,9 +265,34 @@ function signal(r:DropReport){
     }
   }
 }
-function practiceDrop(){
-  if(mode!=='practice')return false
+function beginAlignment(){
+  const initial=lessonState()
+  if(initial.phase.kind!=='crucible')return
+  state={...initial,phase:{kind:'crucible',active:{...initial.phase.active,rotation:1,anchor:[2,10]}}}
+  mode='align'
+  input.clear()
+  render()
+  play.focus({preventScroll:true})
+}
+function practiceAction(act:string){
+  if(mode!=='practice'&&mode!=='align')return false
+  if(act!=='drop'){
+    if(mode!=='align'||state.phase.kind!=='crucible')return true
+    const active=state.phase.active
+    const moved=act==='cw'||act==='ccw'?rotate(state.grid,active,act==='cw'?1:-1)
+      :act==='left'||act==='right'?sidestep(state.grid,active,act==='right'?1:-1):null
+    if(moved){
+      state={...state,phase:{kind:'crucible',active:moved}}
+      render()
+    }
+    return true
+  }
   const tr=rules.tick(state,[{type:'hard'}])
+  if(mode==='align'&&!tr.report?.steps.some(step=>step.sockets.includes('L2'))){
+    beginAlignment()
+    tell('last','+'+(tr.report?.heat??0)+' Heat · try again for the Row 2 plug.')
+    return true
+  }
   state=tr.state;mode='taught';input.clear()
   if(tr.report)signal(tr.report)
   render()
@@ -217,8 +308,8 @@ function run(){
   carry=0;prev=performance.now()
   fitsScreen()
 }
-function start(){
-  state=rules.start(seed);actions=[];last=null
+function start(version:'slice-1'|'slice-2'='slice-2'){
+  state=rules.start(seed,version);actions=[];last=null
   save();run()
 }
 function advance(){
@@ -280,16 +371,16 @@ function shop(notice=''){
 }
 function result(){
   mode='result';screen('result')
-  const cause={spawn:'No room to spawn',overflow:'Slag Press overflow',budget:'Out of locks'}
-  tell('ending',state.phase.kind==='defeat'?cause[state.phase.reason]:'Victory')
+  tell('ending',state.phase.kind==='defeat'?losses[state.phase.reason]:'Victory')
   tell('final-score','Depth '+state.depth+' · '+state.depthHeat+' / '+target()+' Heat · '+left()+' locks left. Total '+state.runHeat+' Heat · '+state.scrap+' Scrap. Seed '+seed+'.')
   tell('final-drop',last?'Last drop: +'+last.heat+' Heat, +'+last.goldScrap+' Scrap. '+breakdown(last):'')
   const context=document.createElement('p')
   context.id='debrief'
+  const height=state.grid.reduce((top,row,i)=>row.some(Boolean)?i+1:top,0)
+  const ceiling=height?'Stack: '+height+'/14 rows. ':''
   const tip=state.phase.kind!=='defeat'?'All three Depths cleared.':state.phase.reason==='budget'
     ?'Try clearing two rows together for ×1.5 Heat.'
-    :state.ventAvailable?'Use Vent before the stack reaches the ceiling to remove the two highest occupied rows.'
-    :'Vent was spent. Keep the center clear for the next piece.'
+    :ceiling+(state.ventAvailable?'Vent before the next drop to remove the two highest occupied rows.':'Vent was spent. Keep the center open for the next piece.')
   context.textContent=(state.phase.kind==='defeat'?(target()-state.depthHeat)+' Heat short. ':'')+tip+' Best drop: +'+state.peakDropHeat+' Heat.'
   el('debrief')?.remove()
   el('final-drop').after(context)
@@ -305,7 +396,8 @@ function inspect(){
   const settled=state.grid[row-1]?.[col-1]
   draw(state,r,cursor)
   tell('cursor','Column '+col+', Row '+row+': '+(piece?'active '+piece.material:settled??'empty')+(ghost?' · landing '+ghost.material:''))
-  tell('projection','Drop at '+r.landing.join(', ')+': +'+r.heat+' Heat · +'+r.goldScrap+' Scrap · '+summary(r)+'. '+breakdown(r))
+  const detail=summary(r,false)
+  tell('projection','Drop at '+r.landing.join(', ')+': +'+r.heat+' Heat · +'+r.goldScrap+' Scrap.'+(detail?' '+detail+'.':'')+' '+breakdown(r))
   const active=poseCells(p,state.rack)
   const projected=poseCells({...p,anchor:r.landing},state.rack)
   const grid=[...state.grid].reverse().map((cells,i)=>'<div>R'+(14-i)+': '+cells.map((material,x)=>{
@@ -346,7 +438,7 @@ function pause(inspecting:boolean){
   save()
   cursor=rules.forecast(state)?.landing??[5,1]
   panel(inspecting)
-  tell('run-info','Seed '+seed+' · Depth '+state.depth+' · '+state.depthHeat+' / '+target()+' Heat · '+left()+' locks left · '+state.scrap+' Scrap. Move ← → · Rotate Z / X · Drop Space · Hold C · Vent V.')
+  tell('run-info','Seed '+seed+(state.rulesVersion?'':' · classic rules')+' · Depth '+state.depth+' · '+state.depthHeat+' / '+target()+' Heat · '+left()+' locks left · '+state.scrap+' Scrap. Move ← → · Rotate Z / X · Drop Space · Hold C · Vent V.')
   dialog.showModal()
 }
 dialog.addEventListener('cancel',e=>{
@@ -380,13 +472,14 @@ function fitsScreen(){
 }
 window.addEventListener('resize',fitsScreen)
 el('resume').onclick=()=>{if(fitsScreen()&&!document.hidden&&document.hasFocus())run()}
-el('restart').onclick=start
+const retry=()=>start(state.rulesVersion??'slice-1')
+el('restart').onclick=retry
 window.addEventListener('blur',()=>pause(false))
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(false)})
 window.addEventListener('pagehide',()=>pause(false))
 el('continue').onclick=()=>shop()
 tell('new-run','Retry this seed')
-el('new-run').onclick=start
+el('new-run').onclick=retry
 const fresh=document.createElement('button')
 fresh.id='random-run'
 fresh.textContent='New random run'
@@ -411,7 +504,7 @@ function menu(){
   mode='home';screen('home');warn('')
   activeSave=loadRun()
   el('load').hidden=activeSave.kind!=='ready'
-  tell('save-status',activeSave.kind==='invalid'?'Saved run invalid or incompatible. This run won’t be saved.':activeSave.kind==='unavailable'?'This run won’t be saved.':activeSave.kind==='ready'?'Seed '+activeSave.save.seed+' · Depth '+activeSave.save.state.depth+' · '+activeSave.save.state.depthHeat+' Heat · '+(activeSave.save.state.phase.kind==='crucible'?(econ.dropsPerCrucible-activeSave.save.state.dropsUsed)+' locks left':activeSave.save.state.phase.kind)+'. Starting a new run replaces this save.':'')
+  tell('save-status',activeSave.kind==='invalid'?'Saved run invalid or incompatible. This run won’t be saved.':activeSave.kind==='unavailable'?'This run won’t be saved.':activeSave.kind==='ready'?'Seed '+activeSave.save.seed+(activeSave.save.state.rulesVersion?'':' · classic rules')+' · Depth '+activeSave.save.state.depth+' · '+activeSave.save.state.depthHeat+' Heat · '+(activeSave.save.state.phase.kind==='crucible'?(econ.dropsPerCrucible-activeSave.save.state.dropsUsed)+' locks left':activeSave.save.state.phase.kind)+'. Starting a new run replaces this save.':'')
   if(activeSave.kind==='invalid'){
     const clear=document.createElement('button')
     clear.id='clear-save';clear.type='button';clear.textContent='Clear invalid save'
@@ -447,7 +540,7 @@ el('try').onclick=()=>{
 el('new-game').onsubmit=e=>{e.preventDefault();if(chooseSeed())start()}
 el('practice-back').onclick=menu
 function leaveLesson(){
-  if(activeSave.kind==='ready'&&activeSave.save.state.phase.kind==='crucible'){
+  if(activeSave.kind==='ready'&&(activeSave.save.state.phase.kind==='crucible'||activeSave.save.state.phase.kind==='foundry')){
     if(!confirm('Replace saved seed '+activeSave.save.seed+' with a new run? Cancel to stay in practice.'))return
   }
   start()

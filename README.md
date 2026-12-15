@@ -17,6 +17,12 @@ Open the local address printed by Vite. Choose **Try a clear**, then **Drop** to
 
 Use the on-screen buttons or **←/→** to move, **Z/X** to rotate, **↓** for a soft drop and **Space** to lock. **C** holds, **V** vents, **I** inspects and **Esc** pauses. Resume explicitly after losing focus. A run saves locally when storage is available. Starting another run replaces that save.
 
+## Fresh runs · slice-2
+
+- **Foundry:** each paid conduit already fitted adds 6 Scrap to the next one's base price on the first visit, or 4 on the second. Spark is free, rebolting changes no prices, and paint stays at 4. With 35 Scrap you can buy Well for 10, then Bellows for 13. That leaves 12, not enough for a third fitting.
+- **Finale Rhythm:** get Heat on one drop in Depth 3. Each later scoring drop in that Depth earns an extra 1,100 after multipliers. Blank drops do not break Rhythm; two steps on one placement pay it once. The quota stays 5,500.
+- Existing saves and replays retain classic `slice-1` rules, including same-seed retry. A new game uses `slice-2`. Compare scores only within a version. See the [frozen benchmark and limits](docs/balance-C050.md).
+
 ## Build and verify
 
 ```sh

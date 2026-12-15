@@ -46,6 +46,7 @@ export type Phase =
   | { kind: 'defeat'; reason: 'budget' | 'overflow' | 'spawn' }
 
 export interface RunState {
+  readonly rulesVersion?: 'slice-2'
   readonly tick: number
   readonly depth: Depth
   readonly phase: Phase
@@ -81,6 +82,7 @@ export interface ClearStep {
 }
 
 export interface DropReport {
+  readonly rhythm?: number
   readonly landing: Pos
   readonly steps: readonly [] | readonly [ClearStep] | readonly [ClearStep, ClearStep]
   readonly heat: number
@@ -93,7 +95,7 @@ export interface DropReport {
 
 export interface Identity {
   readonly schemaVersion: 2
-  readonly rulesVersion: 'slice-1'
+  readonly rulesVersion: 'slice-1' | 'slice-2'
   readonly contentHash: string
   readonly seed: number
 }
@@ -112,7 +114,7 @@ export interface Save extends Replay {
 
 export type Transition = Readonly<{ state: RunState; report: DropReport | null; accepted: readonly (Play | Shop)[] }>
 export interface Rules {
-  start(seed: number): RunState
+  start(seed: number, version?: Identity['rulesVersion']): RunState
   tick(state: RunState, inputs: readonly Play[]): Transition
   transact(state: RunState, input: Shop): Transition
   forecast(state: RunState): DropReport | null

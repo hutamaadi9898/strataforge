@@ -20,7 +20,7 @@ function apply(state: RunState, event: Timed) {
 }
 
 function prefix(count: number) {
-  return actions.slice(0, count).reduce((s, e) => apply(s, e).state, rules.start(seed))
+  return actions.slice(0, count).reduce((s, e) => apply(s, e).state, rules.start(seed, 'slice-1'))
 }
 
 function memory(initial: string | null = null) {
@@ -40,7 +40,7 @@ function memory(initial: string | null = null) {
 
 describe('A1–A3, D1–D3 · Free 17190 in the real resolver', () => {
   it('A1 matches the five draws, landings, seven ignition pairs, Heat and settlement', () => {
-    let s = rules.start(seed)
+    let s = rules.start(seed, 'slice-1')
     expect(s.bagState).toBe(1615664492)
     const locks = []
     for (const event of actions.slice(0, 17)) {
@@ -79,7 +79,7 @@ describe('A1–A3, D1–D3 · Free 17190 in the real resolver', () => {
   })
 
   it.each([30, 60, 120])('D2–D3 render grouping at %i Hz preserves every lock and transaction', hz => {
-    let s = rules.start(seed), index = 0
+    let s = rules.start(seed, 'slice-1'), index = 0
     const commits = []
     for (let frame = 1; index < actions.length; frame++) {
       const until = Math.floor(frame * 1000 / hz)
@@ -122,7 +122,7 @@ describe('A1–A3, D1–D3 · Free 17190 in the real resolver', () => {
 
 describe('D3 · replay properties', () => {
   it('round-trips all 87 distinct cuts including spawn, play, mid-Foundry and victory', () => {
-    let state = rules.start(seed)
+    let state = rules.start(seed, 'slice-1')
     for (let n = 0; n <= actions.length; n++) {
       const text = encodeRun(seed, state, actions.slice(0, n), sha, true)
       const decoded = decodeRun(text, sha, true)

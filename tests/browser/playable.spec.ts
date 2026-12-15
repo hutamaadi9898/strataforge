@@ -1,3 +1,4 @@
+import { routeStep as input, useRouteClock } from '../route-clock'
 import { test as base, expect, type Page } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -42,13 +43,9 @@ async function assertFresh(page: Page) {
   await expect(page.locator('#locks')).toHaveText(numberIn(18))
 }
 
-async function input(page: Page, key: string) {
-  await page.keyboard.press(key)
-  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
-}
-
 for (const renderer of ['auto', 'canvas']) {
   test(renderer + ': practice projection, first lock, keyboard controls and safe pause', async ({ page }, info) => {
+    await useRouteClock(page)
     await open(page, renderer === 'canvas' ? '/?renderer=canvas' : '/')
     await page.locator('#try').click()
     await expect(page.locator('#forecast')).toContainText('570')
@@ -58,6 +55,7 @@ for (const renderer of ['auto', 'canvas']) {
     await expect(page.locator('#last')).toContainText('150 Spark Plug')
     expect(await page.evaluate(k => localStorage.getItem(k), saveKey)).toBeNull()
     await page.locator('#lesson-start').click()
+    await page.clock.runFor(32)
     await assertFresh(page)
     await expect(btn(page, 'drop')).toBeInViewport({ ratio: 0.99, timeout: 1500 })
     const board = page.locator('#board')
@@ -70,6 +68,7 @@ for (const renderer of ['auto', 'canvas']) {
     }
     info.annotations.push({ type: 'renderer', description: activeRenderer })
     const opening = await board.screenshot({ path: info.outputPath('opening.png') })
+    await expect(page.locator('#pause-panel')).toBeHidden()
     await input(page, 'x')
     await input(page, 'z')
     for (let i = 0; i < 3; i++) await input(page, 'ArrowLeft')
@@ -126,6 +125,7 @@ test('skip starts a clean seed; bad save is untouched before the player opts in'
 })
 
 test('denied storage: in-memory defeat and retry', async ({ page }) => {
+  await useRouteClock(page)
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {
       get() { throw new DOMException('Disabled', 'SecurityError') }
@@ -169,6 +169,7 @@ for (const [width, height] of [[320, 568], [390, 844], [568, 320]] as const) {
   test.describe(width + 'x' + height + ' touch', () => {
     test.use({ hasTouch: true, viewport: { width, height } })
     test('fit, cancel, board tap, single lock and resume', async ({ page, browserName }, info) => {
+      await useRouteClock(page)
       await open(page, '/?renderer=canvas', 17190)
       await page.locator('#try').tap()
       await btn(page, 'drop').tap()
@@ -177,6 +178,7 @@ for (const [width, height] of [[320, 568], [390, 844], [568, 320]] as const) {
       await expect(page.locator('#heat')).toHaveText('570')
       expect(await page.evaluate(k => localStorage.getItem(k), saveKey)).toBeNull()
       await page.locator('#lesson-start').tap()
+      await page.clock.runFor(32)
       await assertFresh(page)
       const drop = btn(page, 'drop')
       for (const element of [page.locator('#board'), page.locator('#forecast'), drop]) {
@@ -186,6 +188,7 @@ for (const [width, height] of [[320, 568], [390, 844], [568, 320]] as const) {
       expect(box!.width).toBeGreaterThanOrEqual(44)
       expect(box!.height).toBeGreaterThanOrEqual(44)
       await page.screenshot({ path: info.outputPath('touch.png') })
+      await expect(page.locator('#pause-panel')).toBeHidden()
       await page.locator('#board').tap()
       const point = { x: box!.x + 12, y: box!.y + 12 }
       if (browserName === 'chromium') {
@@ -210,12 +213,14 @@ for (const [width, height] of [[320, 568], [390, 844], [568, 320]] as const) {
       await page.locator('#resume').tap()
       await expect(page.locator('#locks')).toHaveText(numberIn(18))
       await drop.tap()
+      await page.clock.runFor(32)
       await expect(page.locator('#locks')).toHaveText(numberIn(17))
     })
   })
 }
 
 test('A1–A2: offline before the first Foundry through victory; no analytics requests', async ({ page, context }) => {
+  await useRouteClock(page)
   test.setTimeout(90000)
   const traffic: string[] = []
   page.on('request', r => {
@@ -332,12 +337,14 @@ test('Hold between pointer press and release invalidates that Drop; pause restor
 })
 
 test('A1 payout stays single across redraw, free swap and Foundry reload', async ({ page, browserName }) => {
+  await useRouteClock(page)
   await open(page, '/', 17190)
   await page.locator('#start').click()
   for (const key of 'LLL!!RRR!RR!WWLL!') {
     await input(page, key === 'R' ? 'ArrowRight' : key === 'L' ? 'ArrowLeft' : key === '!' ? 'Space' : 'x')
   }
   await expect(page.locator('#payout')).toBeVisible()
+  await page.clock.resume()
   const board = page.locator('#board')
   const requireWebGL = browserName === 'chromium' && process.env.STRATA_TEST_SWIFTSHADER === '1'
   if (requireWebGL) await expect(board).toHaveAttribute('data-renderer', 'webgl')

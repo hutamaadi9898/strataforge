@@ -54,7 +54,7 @@ function verifyLock(before: RunState, after: RunState, report: DropReport) {
     heat += step.heat
     scrap += step.goldScrap
   }
-  strictEqual(heat, report.heat)
+  strictEqual(heat + (report.rhythm ?? 0), report.heat)
   strictEqual(scrap, report.goldScrap)
   ok(scrap >= 0 && scrap <= 6)
   strictEqual(occupied(after.grid), cells + (report.pressGaps ? 7 : 0))
@@ -145,7 +145,7 @@ it('§06 stability: 10,000 committed locks on consecutive Free seeds (not a bala
       counters.locks++
     } catch (cause) {
       const record = {
-        rules: 'slice-1', contentHash, seed, wordBefore, counters, prefix,
+        rules: state.rulesVersion ?? 'slice-1', contentHash, seed, wordBefore, counters, prefix,
         preLock: JSON.parse(preLock),
       }
       throw new Error('Stability divergence: ' + JSON.stringify(record), { cause })
@@ -155,7 +155,7 @@ it('§06 stability: 10,000 committed locks on consecutive Free seeds (not a bala
   strictEqual(counters.forecasts, counters.locks)
   strictEqual(counters.attempts, counters.turns + counters.shifts + counters.vents +
     counters.holds + counters.locks + counters.foundries)
-  // Observed slice-1 trace fingerprint, not an oracle for correctness or a target win rate.
+  // Observed trace fingerprint, not an oracle for correctness or a target win rate.
   deepStrictEqual(
     [seed, word, counters.attempts, counters.rejected, counters.foundries, counters.presses,
       counters.zeroSteps, counters.oneStep, counters.twoSteps],

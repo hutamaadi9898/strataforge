@@ -3,29 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101923">
+  <meta name="theme-color" content="#1c101e">
   <title>Strataforge</title>
   <script type="module" src="./src/main.ts"></script>
 </head>
 <body>
 <main id="app">
   <section id="home" class="sheet" aria-labelledby="game-title">
-    <h1 id="game-title">Strataforge</h1>
-    <p>Reach the Heat target in <strong>18 locks</strong> per Depth. Complete a row of nine cells to clear it. Clear Row 2 to fire your Spark Plug for another 150 Heat.</p>
-    <p>Three Depths. Spend Scrap between them to change your next run of pieces.</p>
-    <div class="settings"><label><input type="checkbox" id="mute" checked> Mute</label><label><input type="checkbox" id="motion"> Reduced motion</label></div>
-    <div id="sound-status" role="status"></div>
+    <h1 id="game-title"><span class="visually-hidden">Strataforge</span>
+      <svg class="mark" aria-hidden="true" viewBox="0 0 256 115">
+        <defs>
+          <path id="s-cut" d="M8 0H36V12H13V17H28L36 25V39L28 47H0V35H23V30H8L0 22V8Z"/>
+          <path id="t-cut" d="M0 0H36V13H25V47H11V13H0Z"/>
+          <path id="r-cut" fill-rule="evenodd" d="M0 0H28L36 8V22L30 28L36 37V47H23V40L17 31H13V47H0ZM13 11V20H23V11Z"/>
+          <path id="a-cut" fill-rule="evenodd" d="M0 47V9L9 0H27L36 9V47H23V33H13V47ZM13 12V22H23V12Z"/>
+          <path id="f-cut" d="M0 0H36V12H13V19H32V31H13V47H0Z"/>
+          <path id="o-cut" fill-rule="evenodd" d="M0 8L8 0H28L36 8V39L28 47H8L0 39ZM13 12V35H23V12Z"/>
+          <path id="g-cut" d="M8 0H36V12H13V35H24V29H18V19H36V39L28 47H8L0 39V8Z"/>
+          <path id="e-cut" d="M0 0H36V12H13V18H31V29H13V35H36V47H0Z"/>
+          <g id="strata-cut"><use href="#s-cut"/><use x="40" href="#t-cut"/><use x="80" href="#r-cut"/><use x="120" href="#a-cut"/><use x="160" href="#t-cut"/><use x="200" href="#a-cut"/></g>
+          <g id="forge-cut" transform="translate(0 52) scale(1.204 1)"><use href="#f-cut"/><use x="40" href="#o-cut"/><use x="80" href="#r-cut"/><use x="120" href="#g-cut"/><use x="160" href="#e-cut"/></g>
+        </defs>
+        <g transform="translate(14 2) skewX(-7)">
+          <g fill="#7c2740" transform="translate(4 8)"><use href="#strata-cut"/><use href="#forge-cut"/></g>
+          <g fill="#dc573f" transform="translate(2 4)"><use href="#strata-cut"/><use href="#forge-cut"/></g>
+          <use fill="#fff0c9" href="#strata-cut"/><use fill="#ffbd4a" href="#forge-cut"/>
+        </g>
+      </svg>
+    </h1>
+    <p class="pitch">Clear rows. Fire the <strong>Row 2</strong> bonus.<br>Beat the Heat target in <strong>18 locks</strong>.</p>
     <form id="new-game">
-      <label for="seed">Run seed <small>Leave blank for a random run</small></label>
-      <input id="seed" type="text" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" placeholder="e.g. 17190" autocomplete="off">
       <p id="save-status" role="status"></p>
       <div class="actions">
         <button type="button" id="load" hidden>Continue saved run</button>
-        <button type="button" id="try">Try a clear</button>
         <button id="start" class="primary" type="submit">Start run</button>
+        <button type="button" id="try">Try a clear</button>
+      </div>
+      <div class="seed-line">
+        <label for="seed">Run seed</label>
+        <input id="seed" type="text" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" placeholder="Random" autocomplete="off">
       </div>
     </form>
+    <div class="settings"><label><input type="checkbox" id="mute" checked> Mute</label><label><input type="checkbox" id="motion"> Reduced motion</label></div>
+    <div id="sound-status" role="status"></div>
     <details><summary>How to play</summary>
+      <p>Finish all three Depths. Fill all nine cells of a row to clear it. Clearing Row 2 triggers the Spark Plug for 150 extra Heat. Between Depths, spend Scrap to change your pieces or shift the bonus to another row.</p>
       <p>Move and rotate to line up the outline, then Drop. Pieces also fall on their own. Hold swaps your current piece once per lock. Vent clears your two highest occupied rows once per Depth, for no Heat.</p>
       <p>Left / Right or A / D: move. Up or X and Z: rotate. Down or S: soft drop. Space: Drop. C: Hold. V: Vent. I: Inspect. Escape: Pause.</p>
       <p id="legend"></p>
@@ -34,7 +56,7 @@
   <section id="play" tabindex="-1" aria-label="Playfield" hidden>
     <header id="status">
       <div class="values">
-        <span>Depth <b id="depth"></b></span><span>Heat <b id="heat"></b> / <span id="target"></span></span>
+        <span><span class="depth-label">Depth</span> <b id="depth"></b></span><span class="heat-value">Heat <b id="heat"></b> <span class="heat-goal">/ <span id="target"></span></span></span>
         <span>Locks left <b id="locks"></b></span><span>Scrap <b id="scrap"></b></span>
       </div>
       <progress id="quota" aria-label="Heat toward target" value="0" max="1200"></progress>
@@ -51,16 +73,16 @@
       <div id="last" role="status"></div>
     </div>
     <nav id="controls" aria-label="Game controls">
-      <button data-act="left" title="Move left (A)">Left</button>
-      <button data-act="right" title="Move right (D)">Right</button>
-      <button data-act="ccw" aria-label="Rotate counterclockwise" title="Rotate counterclockwise (Z)">↶ CCW</button>
-      <button data-act="cw" aria-label="Rotate clockwise" title="Rotate clockwise (X)">↷ CW</button>
-      <button data-act="down" title="Soft drop (S)">Down</button>
+      <button data-act="left" title="Move left (A)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L1 8L6 13 M1 8H15"/></svg>Left</button>
+      <button data-act="right" title="Move right (D)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L15 8L10 13 M15 8H1"/></svg>Right</button>
+      <button data-act="ccw" aria-label="Rotate counterclockwise" title="Rotate counterclockwise (Z)"><span aria-hidden="true">↶</span> CCW</button>
+      <button data-act="cw" aria-label="Rotate clockwise" title="Rotate clockwise (X)"><span aria-hidden="true">↷</span> CW</button>
+      <button data-act="down" title="Soft drop (S)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10L8 15L13 10 M8 15V1"/></svg>Down</button>
       <button data-act="hold" title="Swap once per lock (C)">Hold</button>
       <button data-act="vent" title="Remove the top two occupied rows (V)">Vent</button>
       <button data-act="inspect" title="Inspect the board (I)">Inspect</button>
       <button data-act="pause" title="Pause (Escape)">Pause</button>
-      <button data-act="drop" class="primary" title="Lock at the outline (Space)">Drop</button>
+      <button data-act="drop" class="primary" title="Lock at the outline (Space)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5L8 11L14 5M2 15H14M8 1V10"/></svg>Drop</button>
       <button id="skip">Skip</button>
       <button id="practice-back">Menu</button>
       <button id="lesson-start" class="primary">Start run</button>
@@ -82,7 +104,7 @@
     <div class="actions"><button id="resume" class="primary" autofocus>Resume</button><button id="inspect-toggle">Inspect</button></div>
     <div id="inspect-panel" hidden>
       <p id="cursor" aria-live="polite"></p>
-      <div id="position"><button data-pan="left">Left</button><button data-pan="right">Right</button><button data-pan="up">Up</button><button data-pan="down">Down</button></div>
+      <div id="position"><button data-pan="left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L1 8L6 13 M1 8H15"/></svg>Left</button><button data-pan="right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L15 8L10 13 M15 8H1"/></svg>Right</button><button data-pan="up">Up</button><button data-pan="down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10L8 15L13 10 M8 15V1"/></svg>Down</button></div>
       <p id="projection" role="status"></p><button id="read-again">Read forecast again</button>
       <div id="inspect-info"></div>
     </div>

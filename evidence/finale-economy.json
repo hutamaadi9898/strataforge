@@ -1,0 +1,14 @@
+{
+  "kind": "change",
+  "claim": "Fresh runs price successive fits and pay a single flat finale bonus without changing classic playback.",
+  "paths": ["src/core/economy.ts", "src/core/rules.ts", "src/core/replay.ts", "src/core/shop.ts", "src/client/shop.ts", "src/main.ts"],
+  "propertyTest": "tests/economy.property.test.ts",
+  "reproducer": "Free 17190, first Foundry: buy Well then Bellows. Expect 12 Scrap on slice-2 vs 18 classic. Free 1000100: replay the Planner win and Greedy loss.",
+  "invariants": [
+    {
+      "statement": "Legal bought count survives rebolting, prices match charges, Rhythm pays once after step multiplication and replay version does not drift.",
+      "method": "proof",
+      "artifact": "docs/proofs/finale-economy.md"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "bug-fix",
+  "claim": "In the tested fresh-launch viewport family, both ways to start are on screen. Live movement, rotation, utility and Drop controls are separate, at least 44.5 CSS px on both axes, and the printed cell decoration stays within the original board geometry.",
+  "paths": ["src/render.ts"],
+  "presentationPaths": [
+    "index.html",
+    "src/style.css",
+    "src/assets/strata-title.webp",
+    "src/assets/clear-stamp.webp",
+    "src/assets/crests/vent.webp",
+    "src/assets/crests/crusher.webp",
+    "src/assets/crests/glass.webp",
+    "src/assets/crests/well.webp"
+  ],
+  "propertyTest": "tests/browser/strata-print.spec.ts",
+  "reproducer": "ad3503f, fresh Chromium Canvas launch, 568x320: Start at y=406..450 and Try both below the fold. Start seed 17190: smallest gameplay target 44 px; Drop/Left area ratio 1. Both tests fail on that revision.",
+  "invariants": [
+    {
+      "statement": "The printed bevels and surface marks on a legal tile do not encroach on the next cell or shift any board coordinates.",
+      "method": "proof",
+      "artifact": "docs/strata-print-hud.md"
+    },
+    {
+      "statement": "On fresh launch both play actions fit before scrolling, and on the live seed fixture all ten targets have separate bounding rectangles at the checked viewport boundaries.",
+      "method": "counterexample",
+      "artifact": "tests/browser/strata-print.spec.ts"
+    }
+  ]
+}

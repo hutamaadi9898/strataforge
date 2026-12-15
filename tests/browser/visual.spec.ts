@@ -1,3 +1,4 @@
+import { routeStep, useRouteClock } from '../route-clock'
 import { test, expect } from '@playwright/test'
 
 const screens = [
@@ -92,6 +93,7 @@ for (const renderer of ['canvas', 'auto']) {
 
 test('rack cells display their mineral instead of inheriting the first mineral style', async ({ page }) => {
   const { catalog } = await import('../../src/core/catalog')
+  await useRouteClock(page)
   await page.goto('/?renderer=canvas')
   await page.fill('#seed', '17190')
   await page.click('#start')
@@ -100,11 +102,13 @@ test('rack cells display their mineral instead of inheriting the first mineral s
   expect(await next.evaluateAll(cells => cells.map(c => c.getAttribute('data-material')))).toEqual(['iron', 'glass', 'iron'])
   for (const held of [false, true]) {
     if (held) {
-      await page.keyboard.press('c')
+      await expect(page.locator('#pause-panel')).toBeHidden()
+      await routeStep(page, 'c')
       await expect(page.locator('#held-shape [data-material]')).toHaveCount(3)
     }
     for (const [width, height] of screens) {
       await page.setViewportSize({ width, height })
+      await page.clock.runFor(32)
       const samples = await page.locator('.rack [data-material]').evaluateAll(cells =>
         cells.map(c => ({ id: c.getAttribute('data-material')!, rgb: getComputedStyle(c).backgroundColor })))
       expect(samples.length).toBeGreaterThanOrEqual(held ? 6 : 3)

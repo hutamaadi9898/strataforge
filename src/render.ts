@@ -10,7 +10,7 @@ const color=(id:MaterialId)=>Number.parseInt(catalog.materials[id].colorHex.slic
 type View={state:RunState; forecast:DropReport|null; cursor:Pos|null}
 
 function glyph(g:GameObjects.Graphics,x:number,y:number,id:MaterialId,ghost:boolean){
-  const ink=ghost?0xf2c967:['coal','iron','slag'].includes(id)?0xffffff:0x101923
+  const ink=ghost?0xffce6d:['coal','iron','slag'].includes(id)?0xffffff:0x101923
   g.lineStyle(ghost?4:6,ink).fillStyle(ink)
   switch(id){
     case 'iron':g.strokeRect(x+20,y+20,16,16);break
@@ -27,15 +27,16 @@ function glyph(g:GameObjects.Graphics,x:number,y:number,id:MaterialId,ghost:bool
 
 function tile(g:GameObjects.Graphics,col:number,row:number,id:MaterialId,active=false){
   const x=(col-1)*box,y=(14-row)*box
-  g.fillStyle(color(id)).fillRoundedRect(x+2,y+2,box-4,box-4,5)
-  g.fillStyle(0xffffff,.24).fillRect(x+7,y+4,42,4)
-  g.fillStyle(0x08121c,.31).fillRect(x+7,y+48,42,4)
-  if(!active)g.lineStyle(2,id==='coal'||id==='slag'?0xb0c0d2:0x798da5).strokeRoundedRect(x+2,y+2,box-4,box-4,5)
+  g.fillStyle(color(id)).fillRect(x+2,y+2,box-4,box-4)
+  g.fillStyle(0xffefcb,.28).fillRect(x+3,y+3,box-6,5).fillRect(x+3,y+8,4,36)
+  g.fillStyle(0x140b1a,.42).fillRect(x+3,y+46,box-6,7).fillRect(x+48,y+9,5,37)
+  g.fillStyle(0xffefcb,.46).fillTriangle(x+3,y+3,x+16,y+3,x+3,y+16)
+  if(!active)g.lineStyle(2,id==='coal'||id==='slag'?0xc9abb0:0x8f808c).strokeRect(x+2,y+2,box-4,box-4)
   glyph(g,x,y,id,false)
 }
 
 function outline(g:GameObjects.Graphics,cells:ReturnType<typeof poseCells>){
-  g.lineStyle(4,0xffdf7b)
+  g.lineStyle(4,0xffe3a2)
   for(const {col,row} of cells){
     const x=(col-1)*box,y=(14-row)*box
     const open=(dx:number,dy:number)=>!cells.some(c=>c.col===col+dx&&c.row===row+dy)
@@ -47,19 +48,21 @@ function outline(g:GameObjects.Graphics,cells:ReturnType<typeof poseCells>){
 }
 
 function draw(g:GameObjects.Graphics,{state,forecast,cursor}:View){
-  g.clear().fillStyle(0x0b121c).fillRect(0,0,width,height)
+  g.clear().fillStyle(0x100d19).fillRect(0,0,width,height)
   for(const id of catalog.socketIds){
     if(!state.sockets[id]||state.sockets[id]==='gravity_well')continue
     const y=(14-catalog.sockets[id].row)*box
-    g.fillStyle(0xffda76,.055).fillRect(0,y,width,box)
+    g.fillStyle(0xffc461,.046).fillRect(0,y,width,box)
     const x=catalog.sockets[id].wall==='left'?0:width-6
     g.fillStyle(0xffda76).fillRect(x,y+6,6,box-12)
   }
-  g.lineStyle(1,0x344353)
+  g.lineStyle(1,0x443243)
   for(let i=0;i<=9;i++)g.lineBetween(i*box,0,i*box,height)
   for(let i=0;i<=14;i++)g.lineBetween(0,i*box,width,i*box)
-  g.lineStyle(2,0x435061)
+  g.lineStyle(2,0x654653)
   for(const boundary of [3,6])g.lineBetween(boundary*box,0,boundary*box,height)
+  g.fillStyle(0xa46973,.56)
+  for(let i=1;i<9;i++)for(let j=1;j<14;j++)g.fillRect(i*box-1.5,j*box-1.5,3,3)
   state.grid.forEach((row,y)=>row.forEach((id,x)=>{if(id)tile(g,x+1,y+1,id)}))
   if(state.depth===2&&forecast){
     const event=catalog.press.inserts.find(i=>i.afterDrop===state.dropsUsed+1)
@@ -106,6 +109,7 @@ export function mount(host:HTMLElement,onLost:()=>void){
   class BoardScene extends Scene {
     create(){
       graphics=this.add.graphics()
+      this.game.events.on('postrender',()=>this.game.pause())
       host.dataset.renderer=this.game.renderer.type===CANVAS?'canvas':'webgl'
       this.game.canvas.setAttribute('aria-hidden','true')
       this.game.canvas.addEventListener('webglcontextlost',e=>{
@@ -129,6 +133,9 @@ export function mount(host:HTMLElement,onLost:()=>void){
   catch {host.replaceChildren();game=boot(CANVAS)}
   return (state:RunState,forecast:DropReport|null,cursor:Pos|null)=>{
     current={state,forecast,cursor}
-    if(graphics)draw(graphics,current)
+    if(graphics){
+      draw(graphics,current)
+      game.resume()
+    }
   }
 }

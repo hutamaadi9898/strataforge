@@ -10,6 +10,10 @@
 
 **Open evidence:** forecast/lock parity, achievable quotas, first-use comprehension, mobile usability and performance, and real return behavior. A written example, bot result and human observation support different claims. Record them separately. Tag each result as calculation, simulation, browser test, device test or player study. A failed or missing check keeps its original status when a different evidence type passes.
 
+## P2.3 · 2026-12-15 · Touch input
+
+Browser adapter, based on `ad3503f`. Movement plus a second touch is now supported. Keep the capture-loss, keyboard-activation and compatibility-click fixes. In a 390×844 seeded Chromium run, holding Down, turning and dropping with another thumb now turns once and uses one lock. All 25 [focused browser checks](tests/browser/touch-chords.spec.ts) passed on the integrated snapshot, including the 3×3 held-direction × release-ending matrix. A native keyboard/touch overlap also passed individually on Firefox and WebKit. See [reproduction, candidate comparisons and bounds](docs/proofs/touch-chords.md). Input changes alone do not change save or replay formats. Physical two-thumb ergonomics and uninterrupted play under device load remain unverified; test on real phones before device sign-off.
+
 ## Entry template
 
 Append one entry per verified change, newest first. Use “not run” where evidence is absent. Do not paste player logs, credentials or identifiers into a public record.

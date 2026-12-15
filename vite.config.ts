@@ -10,6 +10,16 @@ export default defineConfig(() => {
     base: './',
     appType: 'mpa',
     plugins: [{
+      name: 'strataforge-preview-cache',
+      configurePreviewServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (/^\/assets\/[\w.-]+-[\w-]{8}\.(js|css)$/.test(req.url?.split('?')[0] ?? '')) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+          }
+          next()
+        })
+      },
+    }, {
       name: 'strataforge-integrity',
       apply: 'build',
       transformIndexHtml: {

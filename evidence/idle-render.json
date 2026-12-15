@@ -1,0 +1,14 @@
+{
+  "kind": "bug-fix",
+  "claim": "A static playfield stops repainting after presentation and redraws on subsequent view changes.",
+  "paths": ["src/render.ts"],
+  "propertyTest": "tests/browser/render-idle.spec.ts",
+  "reproducer": "ad3503f, Chromium Canvas lesson, no input: instrument board fillRect calls, wait six animation frames after settling; 612 became 956 with no view change. Compare pause, inspect and resume.",
+  "invariants": [
+    {
+      "statement": "In a mounted scene, after presenting the latest view and until a new view is requested, the renderer skips further scene draw calls.",
+      "method": "proof",
+      "artifact": "docs/proofs/renderer-quiet.md"
+    }
+  ]
+}
