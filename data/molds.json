@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 2,
+  "rackRules": {
+    "fixedSize": 8,
+    "copiesPerBag": 1,
+    "coordinates": "bottom_left_zero_based",
+    "rotationCarriesCellIndex": true
+  },
+  "molds": [
+    {
+      "id": "wedge_3",
+      "name": "Corner Wedge",
+      "starter": true,
+      "boundingWidth": 2,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "defaultMaterials": [
+        "iron",
+        "coal",
+        "iron"
+      ]
+    },
+    {
+      "id": "bar_3",
+      "name": "Short Rod",
+      "starter": true,
+      "boundingWidth": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "defaultMaterials": [
+        "iron",
+        "glass",
+        "iron"
+      ]
+    },
+    {
+      "id": "beam_4",
+      "name": "Smelter Beam",
+      "starter": true,
+      "boundingWidth": 4,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "defaultMaterials": [
+        "iron",
+        "coal",
+        "iron",
+        "glass"
+      ]
+    },
+    {
+      "id": "ingot_4",
+      "name": "Cast Ingot",
+      "starter": true,
+      "boundingWidth": 2,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "defaultMaterials": [
+        "iron",
+        "iron",
+        "coal",
+        "gold"
+      ]
+    },
+    {
+      "id": "anvil_4",
+      "name": "Anvil Head",
+      "starter": true,
+      "boundingWidth": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "defaultMaterials": [
+        "iron",
+        "coal",
+        "iron",
+        "glass"
+      ]
+    },
+    {
+      "id": "bracket_4",
+      "name": "Iron Bracket",
+      "starter": true,
+      "boundingWidth": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "defaultMaterials": [
+        "iron",
+        "iron",
+        "coal",
+        "iron"
+      ]
+    },
+    {
+      "id": "step_4",
+      "name": "Offset Step",
+      "starter": true,
+      "boundingWidth": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "defaultMaterials": [
+        "glass",
+        "iron",
+        "iron",
+        "acid"
+      ]
+    },
+    {
+      "id": "crucible_u5",
+      "name": "Crucible Basin",
+      "starter": true,
+      "boundingWidth": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "defaultMaterials": [
+        "coal",
+        "iron",
+        "coal",
+        "glass",
+        "glass"
+      ]
+    }
+  ]
+}

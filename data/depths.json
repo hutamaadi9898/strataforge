@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "economy": {
+    "dropsPerCrucible": 18,
+    "scrapPerUnusedDrop": 2,
+    "overburnStepRatio": 0.25,
+    "overburnScrapCap": 4,
+    "unusedVentBonusScrap": 3,
+    "interestThresholdScrap": 5,
+    "interestCapScrap": 5,
+    "shopAfterDepths": [
+      1,
+      2
+    ],
+    "conduitOrder": [
+      "bellows_vent",
+      "slag_crusher",
+      "glassblower",
+      "gravity_well"
+    ],
+    "vials": [
+      {
+        "id": "coal_vial",
+        "material": "coal",
+        "cost": 4,
+        "perVisit": 1,
+        "minChangedCells": 1,
+        "maxChangedCells": 2,
+        "maxMolds": 1
+      },
+      {
+        "id": "glass_vial",
+        "material": "glass",
+        "cost": 4,
+        "perVisit": 1,
+        "minChangedCells": 1,
+        "maxChangedCells": 2,
+        "maxMolds": 1
+      }
+    ]
+  },
+  "depths": [
+    {
+      "depth": 1,
+      "isBoss": false,
+      "heatTarget": 1200,
+      "baseReward": 6,
+      "gravityMs": 1200,
+      "bossPool": []
+    },
+    {
+      "depth": 2,
+      "isBoss": true,
+      "heatTarget": 2800,
+      "baseReward": 10,
+      "gravityMs": 1100,
+      "bossPool": [
+        "slag_press"
+      ]
+    },
+    {
+      "depth": 3,
+      "isBoss": false,
+      "heatTarget": 5500,
+      "baseReward": 0,
+      "gravityMs": 1000,
+      "bossPool": []
+    }
+  ],
+  "bosses": [
+    {
+      "id": "slag_press",
+      "name": "The Slag Press",
+      "hook": "after_nonterminal_lock_resolution",
+      "inserts": [
+        {
+          "afterDrop": 6,
+          "gapColumns": [
+            2,
+            8
+          ]
+        },
+        {
+          "afterDrop": 12,
+          "gapColumns": [
+            3,
+            7
+          ]
+        }
+      ],
+      "fillMaterial": "slag"
+    }
+  ],
+  "balanceStatus": "provisional"
+}

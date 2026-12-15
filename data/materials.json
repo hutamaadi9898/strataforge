@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "materials": [
+    {
+      "id": "iron",
+      "name": "Iron",
+      "baseHeat": 25,
+      "colorHex": "#5A6572",
+      "glyph": "rivet_square",
+      "reaction": {
+        "type": "none"
+      },
+      "immuneToAcid": true
+    },
+    {
+      "id": "coal",
+      "name": "Coal",
+      "baseHeat": 35,
+      "colorHex": "#262930",
+      "accentHex": "#FF6A1A",
+      "glyph": "ember_core",
+      "reaction": {
+        "type": "ignite_row_neighbors",
+        "flatHeatPerNeighbor": 40,
+        "blockedBy": [
+          "slag"
+        ]
+      },
+      "immuneToAcid": false
+    },
+    {
+      "id": "glass",
+      "name": "Glass",
+      "baseHeat": 40,
+      "colorHex": "#38D9D9",
+      "glyph": "specular_slash",
+      "reaction": {
+        "type": "shatter_offset",
+        "dCol": 0,
+        "dRow": 1,
+        "bonusHeat": 0
+      },
+      "immuneToAcid": false
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "baseHeat": 20,
+      "colorHex": "#F4B942",
+      "glyph": "diamond_stamp",
+      "reaction": {
+        "type": "grant_scrap",
+        "scrapAmount": 1,
+        "maxScrapPerDrop": 6
+      },
+      "immuneToAcid": false
+    },
+    {
+      "id": "acid",
+      "name": "Acid",
+      "baseHeat": 30,
+      "colorHex": "#9BE524",
+      "glyph": "bubble_trio",
+      "reaction": {
+        "type": "dissolve_offset",
+        "dCol": 0,
+        "dRow": -1,
+        "bonusHeat": 50,
+        "piercesSlag": true
+      },
+      "immuneToAcid": false
+    },
+    {
+      "id": "slag",
+      "name": "Slag",
+      "baseHeat": 0,
+      "colorHex": "#3D3532",
+      "glyph": "fracture_crack",
+      "reaction": {
+        "type": "block_ignition"
+      },
+      "immuneToAcid": false
+    }
+  ]
+}

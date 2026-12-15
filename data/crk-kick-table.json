@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "name": "Crucible Rotation Kick (CRK)",
+  "notes": "Ordered [deltaCol,deltaRow] after normalized rotation; right and up are positive. Test from the current lower-left origin, without cumulative offsets, for either direction. Skip positive deltaRow if airborne before rotation or after exhausting the 12 lock resets; keep testing eligible offsets.",
+  "standardOffsets": [
+    [
+      0,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "longBeamOffsets": [
+    [
+      0,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "longBeamMoldIds": [
+    "beam_4"
+  ]
+}

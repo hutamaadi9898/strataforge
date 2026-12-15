@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "wallSockets": [
+    {
+      "id": "L2",
+      "wall": "left",
+      "row": 2,
+      "tier": "low"
+    },
+    {
+      "id": "R4",
+      "wall": "right",
+      "row": 4,
+      "tier": "low"
+    },
+    {
+      "id": "L6",
+      "wall": "left",
+      "row": 6,
+      "tier": "mid"
+    },
+    {
+      "id": "R8",
+      "wall": "right",
+      "row": 8,
+      "tier": "mid"
+    },
+    {
+      "id": "L10",
+      "wall": "left",
+      "row": 10,
+      "tier": "apex"
+    },
+    {
+      "id": "R12",
+      "wall": "right",
+      "row": 12,
+      "tier": "apex"
+    }
+  ],
+  "conduits": [
+    {
+      "id": "spark_plug",
+      "name": "Spark Plug",
+      "cost": 0,
+      "starter": true,
+      "allowedRows": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "trigger": "row_clear_at_socket",
+      "effect": {
+        "kind": "flat_heat",
+        "value": 150
+      },
+      "initialSocket": "L2"
+    },
+    {
+      "id": "bellows_vent",
+      "name": "Bellows Vent",
+      "cost": 7,
+      "starter": false,
+      "allowedRows": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "trigger": "row_clear_at_socket",
+      "effect": {
+        "kind": "multiply_ignition",
+        "scope": "socket_row",
+        "factor": 2
+      }
+    },
+    {
+      "id": "slag_crusher",
+      "name": "Slag Crusher",
+      "cost": 7,
+      "starter": false,
+      "allowedRows": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "trigger": "row_clear_at_socket",
+      "effect": {
+        "kind": "flat_heat_per_cleared_material",
+        "scope": "socket_row",
+        "material": "slag",
+        "value": 90
+      }
+    },
+    {
+      "id": "glassblower",
+      "name": "Glassblower",
+      "cost": 8,
+      "starter": false,
+      "allowedRows": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "trigger": "row_clear_at_socket",
+      "effect": {
+        "kind": "conditional_mult",
+        "material": "glass",
+        "minCountInRow": 2,
+        "scope": "step",
+        "ratio": [
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "id": "gravity_well",
+      "name": "Gravity Well",
+      "cost": 10,
+      "starter": false,
+      "allowedRows": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "trigger": "cascade_step_equals",
+      "effect": {
+        "kind": "mult_heat",
+        "scope": "step",
+        "ratio": [
+          2,
+          1
+        ]
+      },
+      "cascadeStep": 1
+    }
+  ]
+}
