@@ -1,0 +1,30 @@
+{
+  "kind": "bug-fix",
+  "claim": "One practice tap leaves its 570 breakdown on screen; the winning A1 step labels the multiplier as 1.5; the default 1280×720 layout exposes the full Drop button.",
+  "paths": [
+    "src/client/controls.ts",
+    "src/main.ts"
+  ],
+  "presentation": [
+    "src/style.css"
+  ],
+  "propertyTest": "tests/browser/playable.spec.ts",
+  "reproducer": "Chromium: fresh context 390×844 touch, Canvas, seed 17190, Try a clear then one center tap on Drop. Separately check 1280×720 after practice and the Free 17190 A1 payout for LLL!!RRR!RR!WWLL!. Pre-fix failures and bounded scope in docs/proofs/practice-touch.md.",
+  "invariants": [
+    {
+      "statement": "For one primary contact and one positive-detail compatibility click before another press, consuming a practice Drop cannot also press Start run.",
+      "method": "proof",
+      "artifact": "docs/proofs/practice-touch.md"
+    },
+    {
+      "statement": "For a positive canonical raw score, the displayed multiplier divides the stored scaled numerator by raw Heat and the denominator exactly once.",
+      "method": "proof",
+      "artifact": "docs/proofs/practice-touch.md"
+    },
+    {
+      "statement": "Drop remains inside the viewport in the pinned desktop and touch opening cases; the prior 1280×720 counterexample is resolved.",
+      "method": "counterexample",
+      "artifact": "docs/proofs/practice-touch.md"
+    }
+  ]
+}

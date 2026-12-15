@@ -1,0 +1,19 @@
+{
+  "kind": "change",
+  "claim": "P0.2: accept the five canonical slice-1 catalogs, preserve their order and values, and reject incompatible data before play.",
+  "paths": ["src/core/catalog.ts"],
+  "propertyTest": "tests/catalog.property.test.ts",
+  "reproducer": "a1292b8 contained only a specification, no runtime catalog boundary. From a clean npm ci, run npm test -- tests/catalog.property.test.ts and npm run typecheck. Positive SHA-256 d25f1ac59c14679c3a2dfa80fb45fa7dc308dde008cd834874cb776a56f9b912. Negative controls: duplicate L2, mold[0] repeated (0,0), prism_refract replacing Bellows, Depth 4, mutated scalar/key/collection, noncanonical bytes.",
+  "invariants": [
+    {
+      "statement": "For ordinary parsed JSON, only data equal to the approved source tree can pass the compatibility check. The Vite build additionally requires the pinned content digest and LF canonical encoding.",
+      "method": "proof",
+      "artifact": "tests/catalog.property.test.ts"
+    },
+    {
+      "statement": "Assuming the approved acyclic JSON and an unmodified build, ID lookup and ordered views preserve the reviewed entries and no caller can mutate their nested components.",
+      "method": "proof",
+      "artifact": "tests/catalog.property.test.ts"
+    }
+  ]
+}

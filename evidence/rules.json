@@ -1,0 +1,34 @@
+{
+  "kind": "change",
+  "claim": "Free seed 17190 reaches the first Foundry at tick 17 with 1,447 Heat and 35 Scrap. Forecasting the same hard drop neither changes the report nor consumes a draw.",
+  "paths": [
+    "src/core/rules.ts",
+    "src/core/bag.ts",
+    "src/core/piece.ts",
+    "src/core/shop.ts"
+  ],
+  "propertyTest": "tests/rules.property.test.ts",
+  "reproducer": "Free seed 17190, LLL!!RRR!RR!WWLL! as one command per tick. See A1, C1–C5 and D1.",
+  "invariants": [
+    {
+      "statement": "Every legal live pose is in bounds and disjoint from settled material, and paint follows original cell identity.",
+      "method": "proof",
+      "artifact": "docs/proofs/rules.md"
+    },
+    {
+      "statement": "While a Depth is live, draws equal locks plus one plus the occupied tray indicator. Forecast and peek do not change this count.",
+      "method": "proof",
+      "artifact": "docs/proofs/rules.md"
+    },
+    {
+      "statement": "One active tick produces at most one lock. Immediate hard commit agrees with projection on the same state.",
+      "method": "proof",
+      "artifact": "docs/proofs/rules.md"
+    },
+    {
+      "statement": "Winning settlement is applied once at D1 or D2. Foundry commits preserve uniqueness and nonnegative funds, or change nothing.",
+      "method": "proof",
+      "artifact": "docs/proofs/rules.md"
+    }
+  ]
+}

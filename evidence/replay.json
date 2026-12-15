@@ -1,0 +1,11 @@
+{
+  "kind": "change",
+  "claim": "A v2 checkpoint resumes only the unique reconstruction of its accepted Free-run log under slice-1 and the same catalogs; storage denial, corruption or stale identity does not auto-replace a saved game.",
+  "paths": ["src/core/replay.ts", "src/client/persistence.ts"],
+  "propertyTest": "tests/replay.property.test.ts",
+  "reproducer": "Free 17190: tests/fixtures/seed-17190.json, then independently modify the catalog digest, sequence, wallet and digest at the first Foundry.",
+  "invariants": [
+    {"statement": "A verified snapshot is structurally equal to a fresh replay through endTick including idle ticks and ordered same-tick Foundry actions.", "method": "proof", "artifact": "docs/proofs/replay.md"},
+    {"statement": "Within one tab, a successful purchase checkpoint cannot be overwritten by an older in-flight settlement save; invalid data requires explicit reset.", "method": "proof", "artifact": "docs/proofs/replay.md"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "change",
+  "claim": "The first client binds the 9 by 14 playfield to one rules state: the tutorial drop scores 570 with Spark at L2, input cancellation cannot complete that drop, and clockwise rotation, horizontal movement, an occupied-socket rejection and confirmed purchases allow the documented Free 17190 route through both Foundries to 12460 Heat and 49 Scrap.",
+  "paths": [
+    "src/main.ts",
+    "src/render.ts",
+    "src/client/controls.ts",
+    "src/client/shop.ts",
+    "src/core/resolve.ts"
+  ],
+  "presentation": ["index.html", "src/style.css"],
+  "propertyTest": "tests/resolve.property.test.ts",
+  "browserTest": "tests/browser/playable.spec.ts",
+  "reproducer": "Muted practice; Free seed 42 keyboard and touch boundaries; Free seed 17190 as ordered in tests/fixtures/seed-17190.json. See docs/build-verification.md for observed scope and limits.",
+  "invariants": [
+    {
+      "statement": "On a valid 14 by 9 after-placement grid, each reaction step derives from the pre-removal state; target sets do not duplicate a removal, and the resolver stops after at most one follow-up.",
+      "method": "proof",
+      "artifact": "docs/proofs/resolver.md"
+    },
+    {
+      "statement": "With an unscaled logical canvas and valid one-based coordinates, each tile maps to a distinct cell rectangle; painting the view does not call the simulation or award a second payout.",
+      "method": "proof",
+      "artifact": "docs/build-verification.md"
+    },
+    {
+      "statement": "A single pending Drop pointer which is canceled or released outside before activation cannot commit a lock from that contact. An occupied mount cannot be confirmed as a buy or debit the wallet.",
+      "method": "proof",
+      "artifact": "docs/build-verification.md"
+    }
+  ]
+}
