@@ -1,0 +1,30 @@
+name: Evidence lint
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test the linter
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+      - name: Check changed evidence and source
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            BASE="$(git merge-base "$BASE" "$HEAD")"
+          elif [ "$BASE" = 0000000000000000000000000000000000000000 ]; then
+            echo "No prior main commit to compare."
+            exit 1
+          fi
+          python3 tools/lint-evidence.py "$BASE" "$HEAD"

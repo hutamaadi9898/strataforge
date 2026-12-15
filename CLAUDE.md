@@ -1,6 +1,6 @@
 # Strataforge · Contributor guide
 
-This guide applies to human and automated contributors. Start with [the current handover](handover.md), the relevant [plan item](plan.md) and the linked requirements. This is a specification kit. A documentation task does not authorize building, deploying or contacting a distribution partner.
+The repository-wide empirical rules are in [AGENTS.md](AGENTS.md). This guide applies to human and automated contributors. Start with [the current handover](handover.md), the relevant [plan item](plan.md) and the linked requirements. This is a specification kit. A documentation task does not authorize building, deploying or contacting a distribution partner.
 
 ## Ownership and review
 
