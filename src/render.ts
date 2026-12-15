@@ -9,15 +9,15 @@ const width=9*box, height=14*box
 const color=(id:MaterialId)=>Number.parseInt(catalog.materials[id].colorHex.slice(1),16)
 type View={state:RunState; forecast:DropReport|null; cursor:Pos|null}
 
-function tile(g:GameObjects.Graphics, col:number,row:number,id:MaterialId,active=false){
-  const x=(col-1)*box,y=(14-row)*box
-  const ink=['coal','iron','slag'].includes(id)?0xffffff:0x101923
-  g.fillStyle(color(id)).fillRect(x+2,y+2,box-4,box-4)
-  g.lineStyle(active?4:2,active?0xffde74:0xa6b7cb).strokeRect(x+2,y+2,box-4,box-4)
-  g.lineStyle(4,ink).fillStyle(ink)
+function glyph(g:GameObjects.Graphics,x:number,y:number,id:MaterialId,ghost:boolean){
+  const ink=ghost?0xf2c967:['coal','iron','slag'].includes(id)?0xffffff:0x101923
+  g.lineStyle(ghost?4:6,ink).fillStyle(ink)
   switch(id){
     case 'iron':g.strokeRect(x+20,y+20,16,16);break
-    case 'coal':g.fillStyle(0xff9741).fillCircle(x+28,y+28,10);g.fillStyle(0xffefd5).fillCircle(x+28,y+28,4);break
+    case 'coal':
+      if(ghost)g.strokeCircle(x+28,y+28,9)
+      else g.fillStyle(0xff9741).fillCircle(x+28,y+28,11).fillStyle(0xffefd5).fillCircle(x+28,y+28,5)
+      break
     case 'glass':g.lineBetween(x+18,y+39,x+38,y+17);break
     case 'gold':g.beginPath().moveTo(x+28,y+15).lineTo(x+40,y+28).lineTo(x+28,y+41).lineTo(x+16,y+28).closePath().strokePath();break
     case 'acid':g.fillCircle(x+28,y+19,4).fillCircle(x+20,y+33,4).fillCircle(x+36,y+33,4);break
@@ -25,25 +25,76 @@ function tile(g:GameObjects.Graphics, col:number,row:number,id:MaterialId,active
   }
 }
 
+function tile(g:GameObjects.Graphics,col:number,row:number,id:MaterialId,active=false){
+  const x=(col-1)*box,y=(14-row)*box
+  g.fillStyle(color(id)).fillRoundedRect(x+2,y+2,box-4,box-4,5)
+  g.fillStyle(0xffffff,.24).fillRect(x+7,y+4,42,4)
+  g.fillStyle(0x08121c,.31).fillRect(x+7,y+48,42,4)
+  if(!active)g.lineStyle(2,id==='coal'||id==='slag'?0xb0c0d2:0x798da5).strokeRoundedRect(x+2,y+2,box-4,box-4,5)
+  glyph(g,x,y,id,false)
+}
+
+function outline(g:GameObjects.Graphics,cells:ReturnType<typeof poseCells>){
+  g.lineStyle(4,0xffdf7b)
+  for(const {col,row} of cells){
+    const x=(col-1)*box,y=(14-row)*box
+    const open=(dx:number,dy:number)=>!cells.some(c=>c.col===col+dx&&c.row===row+dy)
+    if(open(-1,0))g.lineBetween(x+2,y+1,x+2,y+55)
+    if(open(1,0))g.lineBetween(x+54,y+1,x+54,y+55)
+    if(open(0,1))g.lineBetween(x+1,y+2,x+55,y+2)
+    if(open(0,-1))g.lineBetween(x+1,y+54,x+55,y+54)
+  }
+}
+
 function draw(g:GameObjects.Graphics,{state,forecast,cursor}:View){
   g.clear().fillStyle(0x0b121c).fillRect(0,0,width,height)
+  for(const id of catalog.socketIds){
+    if(!state.sockets[id]||state.sockets[id]==='gravity_well')continue
+    const y=(14-catalog.sockets[id].row)*box
+    g.fillStyle(0xffda76,.055).fillRect(0,y,width,box)
+    const x=catalog.sockets[id].wall==='left'?0:width-6
+    g.fillStyle(0xffda76).fillRect(x,y+6,6,box-12)
+  }
   g.lineStyle(1,0x344353)
   for(let i=0;i<=9;i++)g.lineBetween(i*box,0,i*box,height)
   for(let i=0;i<=14;i++)g.lineBetween(0,i*box,width,i*box)
+  g.lineStyle(2,0x435061)
+  for(const boundary of [3,6])g.lineBetween(boundary*box,0,boundary*box,height)
   state.grid.forEach((row,y)=>row.forEach((id,x)=>{if(id)tile(g,x+1,y+1,id)}))
+  if(state.depth===2&&forecast){
+    const event=catalog.press.inserts.find(i=>i.afterDrop===state.dropsUsed+1)
+    if(event && (forecast.pressGaps||forecast.outcome.loss==='overflow')){
+      for(const col of event.gapColumns){
+        const x=(col-1)*box
+        g.lineStyle(6,0xa8eaff).beginPath().moveTo(x+14,height-6).lineTo(x+28,height-16).lineTo(x+42,height-6).strokePath()
+      }
+    }
+  }
   if(state.phase.kind==='crucible'){
     const p=state.phase.active
     if(forecast){
-      for(const {col,row} of poseCells({...p,anchor:forecast.landing},state.rack)){
+      for(const {col,row,material} of poseCells({...p,anchor:forecast.landing},state.rack)){
         const x=(col-1)*box,y=(14-row)*box
-        g.fillStyle(0xffd266,.15).fillRect(x+4,y+4,box-8,box-8)
+        g.fillStyle(0xffd266,.1).fillRect(x+4,y+4,box-8,box-8)
         g.lineStyle(3,0xffd266).strokeRect(x+5,y+5,box-10,box-10)
+        glyph(g,x,y,material,true)
       }
     }
-    for(const {col,row,material} of poseCells(p,state.rack))tile(g,col,row,material,true)
+    const cells=poseCells(p,state.rack)
+    for(const {col,row,material} of cells)tile(g,col,row,material,true)
+    outline(g,cells)
+    if(forecast && p.anchor[1]===forecast.landing[1]){
+      for(const {col,row} of cells){
+        if(!cells.some(c=>c.col===col&&c.row===row-1)){
+          g.fillStyle(0xfffae0).fillRect((col-1)*box+9,(15-row)*box-8,38,6)
+        }
+      }
+    }
   }
   for(const r of forecast?.steps[0]?.rows??[]){
-    g.lineStyle(3,0xffd266).strokeRect(1,(14-r)*box+1,width-2,box-2)
+    const y=(14-r)*box
+    g.fillStyle(0xffd266).fillRect(0,y,width,3).fillRect(0,y+box-3,width,3)
+    g.fillTriangle(0,y+14,10,y+28,0,y+42).fillTriangle(width,y+14,width-10,y+28,width,y+42)
   }
   if(cursor)g.lineStyle(5,0xff6f9c).strokeRect((cursor[0]-1)*box+3,(14-cursor[1])*box+3,box-6,box-6)
 }

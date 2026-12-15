@@ -15,6 +15,9 @@ export function bindInput(
   zone: HTMLElement, live:()=>boolean, advance:()=>void,
   showPause:(inspect:boolean)=>void, practiceDrop:()=>boolean
 ){
+  document.addEventListener('keydown',e=>{
+    if(e.repeat && (e.key==='Enter'||e.key===' ') && e.target instanceof HTMLButtonElement) e.preventDefault()
+  },true)
   let pointer: Contact | null = null
   // Touch can retarget the compatibility click to a freshly revealed button.
   let suppressClick=false
@@ -47,7 +50,7 @@ export function bindInput(
     }
   }
   function release(act:string){
-    if(!live()) return
+    if(!live() || pointer?.act===act || [...keys.values()].includes(act)) return
     if(act==='down') pending.push({type:'soft',on:false})
     if(act==='left'||act==='right'){
       const dx=act==='left'?-1:1
@@ -77,7 +80,7 @@ export function bindInput(
       advance()
       if(button.disabled) return
       if(repeatable(button.dataset.act)){ keys.set(key,button.dataset.act); press(button.dataset.act) }
-      else pausedKey=button.dataset.act
+      else pausedKey=key+':'+button.dataset.act
       return
     }
     if(!act) return
@@ -92,7 +95,8 @@ export function bindInput(
     if(!keys.has(key) && !pausedKey) return
     advance()
     if(key===' '||key==='enter'){
-      const act=pausedKey;pausedKey=null
+      const act=pausedKey?.startsWith(key+':')?pausedKey.slice(key.length+1):null
+      if(act)pausedKey=null
       if(act && e.target instanceof HTMLButtonElement && e.target.dataset.act===act) press(act)
     }
     const act=keys.get(key)
@@ -135,7 +139,12 @@ export function bindInput(
     }
   })
   zone.addEventListener('focusout',e=>{
-    if(e.relatedTarget instanceof Node && !zone.contains(e.relatedTarget) && live()) showPause(false)
+    if(!live() || (e.relatedTarget instanceof Node && zone.contains(e.relatedTarget))) return
+    if(e.target instanceof HTMLButtonElement && e.target.disabled){
+      zone.focus({preventScroll:true})
+      return
+    }
+    showPause(false)
   })
   return {clear,take}
 }

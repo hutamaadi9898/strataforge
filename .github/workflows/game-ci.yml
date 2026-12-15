@@ -14,6 +14,14 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Isolate browser home
+        run: |
+          set -eu
+          home="$(mktemp -d)"
+          test "$(stat -c %u "$home")" = "$(id -u)"
+          test "$(stat -c %a "$home")" = 700
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$home/browsers" >> "$GITHUB_ENV"
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build

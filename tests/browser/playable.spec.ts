@@ -34,6 +34,8 @@ async function open(page: Page, url = '/', seed = 42) {
 
 async function assertFresh(page: Page) {
   await expect(page.locator('#play')).toBeVisible()
+  await expect(page.locator('#pause-panel')).toBeHidden()
+  await expect(page.locator('#play')).toBeFocused()
   await expect(page.locator('#board')).toHaveAttribute('data-mold', 'wedge_3')
   await expect(page.locator('#heat')).toHaveText(numberIn(0))
   await expect(page.locator('#scrap')).toHaveText(numberIn(0))
@@ -139,6 +141,28 @@ test('denied storage: in-memory defeat and retry', async ({ page }) => {
   await expect(page.locator('#result')).toBeVisible()
   await page.locator('#new-run').click()
   await assertFresh(page)
+})
+
+test('landscape waits for the compact board breakpoint and a deliberate resume', async ({ page }) => {
+  for (const width of [520, 529]) {
+    await page.setViewportSize({ width, height: 320 })
+    await open(page, '/?renderer=canvas')
+    await page.locator('#start').click()
+    await expect(page.locator('#size-warning')).toBeVisible()
+    await expect(page.locator('#resume')).toBeDisabled()
+    await expect(page.locator('#locks')).toHaveText('18')
+    await page.setViewportSize({ width: 530, height: 320 })
+    await expect(page.locator('#resume')).toBeEnabled()
+    await expect(page.locator('#pause-panel')).toBeVisible()
+    await page.locator('#resume').click()
+    await assertFresh(page)
+    for (const supported of [530, 568]) {
+      await page.setViewportSize({ width: supported, height: 320 })
+      const board = page.locator('#board')
+      await expect(board).toBeInViewport({ ratio: 0.99 })
+      expect((await board.boundingBox())!.height).toBeGreaterThanOrEqual(252)
+    }
+  }
 })
 
 for (const [width, height] of [[320, 568], [390, 844], [568, 320]] as const) {

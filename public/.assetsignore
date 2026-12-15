@@ -1,0 +1,5 @@
+/Strataforge.html
+*.map
+*.log
+.env*
+*.tmp

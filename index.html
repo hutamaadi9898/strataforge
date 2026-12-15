@@ -14,6 +14,7 @@
     <p>Reach the Heat target in <strong>18 locks</strong> per Depth. Complete a row of nine cells to clear it. Clear Row 2 to fire your Spark Plug for another 150 Heat.</p>
     <p>Three Depths. Spend Scrap between them to change your next run of pieces.</p>
     <div class="settings"><label><input type="checkbox" id="mute" checked> Mute</label><label><input type="checkbox" id="motion"> Reduced motion</label></div>
+    <div id="sound-status" role="status"></div>
     <form id="new-game">
       <label for="seed">Run seed <small>Leave blank for a random run</small></label>
       <input id="seed" type="text" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" placeholder="e.g. 17190" autocomplete="off">
@@ -36,7 +37,8 @@
         <span>Depth <b id="depth"></b></span><span>Heat <b id="heat"></b> / <span id="target"></span></span>
         <span>Locks left <b id="locks"></b></span><span>Scrap <b id="scrap"></b></span>
       </div>
-      <div class="rack"><span>Hold <b id="held"></b></span><span>Next <b id="next"></b></span></div>
+      <progress id="quota" aria-label="Heat toward target" value="0" max="1200"></progress>
+      <div class="rack"><span>Hold <b id="held"></b><span class="mini" id="held-shape" role="img"></span></span><span>Next <b id="next"></b><span class="mini" id="next-shape" role="img"></span></span></div>
       <div id="threat"></div>
     </header>
     <div id="stage">
@@ -60,6 +62,7 @@
       <button data-act="pause" title="Pause (Escape)">Pause</button>
       <button data-act="drop" class="primary" title="Lock at the outline (Space)">Drop</button>
       <button id="skip">Skip</button>
+      <button id="practice-back">Menu</button>
       <button id="lesson-start" class="primary">Start run</button>
     </nav>
     <div id="help">Move ← → · Rotate Z / X · Drop Space · Hold C · Vent V · Inspect I · Pause Esc</div>
@@ -85,6 +88,7 @@
     </div>
     <p id="run-info"></p>
     <div class="settings"><label><input type="checkbox" id="mute-play" checked> Mute</label><label><input type="checkbox" id="motion-play"> Reduced motion</label></div>
+    <div id="sound-status-play" role="status"></div>
     <div class="actions"><button data-save-replay>Export replay</button><button id="restart">Restart seed</button><button id="back">Menu</button></div>
   </dialog>
   <div id="sr" role="status" class="visually-hidden"></div>

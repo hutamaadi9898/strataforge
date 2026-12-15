@@ -1,13 +1,15 @@
 import { defineConfig } from '@playwright/test'
 
-const origin = 'http://127.0.0.1:4173'
+const port = Number(process.env.STRATA_TEST_PORT ?? 4173)
+if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid STRATA_TEST_PORT')
+const origin = 'http://127.0.0.1:' + port
 export default defineConfig({
   testDir: './tests/browser',
   forbidOnly: !!process.env.CI,
   workers: 1,
   use: { baseURL: origin, trace: 'retain-on-failure' },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+    command: 'npm run preview -- --host 127.0.0.1 --port ' + port + ' --strictPort',
     url: origin,
     reuseExistingServer: false,
   },

@@ -18,7 +18,7 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
   const spent=state.phase.spentVials
   const name=(s:SocketId)=>s+' · '+describe(sockets[s])
   const paintName=(v:VialId)=>catalog.materials[catalog.vials[v].material].name+' vial'
-  const next=visit===1?'Slag Press lifts the board after locks 6 and 12. The first gaps are 2 and 8.':'One last target. No Slag Press.'
+  const next=visit===1?'Slag Press lifts the board one row. '+catalog.press.inserts.map(p=>'After lock '+p.afterDrop+': gaps '+p.gapColumns.join(' and ')+'.').join(' '):'One last target. No Slag Press.'
   host.innerHTML=`<h1>Foundry</h1><p>Next: Depth ${visit+1} · ${catalog.depths[visit===1?2:3].heatTarget.toLocaleString('en-US')} Heat. ${next}</p>
   <div class="shop-top"><strong id="wallet">${scrap} Scrap</strong><button id="next-depth" class="primary">Next Depth</button></div>
   <p id="shop-message" role="status"></p>
@@ -44,6 +44,7 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
   function edit(title:string){
     get('edit-title').textContent=title
     get('shop-message').textContent=''
+    ;(get('next-depth') as HTMLButtonElement).disabled=true
     get('stock').hidden=true
     get('edit').hidden=false
     preview('Choose a destination.')
@@ -51,7 +52,9 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
   function choose(selection:{from:SocketId}|{item:Purchasable}){
     const price='item' in selection?catalog.conduits[selection.item].cost:0
     edit('item' in selection?'Bolt '+describe(selection.item)+' in a vacant socket':'Move '+name(selection.from))
-    options.innerHTML='<div class="actions">'+mounts.map(s=>`<button data-to="${s}" aria-pressed="false">${name(s)}</button>`).join('')+'</div>'
+    const conduit='item' in selection?selection.item:sockets[selection.from]
+    const hint=conduit?effects[conduit]:''
+    options.innerHTML='<p>'+hint+(conduit==='gravity_well'?'. Works at any height.':'. Match the number to a row, counting from the floor.')+'</p><div class="actions">'+mounts.map(s=>`<button data-to="${s}" aria-pressed="false">${name(s)}</button>`).join('')+'</div>'
     options.querySelectorAll<HTMLButtonElement>('[data-to]').forEach(button=>{
       const to=button.dataset.to as SocketId
       button.onclick=()=>{
@@ -79,10 +82,12 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
       const height=Math.max(...shape.cells.map(([,y])=>y))+1
       const cells=get('paint-cells')
       const chosen=new Set<number>()
-      preview('Pick cells that will change material.')
+      get('shop-message').textContent=''
+      const available=state.rack[mold].filter(material=>material!==v.material).length
+      preview(available?'Choose up to '+Math.min(2,available)+' cells. Already '+v.material+' cells are unavailable.':'All cells are '+v.material+'. Choose another Mold.')
       cells.innerHTML=state.rack[mold].map((mat,i)=>{
         const [x,y]=shape.cells[i]!
-        return `<button data-cell="${i}" aria-label="Cell ${i+1}: ${mat}" aria-pressed="false" style="grid-column:${x+1};grid-row:${height-y}">${mat}</button>`
+        return `<button data-cell="${i}" ${mat===v.material?'disabled':''} aria-label="Cell ${i+1}: ${mat}" aria-pressed="false" style="grid-column:${x+1};grid-row:${height-y}">${mat}</button>`
       }).join('')
       for(const button of cells.querySelectorAll<HTMLButtonElement>('button')){
         const index=Number(button.dataset.cell)
@@ -96,6 +101,7 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
           if(chosen.has(index)) chosen.delete(index); else chosen.add(index)
           button.setAttribute('aria-pressed',String(chosen.has(index)))
           button.textContent=chosen.has(index)?v.material:mat??''
+          button.setAttribute('aria-label','Cell '+(index+1)+': '+mat+(chosen.has(index)?' to '+v.material:''))
           const [a,b]=chosen
           if(a===undefined){preview('Select one or two cells.');return}
           const changes=[...chosen].map(i=>`Cell ${i+1}: ${state.rack[mold][i]} → ${v.material}`).join('; ')
@@ -107,11 +113,23 @@ export function openFoundry(host:HTMLElement,state:RunState,submit:(action:Shop)
     draw()
     select.focus()
   }
-  for(const b of host.querySelectorAll<HTMLButtonElement>('[data-buy]'))b.onclick=()=>choose({item:b.dataset.buy as Purchasable})
-  for(const b of host.querySelectorAll<HTMLButtonElement>('[data-from]'))b.onclick=()=>choose({from:b.dataset.from as SocketId})
-  for(const b of host.querySelectorAll<HTMLButtonElement>('[data-vial]'))b.onclick=()=>paint(b.dataset.vial as VialId)
+  let returnTo=''
+  for(const b of host.querySelectorAll<HTMLButtonElement>('#stock button'))b.onclick=()=>{
+    if(b.dataset.buy)choose({item:b.dataset.buy as Purchasable})
+    else if(b.dataset.from)choose({from:b.dataset.from as SocketId})
+    else if(b.dataset.vial)paint(b.dataset.vial as VialId)
+    const key=b.dataset.buy?'buy':b.dataset.from?'from':'vial'
+    returnTo='[data-'+key+'="'+b.dataset[key]+'"]'
+  }
   get('next-depth').onclick=()=>submit({type:'next_depth',visit})
-  get('cancel').onclick=()=>openFoundry(host,state,submit,'Canceled. No Scrap spent.')
+  function cancel(){
+    openFoundry(host,state,submit,'Canceled. No Scrap spent.')
+    if(returnTo)host.querySelector<HTMLButtonElement>(returnTo)?.focus()
+  }
+  host.onkeydown=e=>{
+    if(e.key==='Escape'&&!get('edit').hidden){e.preventDefault();cancel()}
+  }
+  get('cancel').onclick=cancel
   confirm.onclick=()=>{if(command){const requested=command;command=null;submit(requested)}}
   get('next-depth').focus()
 }

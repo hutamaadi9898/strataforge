@@ -21,7 +21,7 @@ function inspect(overlay = new Map()) {
     const path = relative(root, source.fileName).replaceAll('\\', '/')
     if (dirname(resolve(source.fileName)) === lib && /^lib\.(es\d+|decorators)(\.[a-z0-9]+)*\.d\.ts$/.test(path.split('/').at(-1))) continue
     if (/^data\/(conduits|crk-kick-table|molds|materials|depths)\.json$/.test(path)) continue
-    if (!path.startsWith('src/core/') && path !== 'specs/core-types.ts') {
+    if (path.endsWith('.json') || (!path.startsWith('src/core/') && path !== 'specs/core-types.ts')) {
       failures.add(path)
       continue
     }

@@ -1,0 +1,14 @@
+{
+  "kind": "bug-fix",
+  "claim": "Report false on a stale save or clear once a different value is visible, or if a storage adapter silently ignores a mutation; avoid duplicate writes to unchanged checkpoints.",
+  "paths": ["src/client/persistence.ts"],
+  "propertyTest": "tests/storage-ownership.property.test.ts",
+  "reproducer": "8f4bd40: A saves seed 42, B replaces with 17190, then A saves seed 42. Baseline overwrote B. Or A observes malformed '{', B clears it and saves 42, A then clicks clear; the new save was erased. Run npm test -- tests/storage-ownership.property.test.ts.",
+  "invariants": [
+    {
+      "statement": "For synchronous storage and a replacement or deletion already visible at the pre-write check, the older client cannot replace that value without a fresh load. Simultaneous compare/write races are outside this scope.",
+      "method": "counterexample",
+      "artifact": "tests/storage-ownership.property.test.ts"
+    }
+  ]
+}

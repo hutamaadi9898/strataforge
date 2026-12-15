@@ -1,0 +1,36 @@
+{
+  "kind": "bug-fix",
+  "claim": "An Enter auto-repeat crossing the payout boundary cannot skip the Foundry. A denied audio backend cannot prevent the tested lesson and payout transitions. Focus losses and undersized viewports freeze active play.",
+  "paths": [
+    "src/client/controls.ts",
+    "src/client/shop.ts",
+    "src/main.ts"
+  ],
+  "presentation": [
+    "index.html"
+  ],
+  "propertyTest": "tests/browser/input.spec.ts",
+  "reproducer": "Free 17190: LLL!!RRR!RR!WWLL!, then Enter down, wait 250 ms, Enter repeat, Enter up. For a second fixture enable sound with createOscillator throwing, play the same 17-command opening. See tests/input-witness.ts I01–I26.",
+  "invariants": [
+    {
+      "statement": "The browser's repeating native button activation cannot submit the focused Next Depth button on a repeated Enter crossing from payout.",
+      "method": "proof",
+      "artifact": "docs/proofs/input.md"
+    },
+    {
+      "statement": "The tested failures of audio construction, resume, tone creation and Web Animations no longer strand the opening or scoring transactions.",
+      "method": "counterexample",
+      "artifact": "docs/proofs/input.md"
+    },
+    {
+      "statement": "Inspect navigation, Foundry selection and canceled practice replacement do not commit a simulation command to the player's run.",
+      "method": "proof",
+      "artifact": "docs/proofs/input.md"
+    },
+    {
+      "statement": "Holding either soft-drop alias keeps soft descent active until the last held alias is released or the latch is cleared.",
+      "method": "proof",
+      "artifact": "docs/proofs/input.md"
+    }
+  ]
+}

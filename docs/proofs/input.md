@@ -1,0 +1,27 @@
+# Client controls · regression record
+
+**Baseline:** 8f4bd40. The existing touch fix in that revision has its own [reproduction](practice-touch.md). The following changes affect only presentation and the browser adapter; no save schema, accepted command format or numerical rule changed. This author reviewed local history and project checks, not remote issue history.
+
+**Claim and check:** Free 17190, Left ×3, Drop ×2, Right ×3, Drop, Right ×2, Drop, clockwise ×2, Left ×2, Drop. At the first payout, press Enter, keep it down for 250 ms, repeat Enter once and release. Previously the first Enter focused Next Depth and the repeated Enter bypassed shopping. The revised client leaves 35 Scrap on the Foundry screen and requires a fresh Enter to advance.
+
+## Reproduction and limits
+
+Run `npm run typecheck`, `npm run build`, then `npx playwright test tests/browser/input.spec.ts --project=chromium` with a compatible installed browser. For the existing touch, offline and keyboard flows run `npx playwright test tests/browser/playable.spec.ts --project=chromium`. The new wrapper runs [26 browser witnesses](../../tests/input-witness.ts) in separate pages; a single witness can be selected with `-g I01` etc.
+
+Author check: Node 24.24.0, Vite development server, local headless Chromium, Canvas at 1280×720 except the two resize cases. Against a structural baseline (progress, lesson Menu and mold previews, no input patches), each of the following 26 assertions failed separately. An initial cold-server timeout for I01 was excluded and the warmed reproduction confirmed the behavioral failure. On the combined 26 revisions, the same exported witness functions passed 26/26. Strict project and core type checks and the synthetic renderer import control passed. This is not a production-build, real-device, retention, accessibility certification or player-study result.
+
+| Witnesses | Before → after, bounded to the test data |
+|---|---|
+| I01–04 | A held Enter skipped shopping, blur to null did not pause, either soft key released both aliases, and an unrelated Enter-up could commit a focused Space press. Each now observes its own boundary. |
+| I05–07 | A throwing AudioContext or rejected resume left audio enabled; a throwing oscillator left the payout hidden; the active context stayed on in Pause. Failures now mute with status, scoring completes, and pause suspends audio. |
+| I08–12 | The blocked Rod turn was silent, text board lacked active/landing cells, pan collapsed details, sockets had no effects and saves had no lock count. Seed 42 now exposes the expected state in each case. |
+| I13–18 | A draft could be bypassed, Escape did not restore focus, selected paint names were stale, unchanged materials looked available, and mount effects or the second Press gap pair disappeared during shopping. The checks use A1 and compare wallet and availability after editing. |
+| I19–22 | Retry and random starts were indistinguishable, a loss omitted the deficit, practice Skip replaced active progress and animation failure blocked the lesson. Seed 42 cases check new and retried seeds, 18-lock reset, debrief, canceled replacement and 570 despite failed animation. |
+| I23–26 | A 285×400 resize or 280×400 start let time run, Escape hid the focused Inspect control and the canvas exposed only the anchor. Tests now require explicit resume, restored focus and cell labels. |
+
+## Bounded arguments
+
+- **Activation.** For a cancelable, browser-delivered repeated Enter or Space keydown targeted at an HTML button, the document capture handler prevents default before the native activation. The playfield handler also returns on repeat. The Foundry button has only a click handler, so a repeat alone has no transaction path. This claim does not cover synthesized clicks unrelated to that keydown.
+- **Held keys.** Assume two ordinary keyboard aliases, direct keydown/keyup order, active play and no intervening clear. Each down records its key before forwarding soft-on. Keyup removes only that key. Release cannot emit soft-off while another recorded key or pointer owns down; the last release can. A barrier clears all transient latches. On resume the adapter separately flushes soft-off before new commands.
+- **Non-commit paths.** During Inspect, live play is false, so advancing returns before a simulation tick. Pan calls projection and view updates only. A Foundry proposal changes a local draft and DOM, not run state. Only confirmed submission or Next Depth invokes the parent transaction callback, and Next Depth is disabled during an edit. Cancel recreates the controls from the same state. Practice uses a separate fixed state, never stamps its commands into the player log, and a declined overwrite prompt returns before start or save. The overwrite case is specifically a valid saved Crucible state with a functioning native confirmation dialog.
+- **Fault isolation.** I05 injects a synchronous constructor failure and a rejected resume promise; I06 throws from oscillator creation at the A1 scoring lock; I22 throws from Web Animations during a practice clear. These preserved counterexamples did not complete cleanly on the original adapter. Both synchronous audio boundaries now catch locally and the unlock promise has a rejection handler. The optional animation falls back to reduced motion. The test verifies visible recovery and absence of captured page exceptions, not audibility, latency or every hardware error.

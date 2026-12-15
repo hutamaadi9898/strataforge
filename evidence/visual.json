@@ -1,0 +1,29 @@
+{
+  "kind": "bug-fix",
+  "claim": "The desktop well expands past 390 px at 1280×720 while retaining the controls and six row markers. The 570 practice landing has visible mineral-specific center marks in reduced-motion Canvas and WebGL. Rack preview backgrounds agree with the catalog for the opening and first Hold.",
+  "paths": [
+    "src/render.ts"
+  ],
+  "presentation": [
+    "src/style.css"
+  ],
+  "propertyTest": "tests/browser/visual.spec.ts",
+  "reproducer": "8f4bd40 at 1280×720 had a 297 px-wide opening well and empty ghost interiors. Compare Free 17190 and practice, columns 4–6 row 2, in the visual browser suite. Before V01, open 17190 at 320×568 with the new miniatures: Short Rod cell 2 showed Iron gray for Glass.",
+  "invariants": [
+    {
+      "statement": "Given a canonical piece and synchronous hard-drop projection, translating to the ghost anchor retains material identity. The view cannot debit a lock or award a payout.",
+      "method": "proof",
+      "artifact": "docs/proofs/visual.md"
+    },
+    {
+      "statement": "Active contour segments are confined to non-shared edges. The centered side label for row r follows the vertical center of row r under uniform well scaling.",
+      "method": "proof",
+      "artifact": "docs/proofs/visual.md"
+    },
+    {
+      "statement": "The rack color selectors outrank the default fill for all six canonical IDs, with explicit catalog background values and Iron as default.",
+      "method": "proof",
+      "artifact": "docs/proofs/visual.md"
+    }
+  ]
+}

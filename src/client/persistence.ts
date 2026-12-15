@@ -22,6 +22,8 @@ type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 export function checkpoints(getStore: () => Store) {
   let mode: 'unread' | 'safe' | 'blocked' = 'unread'
 
+  let observed: string | null | undefined
+
   function loadRun(): LoadResult {
     mode = 'blocked'
     let text: string | null
@@ -30,6 +32,7 @@ export function checkpoints(getStore: () => Store) {
     } catch {
       return { kind: 'unavailable' }
     }
+    observed = text
     if (text === null) {
       mode = 'safe'
       return { kind: 'empty' }
@@ -48,7 +51,18 @@ export function checkpoints(getStore: () => Store) {
     if (mode !== 'safe') return false
     try {
       const text = encodeRun(seed, state, actions, hash, true)
-      getStore().setItem(saveKey, text)
+      const store = getStore()
+      if (store.getItem(saveKey) !== observed) {
+        mode = 'blocked'
+        return false
+      }
+      if (text === observed) return true
+      store.setItem(saveKey, text)
+      if (store.getItem(saveKey) !== text) {
+        mode = 'blocked'
+        return false
+      }
+      observed = text
       return true
     } catch {
       mode = 'blocked'
@@ -58,7 +72,17 @@ export function checkpoints(getStore: () => Store) {
 
   function clearRun(): boolean {
     try {
-      getStore().removeItem(saveKey)
+      const store = getStore()
+      if (observed === undefined || store.getItem(saveKey) !== observed) {
+        mode = 'blocked'
+        return false
+      }
+      store.removeItem(saveKey)
+      if (store.getItem(saveKey) !== null) {
+        mode = 'blocked'
+        return false
+      }
+      observed = null
       mode = 'safe'
       return true
     } catch {

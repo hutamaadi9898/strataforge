@@ -1,0 +1,14 @@
+{
+  "kind": "bug-fix",
+  "claim": "Starting from either Practice exit transfers focus to the live playfield before hiding the focused lesson button, without disabling real focus-loss protection.",
+  "paths": ["src/main.ts"],
+  "propertyTest": "tests/browser/playable.spec.ts",
+  "reproducer": "Chromium Canvas, seed 42: Try a clear, Drop, Start run, X, Z, Left three times, Space. Repeat from Skip. See the integration counterexample in docs/proofs/practice-focus.md.",
+  "invariants": [
+    {
+      "statement": "On both lesson exits in the tested foreground views, the game starts with 18 locks, no modal and focus on play. A fresh Drop then takes one lock; an external blur still pauses.",
+      "method": "counterexample",
+      "artifact": "docs/proofs/practice-focus.md"
+    }
+  ]
+}

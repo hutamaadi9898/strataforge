@@ -1,0 +1,14 @@
+{
+  "kind": "bug-fix",
+  "claim": "At height 320 the client pauses at widths 520 and 529, matching the compact layout threshold at 530. At 530 and 568 the compact board is at least 252 CSS pixels tall.",
+  "paths": ["src/main.ts"],
+  "propertyTest": "tests/browser/playable.spec.ts",
+  "reproducer": "Free 42, Canvas. Start at 520×320 or 529×320, resize to 530×320, explicitly resume, then widen to 568×320.",
+  "invariants": [
+    {
+      "statement": "The under-threshold starts in the landscape boundary test cannot enter live simulation on the 33×52 board. Widening restores Resume without consuming a lock.",
+      "method": "counterexample",
+      "artifact": "docs/proofs/practice-focus.md"
+    }
+  ]
+}

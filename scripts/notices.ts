@@ -18,6 +18,11 @@ function block(source: string, anchor: string) {
 }
 
 export function dependencyNotices() {
+  const lock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as { packages: Record<string, { dev?: boolean }> }
+  const reviewed = new Set(['node_modules/phaser', 'node_modules/eventemitter3', 'node_modules/@noble/hashes'])
+  for (const [path, pkg] of Object.entries(lock.packages)) {
+    if (path && !pkg.dev && !reviewed.has(path)) throw new Error('Review runtime notices for ' + path)
+  }
   const phaser = read('phaser/dist/phaser.esm.js')
   const notices = [
     dependency('phaser', 'LICENSE.md'),
